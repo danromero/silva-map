@@ -97,8 +97,8 @@ enum Land3DGround {
 
     /// The flat map's style as the ground wears it: no names or symbols, no flat trees where 3D ones stand, each layer shown as
     /// its switch has it, the trails in look B, and what the app draws on the flat map drawn here too. `style` is the style JSON
-    /// the flat map loads.
-    static func groundStyle(_ style: Data, visibility: [String: Bool], dark: Bool, trees: Bool, washes: [Wash] = [], drawn: Drawn = Drawn()) -> Data? {
+    /// the flat map loads, and `boundary` the package's property lines.
+    static func groundStyle(_ style: Data, visibility: [String: Bool], dark: Bool, trees: Bool, washes: [Wash] = [], drawn: Drawn = Drawn(), boundary: Data? = nil) -> Data? {
         guard var root = (try? JSONSerialization.jsonObject(with: style)) as? [String: Any], let all = root["layers"] as? [[String: Any]] else { return nil }
         let paint = trailPaint(dark: dark)
         var layers: [[String: Any]] = []
@@ -115,6 +115,7 @@ enum Land3DGround {
                 own.merge(look) { _, new in new }
                 layer["paint"] = own
             }
+            if id == "site-pond", let own = layer["paint"] as? [String: Any] { layer["paint"] = solid(own, over: backgroundColor(style)) }
             layers.append(layer)
         }
         var sources = root["sources"] as? [String: Any] ?? [:]
@@ -124,6 +125,7 @@ enum Land3DGround {
             let layer: [String: Any] = ["id": wash.id, "type": "raster", "source": wash.id, "paint": ["raster-fade-duration": 0]]
             layers.insert(layer, at: layers.firstIndex { $0["id"] as? String == wash.below } ?? layers.count)
         }
+        if sources["boundary"] != nil, let lines = boundary.flatMap(outlines) { sources["boundary"] = ["type": "geojson", "data": lines] as [String: Any] }
         // The style's own track and pins, filled as the flat map fills them.
         if !drawn.track.isEmpty, sources["track"] != nil { sources["track"] = ["type": "geojson", "data": collection(lines: drawn.track)] as [String: Any] }
         if !drawn.pins.isEmpty, sources["pins"] != nil { sources["pins"] = ["type": "geojson", "data": collection(points: drawn.pins)] as [String: Any] }
@@ -146,6 +148,44 @@ enum Land3DGround {
         root["sources"] = sources.filter { used.contains($0.key) }
         root["layers"] = layers
         return try? JSONSerialization.data(withJSONObject: root)
+    }
+
+    /// A see-through fill's paint as the solid color it makes over the map's background. MapLibre's snapshotter can draw a fill twice in
+    /// some of its tiles, so a see-through lake came out in squares of two blues (found December 29, 2026, on MapLibre Native 7.0).
+    static func solid(_ paint: [String: Any], over background: String?) -> [String: Any] {
+        guard let opacity = paint["fill-opacity"] as? Double, let color = paint["fill-color"] as? String, let background,
+              let top = channels(color), let under = channels(background) else { return paint }
+        let mixed = zip(top, under).map { Int((Double($0) * opacity + Double($1) * (1 - opacity)).rounded()) }
+        var out = paint
+        out["fill-color"] = String(format: "#%02x%02x%02x", mixed[0], mixed[1], mixed[2])
+        out["fill-opacity"] = nil
+        // Smoothed edges would show as a line along every tile's edge, as they would on the meadows.
+        out["fill-antialias"] = false
+        out["fill-outline-color"] = nil
+        return out
+    }
+
+    /// Areas as the lines around them, each with its properties. MapLibre cuts an area at every tile's edge, and in a photograph a line
+    /// layer drew those cuts too, as a dashed grid over the land (found December 29, 2026).
+    static func outlines(_ geojson: Data) -> [String: Any]? {
+        guard var root = (try? JSONSerialization.jsonObject(with: geojson)) as? [String: Any], let features = root["features"] as? [[String: Any]] else { return nil }
+        root["features"] = features.map { feature -> [String: Any] in
+            guard let geometry = feature["geometry"] as? [String: Any], let coordinates = geometry["coordinates"] as? [Any] else { return feature }
+            var out = feature
+            switch geometry["type"] as? String {
+            case "Polygon": out["geometry"] = ["type": "MultiLineString", "coordinates": coordinates] as [String: Any]
+            case "MultiPolygon": out["geometry"] = ["type": "MultiLineString", "coordinates": coordinates.flatMap { $0 as? [Any] ?? [] }] as [String: Any]
+            default: break
+            }
+            return out
+        }
+        return root
+    }
+
+    /// A `#rrggbb` color's red, green and blue.
+    private static func channels(_ hex: String) -> [Int]? {
+        guard hex.count == 7, hex.hasPrefix("#"), let value = Int(hex.dropFirst(), radix: 16) else { return nil }
+        return [value >> 16, value >> 8 & 255, value & 255]
     }
 
     /// The map's own background color in a style, for the ground past the photographed part.

@@ -40,6 +40,8 @@ export const COLORS = { light: "#287bb5", dark: "#6cb0e0" };
 const DOUBLE_CLICK_MS = 300;
 const TRAIL_NAME_LIMIT = 100;
 const coarse = matchMedia("(pointer: coarse)");
+/** What a phone's layout calls a click. */
+const press = () => (innerWidth <= 480 ? "Tap" : "Click");
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
 
 export function milesText(meters: number): string {
@@ -287,7 +289,7 @@ export async function createRoutes(host: RouteHost, collection: TrailCollection,
 		element("route-status").textContent = one ? (links.length ? `Connects to ${links.join(", ")}` : "") : segments.length ? connectionStatus() : "";
 		element("route-note").textContent = note || (historical
 			? `Saved with ${record?.map_revision}, showing its trails as they were.`
-			: gone ? "Remove trails not on this map to save." : one ? "Click another trail to add it." : record && dirty ? "Unsaved changes." : "");
+			: gone ? "Remove trails not on this map to save." : one ? `${press()} another trail to add it.` : record && dirty ? "Unsaved changes." : "");
 		element("route-segments").hidden = one;
 		renderSegments();
 		element("route-start").hidden = !one || naming;
@@ -473,7 +475,7 @@ export async function createRoutes(host: RouteHost, collection: TrailCollection,
 		list.replaceChildren();
 		if (saved.length === 0) {
 			const empty = document.createElement("p");
-			empty.textContent = "No routes yet. Click trails on the map to build one.";
+			empty.textContent = `No routes yet. ${press()} trails on the map to build one.`;
 			list.append(empty);
 		}
 		for (const route of saved) {

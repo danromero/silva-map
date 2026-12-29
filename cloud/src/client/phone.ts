@@ -120,10 +120,15 @@ export function createPhone(host: PhoneHost): void {
 	element("sheet-close").onclick = () => shut(...SHEETS);
 	element("panel-add").onclick = () => { host.closePanel(); host.addPin(); };
 
-	// Typing needs the room: the keyboard covers the lower half.
+	// Typing needs the room: the keyboard covers the lower half. The sheet goes up at once, without its slide: Safari scrolls the
+	// page to where the field is right now, and one still on its way up ends off the top of the screen.
 	document.addEventListener("focusin", (event) => {
 		const field = event.target as Element;
-		if (phone.matches && field.matches("#panel :is(input, textarea)")) full(true);
+		if (!phone.matches || !field.matches("#panel :is(input, textarea)")) return;
+		document.body.classList.add("sheet-dragging");
+		full(true);
+		field.getBoundingClientRect();
+		requestAnimationFrame(() => { if (!dragging) document.body.classList.remove("sheet-dragging"); });
 	});
 
 	// While searching, the menu's place is Back's.

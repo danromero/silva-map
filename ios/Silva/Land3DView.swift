@@ -298,7 +298,8 @@ struct Land3DView: UIViewRepresentable {
             if slopes, let info = model.slopeGrid?.info, let url = scene.package.url("tractor_slope.png") {
                 washes.append(Land3DGround.Wash(id: "app-tractor-slope", url: url, west: info.west, south: info.south, east: info.east, north: info.north, below: "boundary"))
             }
-            guard let made = Land3DGround.groundStyle(style, visibility: visible, dark: dark, trees: renderer.hasTrees, washes: washes, drawn: drawnByTheApp(dark: dark)) else { return }
+            guard let made = Land3DGround.groundStyle(style, visibility: visible, dark: dark, trees: renderer.hasTrees, washes: washes, drawn: drawnByTheApp(dark: dark),
+                                                      boundary: scene.package.url("boundary.geojson").flatMap { try? Data(contentsOf: $0) }) else { return }
             let file = FileManager.default.temporaryDirectory.appendingPathComponent("land3d-\(scene.package.folder.lastPathComponent)-\(dark ? "dark" : "light").json")
             guard (try? made.write(to: file, options: .atomic)) != nil else { return }
             groundStyle = file

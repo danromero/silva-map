@@ -93,6 +93,10 @@
 
 	.find-on-map { display: flex !important; }
 	.note-field textarea, .parcel-name input, #panel :is(input, textarea, select), dialog input { font-size: 16px; }
+	/* Safari on iPhone gives a date its own width, past the edge of the sheet, and centers it. Without that style an empty one
+	   has no height. */
+	#panel input[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; min-height: 38px; }
+	#panel input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 	#print[open] { flex-direction: column; overflow-y: auto; }
 	#print aside { width: 100%; overflow-y: visible; border-right: 0; }
 	#print-preview { flex: none; height: 133vw; }

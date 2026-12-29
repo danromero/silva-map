@@ -70,7 +70,7 @@ function demoPage(name) {
     name: 'demo-page',
     transformIndexHtml: { order: 'pre', handler(html) {
       let page = swap(html, '<script type="module" src="/src/client/main.ts"></script>', '<script type="module" src="/demo/main.ts"></script>');
-      page = swap(page, '<meta name="robots" content="noindex">\n', `<meta name="description" content="Try Silva, an open source map of your own land, on ${escape(name)}, a made-up property.">\n`);
+      page = swap(page, '<meta name="robots" content="noindex">\n', `<meta name="description" content="Try Silva, an open source map of your own land.">\n`);
       return swap(page, '<title>Map</title>', `<title>${escape(name)}: Silva</title>`);
     } },
   };

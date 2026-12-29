@@ -385,6 +385,40 @@ final class Land3DDataTests: XCTestCase {
         XCTAssertEqual((Land3DGround.trailPaint(dark: true)["trail-halo"]?["line-color"]) as? String, "#5c5240")
     }
 
+    func testTheGroundsLakeIsASolidColor() throws {
+        let style: [String: Any] = ["version": 8, "sources": ["site": ["type": "geojson"]], "layers": [
+            ["id": "background", "type": "background", "paint": ["background-color": "#dfe6cc"]],
+            ["id": "site-pond", "type": "fill", "source": "site", "paint": ["fill-color": "#36b9dc", "fill-opacity": 0.5, "fill-outline-color": "#36b9dc"]],
+        ]]
+        let made = try XCTUnwrap(Land3DGround.groundStyle(try JSONSerialization.data(withJSONObject: style), visibility: [:], dark: false, trees: true))
+        let layers = try XCTUnwrap((JSONSerialization.jsonObject(with: made) as? [String: Any])?["layers"] as? [[String: Any]])
+        let paint = try XCTUnwrap(layers[1]["paint"] as? [String: Any])
+        XCTAssertEqual(paint["fill-color"] as? String, "#8bd0d4", "Halfway between the water and the ground")
+        XCTAssertNil(paint["fill-opacity"], "See-through, it's drawn twice in some tiles")
+        XCTAssertEqual(paint["fill-antialias"] as? Bool, false, "Smoothed, every tile's edge shows as a line")
+        XCTAssertNil(paint["fill-outline-color"])
+        // Anything it can't mix is left as it was.
+        XCTAssertEqual(Land3DGround.solid(["fill-color": "#36b9dc", "fill-opacity": 0.5], over: nil)["fill-opacity"] as? Double, 0.5)
+    }
+
+    func testTheGroundsPropertyLinesAreLinesNotAreas() throws {
+        let ring = [[-92.14, 36.75], [-92.15, 36.76], [-92.14, 36.76], [-92.14, 36.75]]
+        let land: [String: Any] = ["type": "FeatureCollection", "features": [
+            ["type": "Feature", "properties": ["neighbor": false], "geometry": ["type": "Polygon", "coordinates": [ring]]],
+            ["type": "Feature", "properties": ["neighbor": true], "geometry": ["type": "MultiPolygon", "coordinates": [[ring], [ring, ring]]]],
+        ]]
+        let style: [String: Any] = ["version": 8, "sources": ["boundary": ["type": "geojson", "data": "asset://Map/native/boundary.geojson"]],
+                                    "layers": [["id": "boundary", "type": "line", "source": "boundary"]]]
+        let made = try XCTUnwrap(Land3DGround.groundStyle(try JSONSerialization.data(withJSONObject: style), visibility: [:], dark: false, trees: true,
+                                                          boundary: try JSONSerialization.data(withJSONObject: land)))
+        let sources = try XCTUnwrap((JSONSerialization.jsonObject(with: made) as? [String: Any])?["sources"] as? [String: [String: Any]])
+        let features = try XCTUnwrap((sources["boundary"]?["data"] as? [String: Any])?["features"] as? [[String: Any]])
+        let shapes = features.compactMap { $0["geometry"] as? [String: Any] }
+        XCTAssertEqual(shapes.compactMap { $0["type"] as? String }, ["MultiLineString", "MultiLineString"], "An area is cut at every tile's edge, and the cuts show")
+        XCTAssertEqual(shapes.compactMap { ($0["coordinates"] as? [[[Double]]])?.count }, [1, 3])
+        XCTAssertEqual((features[1]["properties"] as? [String: Any])?["neighbor"] as? Bool, true, "The layers tell neighbors apart by it")
+    }
+
     func testTheGroundCarriesWhatTheAppDrawsOnTheFlatMap() throws {
         let style: [String: Any] = ["version": 8, "sources": ["trails": ["type": "geojson"], "track": ["type": "geojson", "data": ["type": "FeatureCollection", "features": [Any]()]],
                                                                "pins": ["type": "geojson", "data": ["type": "FeatureCollection", "features": [Any]()]]],
