@@ -1,0 +1,157 @@
+{
+ "bbox": [
+  -66.5,
+  18.2,
+  -66.48,
+  18.22
+ ],
+ "recorded": "2026-12-20",
+ "sources": {
+  "tnm": "https://tnmaccess.nationalmap.gov/api/v1/products",
+  "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+ },
+ "Digital Elevation Model (DEM) 1 meter": [
+  {
+   "title": "USGS 1 Meter 19 x76y202 PR_PuertoRicoUSVI_D24",
+   "publicationDate": "2026-06-24",
+   "boundingBox": {
+    "minX": -66.54232451899998,
+    "maxX": -66.44655004099997,
+    "minY": 18.162144424000076,
+    "maxY": 18.25367660300003
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PR_PuertoRicoUSVI_D24/TIFF/USGS_1M_19_x76y202_PR_PuertoRicoUSVI_D24.tif"
+  },
+  {
+   "title": "USGS 1 Meter 20 x13y202 PR_PuertoRicoUSVI_D24",
+   "publicationDate": "2026-06-24",
+   "boundingBox": {
+    "minX": -66.49805051299995,
+    "maxX": -66.40188045299993,
+    "minY": 18.147286244000043,
+    "maxY": 18.239204314000062
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PR_PuertoRicoUSVI_D24/TIFF/USGS_1M_20_x13y202_PR_PuertoRicoUSVI_D24.tif"
+  },
+  {
+   "title": "USGS one meter x13y202 PR PRVI D 2018",
+   "publicationDate": "2020-05-04",
+   "boundingBox": {
+    "minX": -66.49810824432777,
+    "maxX": -66.40182278001757,
+    "minY": 18.14723108447886,
+    "maxY": 18.23925945570121
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PR_PRVI_D_2018/TIFF/USGS_1m_x13y202_PR_PRVI_D_2018.tif"
+  },
+  {
+   "title": "USGS one meter x76y202 PR PRVI D 2018",
+   "publicationDate": "2020-05-04",
+   "boundingBox": {
+    "minX": -66.54238195474147,
+    "maxX": -66.44649254733156,
+    "minY": 18.162089494403734,
+    "maxY": 18.253731512406034
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PR_PRVI_D_2018/TIFF/USGS_1m_x76y202_PR_PRVI_D_2018.tif"
+  }
+ ],
+ "3dep-lidar-copc": [
+  {
+   "id": "USGS_LPC_PR_PuertoRico_2015_19QGA94004200_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PuertoRico_2015_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PuertoRico_2015_19QGA94004050_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PuertoRico_2015_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PuertoRico_2015_19QGA94003900_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PuertoRico_2015_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PuertoRico_2015_19QGA92504200_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PuertoRico_2015_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PuertoRico_2015_19QGA92504050_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PuertoRico_2015_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PuertoRico_2015_19QGA92503900_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PuertoRico_2015_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PRVI_D_2018_19QGA94004200",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PRVI_D_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PRVI_D_2018_19QGA94004050",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PRVI_D_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PRVI_D_2018_19QGA94003900",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PRVI_D_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PRVI_D_2018_19QGA92504200",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PRVI_D_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PRVI_D_2018_19QGA92504050",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PRVI_D_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_PR_PRVI_D_2018_19QGA92503900",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_PR_PRVI_D_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": { "lib": ["es2024"], "types": [] },
+	"include": ["server.ts", "*.d.ts", "../src/deploy-config.d.ts", "../.cloudflare/types"],
+	"exclude": []
+}

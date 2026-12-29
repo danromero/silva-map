@@ -1,0 +1,11 @@
+# Sample Property: a property pack written by `build_property.py init` on 2026-12-20, from
+# sources/boundary/boundary.geojson. Every key not here has its default: examples/property.example.toml lists them all,
+# and docs/engine/property-config.md says what each does.
+
+[property]
+name = "Sample Property"
+
+[area]
+bbox = [-92.1485, 36.7441, -92.1271, 36.7613]   # west, south, east, north: the boundary's bounds plus 500 m
+local_crs = "EPSG:26915"   # the NAD83 UTM zone of the bbox centre
+center_lat = 36.7527   # the bbox centre's latitude

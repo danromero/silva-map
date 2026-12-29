@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Sample Property"}, "geometry": {"type": "Polygon", "coordinates": [[[-92.14281, 36.74868], [-92.13278, 36.74868], [-92.13278, 36.75672], [-92.14281, 36.75672], [-92.14281, 36.74868]]]}}]}

@@ -1,0 +1,17 @@
+data/.application/
+data/.map-publication.lock
+data/.import-recovery/
+tmp/
+review-map/standalone/
+# Built or downloaded again by build_property.py fetch and build
+build/
+reports/
+review-map/*
+!review-map/hydro.js
+data/terrain-1m.tif
+data/slope-percent.tif
+data/contours-10ft.geojson
+data/map-cleaned.geojson
+data/map-display.geojson
+data/trails-display.geojson
+data/maintenance-zones.json

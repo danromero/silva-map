@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "revision": "v0001",
+  "parent": null,
+  "created_at": "2026-12-20T22:05:35.148500+00:00",
+  "message": "The first map of Sample Property, from boundary.geojson",
+  "changed_ids": [],
+  "removed_ids": [],
+  "raw_feature_count": 5,
+  "core_feature_count": 5,
+  "smoothing_script_sha256": "1f473acac18b6a3d4d43ccc7def8d0915a2065be5ebaef5b7668627b1f53f2b6",
+  "source_files": {
+    "sources/boundary/boundary.geojson": "4c5cfc7f66a16b3fac49119f72fde9fe5b27ad14fd7e86a9a81d871b005fecaa",
+    "sources/boundary/seed.geojson": "500637d8b3ae67d1ed4335f82cb0dc8736ed0b4c185e86db6a033db16a1a2a37",
+    "sources/trails/creek-trail.gpx": "e5197736ee80bcb9fb6f2a25b3b2740be85338da17387126472cc2f817f9cb3b",
+    "sources/trails/east-contour.gpx": "b8e3d2cf57cfbf9c49dcbee68629e8738e6b762e0cffc11fec52efa11690b3dd",
+    "sources/trails/north-loop.gpx": "d0ed1229367e988151c9b879a591126a971bdfd3972d7bf4282e30cd87d4e8b4",
+    "sources/trails/west-bench.gpx": "f201574fde99a8e396a76b20da43bbaa7e51fb1cdee81167558d2f50a0a99a71"
+  },
+  "files": {
+    "raw.geojson": "500637d8b3ae67d1ed4335f82cb0dc8736ed0b4c185e86db6a033db16a1a2a37",
+    "core.geojson": "500637d8b3ae67d1ed4335f82cb0dc8736ed0b4c185e86db6a033db16a1a2a37",
+    "display.geojson": "5e348a25209bb8d99073de93fae21a357a41bcc9931a6bd809fb67ef594d03bb",
+    "smoothing.json": "f6ff933ea0199abc70c0bfeba345fbf0f62b89c840f2c1446c0d2e1becd4769f"
+  },
+  "browser_source": {
+    "sha256": "4c5cfc7f66a16b3fac49119f72fde9fe5b27ad14fd7e86a9a81d871b005fecaa",
+    "file": "boundary.geojson"
+  }
+}

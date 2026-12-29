@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Map</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/src/client/style.css">
+</head>
+<body>
+<div id="map" aria-label="Map"></div>
+<p id="message" role="status" hidden></p>
+<!-- The top left: the search box, with a list under it while it has the cursor. Built by search.ts. -->
+<div id="search" role="search">
+	<input id="search-query" type="search" placeholder="Search" aria-label="Search the map" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-list" aria-autocomplete="list">
+	<div id="search-list" role="listbox" aria-label="Search results" hidden></div>
+</div>
+<!-- The top right: the menu, for what isn't the map itself. -->
+<button id="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="true">Menu</button>
+<nav id="menu" aria-label="Menu" hidden>
+	<p id="menu-account" hidden></p>
+	<button id="pdf-button" type="button">PDF</button>
+	<button id="edit-labels" type="button" hidden>Edit Labels</button>
+	<a href="/cdn-cgi/access/logout">Sign Out</a>
+</nav>
+<section id="layers" aria-label="Layers" hidden>
+	<fieldset id="layer-background" class="layer-group">
+		<legend>Background</legend>
+		<label><input id="layer-background-terrain" type="radio" name="layer-background" value="terrain">Terrain</label>
+		<label><input id="layer-background-topo" type="radio" name="layer-background" value="topo">Topographic</label>
+		<label><input id="layer-background-imagery" type="radio" name="layer-background" value="imagery">Aerial</label>
+		<label><input id="layer-background-none" type="radio" name="layer-background" value="none">None</label>
+		<button type="button" id="paint-open">Make a picture</button>
+	</fieldset>
+	<!-- Every switch, in the groups of the map package's table in layout.json: Terrain, Plans and Details. Built by layers.ts. -->
+	<div id="layer-groups"></div>
+	<!-- Each moved under its switch when the groups are built. -->
+	<button id="slope-locate" type="button" hidden>Check Where I Am</button>
+	<p id="tractor-trails-key" hidden></p>
+</section>
+<p id="edit-status" role="status" hidden></p>
+<section id="slope" aria-label="Slope" role="status" hidden>
+	<p><span class="slope-swatch" aria-hidden="true"></span><strong id="slope-headline"></strong></p>
+	<p id="slope-here"></p>
+	<p id="slope-nearby"></p>
+	<button id="slope-close" type="button">Done</button>
+</section>
+<!-- Treetops' card, in the slope card's place: what the lidar says stands at a spot picked on the map. canopy.ts. -->
+<section id="canopy" aria-label="Trees here" role="status" hidden>
+	<p><strong id="canopy-headline"></strong></p>
+	<p id="canopy-stand"></p>
+	<p id="canopy-source"></p>
+	<button id="canopy-close" type="button">Done</button>
+</section>
+<section id="crossing" aria-labelledby="crossing-title" hidden>
+	<h2 id="crossing-title"></h2>
+	<p id="crossing-where"></p>
+	<p id="crossing-ground"></p>
+	<p id="crossing-note"></p>
+	<p id="crossing-coordinates"></p>
+	<a id="crossing-directions" target="_blank" rel="noopener">Open in Maps</a>
+	<button id="crossing-close" type="button">Done</button>
+</section>
+<section id="stand" aria-labelledby="stand-title" hidden>
+	<h2 id="stand-title"></h2>
+	<p id="stand-size"></p>
+	<p id="stand-facts"></p>
+	<p id="stand-species"></p>
+	<p id="stand-summary"></p>
+	<ul id="stand-treatments"></ul>
+	<p id="stand-note"></p>
+	<button id="stand-close" type="button">Done</button>
+</section>
+<div id="label-bar" hidden><span>Drag names to move them.</span><button id="label-cancel" type="button">Cancel</button><button id="label-save" type="button" disabled>Save Labels</button></div>
+<div id="controls">
+	<!-- The bottom left: Layers first, which moves to the top right on a phone, then the lists. -->
+	<div>
+		<button id="layers-button" type="button" aria-expanded="false" aria-controls="layers">Layers</button>
+		<button id="list-button" type="button" aria-expanded="false">Pins</button>
+		<button id="routes-button" type="button" aria-expanded="false">Routes</button>
+		<button id="hikes-button" type="button" aria-expanded="false">Hikes</button>
+		<button id="zones-button" type="button" aria-expanded="false">Zones</button>
+	</div>
+	<!-- The bottom right: where you are, zoom and the scale, over Add Pin. -->
+	<div id="corner">
+		<button id="locate" type="button">Locate</button>
+		<button id="three-d" type="button" aria-pressed="false" title="Tilt the map onto the land">3D</button>
+		<div id="zoom" role="group" aria-label="Zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button></div>
+		<div id="scale" aria-label="Scale"><span></span></div>
+		<button id="add-button" type="button">Add Pin</button>
+	</div>
+</div>
+<section id="route" aria-label="Route" hidden>
+	<header>
+		<h1 id="route-title"></h1>
+		<button id="route-close" type="button">Done</button>
+	</header>
+	<p id="route-total"></p>
+	<p id="route-status"></p>
+	<p id="route-parts"></p>
+	<p id="route-note" role="status"></p>
+	<ol id="route-segments"></ol>
+	<div id="trail-note-field" class="note-field" hidden>
+		<label for="trail-note">Note</label>
+		<textarea id="trail-note" rows="2" placeholder="Add a note"></textarea>
+		<p id="trail-note-status" role="status"></p>
+	</div>
+	<div id="route-actions">
+		<button id="route-start" type="button">Save as Route</button>
+		<button id="route-export" type="button" hidden>Export for onX</button>
+	</div>
+	<button id="route-combine" type="button" hidden>Combine Into One Trail</button>
+	<button id="route-break" type="button" hidden>Break Into Parts</button>
+	<button id="route-break-all" type="button" hidden>Break All Combined Trails</button>
+	<button id="route-split" type="button" hidden>Split Trail</button>
+	<button id="route-remove" type="button" hidden>Remove Trail</button>
+	<div id="split" hidden>
+		<p id="split-hint" role="status"></p>
+		<div id="split-track" aria-label="The trail from one end to the other"></div>
+		<div id="split-ends"><span id="split-start"></span><span id="split-end"></span></div>
+		<fieldset id="split-pieces" hidden></fieldset>
+		<div id="split-actions">
+			<button id="split-remove" type="button" hidden>Remove Point</button>
+			<button id="split-cancel" type="button">Cancel</button>
+			<button id="split-save" type="button" disabled>Split Trail</button>
+		</div>
+	</div>
+	<button id="route-rebase" type="button">Edit Using Current Map</button>
+	<form id="route-form">
+		<label for="route-name">Name</label>
+		<input id="route-name" maxlength="120" autocomplete="off" required>
+		<div>
+			<button id="route-save" type="submit">Save Route</button>
+			<button id="route-copy" type="button">Save Copy</button>
+			<button id="route-delete" type="button">Delete</button>
+		</div>
+	</form>
+</section>
+<aside id="panel" hidden>
+	<header>
+		<h1 id="panel-title">Pins</h1>
+		<button id="panel-close" type="button">Done</button>
+	</header>
+	<div id="panel-list"></div>
+	<form id="panel-detail" hidden>
+		<img id="detail-photo" alt="Waypoint photo" hidden>
+		<label for="detail-name">Name</label>
+		<textarea id="detail-name" rows="3" maxlength="280" required></textarea>
+		<p id="detail-meta"></p>
+		<button id="detail-save" type="submit">Save</button>
+		<button id="detail-show" type="button">Show on Map</button>
+		<button id="detail-delete" type="button">Delete</button>
+	</form>
+	<form id="hike-detail" hidden>
+		<label for="hike-name">Name</label>
+		<input id="hike-name" maxlength="80" autocomplete="off" required>
+		<label for="hike-kind">Kind</label>
+		<select id="hike-kind">
+			<option value="walk">Walk</option>
+			<option value="hike">Hike</option>
+			<option value="ruck">Ruck</option>
+			<option value="drive">Drive</option>
+			<option value="run">Run</option>
+		</select>
+		<p id="hike-meta"></p>
+		<button id="hike-save" type="submit">Save</button>
+		<button id="hike-show" type="button">Show on Map</button>
+		<button id="hike-delete" type="button">Delete</button>
+	</form>
+</aside>
+<dialog id="print" aria-label="PDF">
+	<aside>
+		<header><button id="print-download" type="button" disabled>Download</button><button id="print-close" type="button">Done</button></header>
+		<p id="print-status" role="status" aria-live="polite"></p>
+		<div id="print-layers"></div>
+	</aside>
+	<div id="print-preview"></div>
+</dialog>
+<dialog id="new-pin">
+	<form method="dialog" id="new-pin-form">
+		<h1>New Pin</h1>
+		<label for="new-pin-name">Name</label>
+		<input id="new-pin-name" maxlength="280" autocomplete="off" required>
+		<menu>
+			<button id="new-pin-cancel" type="button">Cancel</button>
+			<button id="new-pin-save" type="submit">Save</button>
+		</menu>
+	</form>
+</dialog>
+<script type="module" src="/src/client/main.ts"></script>
+</body>
+</html>

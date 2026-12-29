@@ -1,0 +1,272 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root { --ink: #111; --gray: #5f5f5f; --line: #d4d4d4; --surface: #fff; --on-ink: #fff; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --ink: #f2f2f2; --gray: #a8a8a8; --line: #444; --surface: #1c1c1c; --on-ink: #111; } }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--surface); color: var(--ink); font: 15px/20px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; overflow: hidden; }
+#map { position: fixed; inset: 0; }
+#map.placing .maplibregl-canvas { cursor: crosshair; }
+button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+button[type="submit"], #add-button { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+/* The top left: the search box, one card that grows down into its list while it has the cursor (search.ts). It shares the
+   menu's row: 44 px tall, 16 px in. */
+#search { position: fixed; top: max(16px, env(safe-area-inset-top)); left: 16px; z-index: 2; display: flex; flex-direction: column; width: 360px; max-width: calc(100% - 32px); max-height: calc(100dvh - 2 * max(16px, env(safe-area-inset-top)) - 60px); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+#search:focus-within { border-color: var(--ink); }
+#search-query { flex: none; min-height: 42px; padding: 8px 15px; border: 0; border-radius: 7px; background: none; resize: none; } /* layout-ok: inside the card's 1 px border: 44 px tall, text 16 px in, corners concentric */
+#search-query:focus-visible { outline: none; }
+#search-query::-webkit-search-cancel-button { display: none; }
+#search-list { overflow-y: auto; padding: 0 15px 8px; border-top: 1px solid var(--line); } /* layout-ok: 1 px border + 15 = the 16 px inset */
+#search-list[hidden] { display: none; }
+#search-list h2 { margin: 16px 0 4px; color: var(--gray); font-size: 13px; line-height: 18px; font-weight: 600; }
+#search-list button { display: flex; align-items: center; width: 100%; min-height: 56px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: inherit; font-weight: 400; text-align: left; }
+#search-list [role="group"] button:last-child { border-bottom: 0; }
+#search-list button[aria-selected="true"], #search-list button:hover { margin: 0 -15px; padding: 8px 15px; width: calc(100% + 30px); background: color-mix(in srgb, var(--ink) 6%, transparent); } /* layout-ok: the highlight runs to the card's border */
+#search-list button > span { display: flex; flex-direction: column; }
+#search-list .meta { color: var(--gray); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+#search-list p { margin: 16px 0 8px; color: var(--gray); }
+/* The top right: the menu, which holds what isn't the map itself. */
+#menu-button { position: fixed; top: max(16px, env(safe-area-inset-top)); right: 16px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+#menu { position: fixed; top: calc(max(16px, env(safe-area-inset-top)) + 52px); right: 16px; z-index: 3; display: flex; flex-direction: column; min-width: 200px; padding: 4px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+#menu[hidden], #menu-account[hidden] { display: none; }
+#menu-account { margin: 0; padding: 8px 16px; border-bottom: 1px solid var(--line); color: var(--gray); font-size: 13px; line-height: 18px; overflow-wrap: anywhere; }
+#menu button, #menu a { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-align: left; text-decoration: none; }
+#menu button[hidden] { display: none; }
+#menu button:hover, #menu a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+#menu button:focus-visible, #menu a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+#print { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--surface); color: inherit; }
+#print[open] { display: flex; }
+#print aside { flex: none; width: 240px; padding: 16px; overflow-y: auto; border-right: 1px solid var(--line); }
+#print header { display: flex; justify-content: space-between; gap: 8px; }
+#print-download { flex: 1; background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+#print-status { min-height: 18px; margin: 8px 0 4px; color: var(--gray); font-size: 13px; line-height: 18px; }
+#print fieldset { margin: 0 0 12px; padding: 0; border: 0; }
+#print label { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+#print input { flex: none; width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; accent-color: var(--ink); }
+#print-preview { display: flex; flex: 1; align-items: center; justify-content: center; min-width: 0; background: var(--gray); }
+#print-preview canvas { max-width: 100%; max-height: 100%; background: #fff; }
+/* Layers opens above its button at the bottom left, in groups: Background, then the package's table (layers.ts). */
+#layers { position: fixed; left: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 52px); z-index: 2; width: 260px; max-height: calc(100dvh - 140px); overflow-y: auto; padding: 4px 12px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+#layers[hidden] { display: none; }
+/* Beside the zones' card, not over its list: its 16 px margin and 360 px width, then the same margin. */
+@media (min-width: 681px) { body:has(#zones:not([hidden])) #layers { left: 392px; } }
+/* The map's credits, under the search box: MapLibre's own 10 px margin puts them 8 px below it, on the gutter. */
+#map .maplibregl-ctrl-top-left { top: calc(max(16px, env(safe-area-inset-top)) + 42px); left: 6px; } /* layout-ok: plus MapLibre's 10 px margin */
+.layer-group { margin: 0; padding: 0; border: 0; }
+.layer-group + .layer-group, #layer-groups > .layer-group:first-child { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); }
+.layer-group > legend, .layer-group > h2, .layer-group > summary { margin: 0; padding: 8px 0 2px; color: var(--gray); font-size: 13px; line-height: 18px; font-weight: 600; }
+.layer-group > legend { float: left; width: 100%; }
+.layer-group > summary { display: list-item; min-height: 36px; padding-top: 9px; cursor: pointer; }
+.layer-group > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+#layers label { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; font-weight: 400; white-space: nowrap; cursor: pointer; clear: both; }
+#layers input[type="radio"] { flex: none; width: 16px; height: 16px; margin: 0 10px 0 0; padding: 0; accent-color: var(--ink); cursor: pointer; }
+#layers input[role="switch"] { appearance: none; flex: none; position: relative; width: 36px; height: 20px; margin: 0; padding: 0; border: 0; border-radius: 10px; background: var(--line); cursor: pointer; transition: background 120ms ease-out; }
+#layers input[role="switch"]::before { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.3); transition: transform 120ms ease-out; }
+#layers input[role="switch"]:checked { background: var(--ink); }
+#layers input[role="switch"]:checked::before { transform: translateX(16px); }
+#layers input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #layers input, #layers input::before { transition: none; } }
+#controls { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+#controls > div:first-child { display: flex; gap: 8px; }
+#controls button { pointer-events: auto; box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+/* The bottom right: Locate, zoom and the scale stacked over Add Pin. */
+#corner { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+#zoom { display: flex; flex-direction: column; pointer-events: auto; border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+#controls #zoom button { width: 44px; padding: 0; font-size: 20px; line-height: 1; box-shadow: none; }
+#zoom-in { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+#zoom-out { margin-top: -1px; border-top-left-radius: 0; border-top-right-radius: 0; }
+/* 3D: as wide as zoom, filled in ink while the map is tilted. */
+#controls #three-d { width: 44px; padding: 0; }
+#three-d[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.tilted #scale { visibility: hidden; }
+#scale { pointer-events: none; }
+#scale span { display: block; min-width: 24px; padding: 0 4px; border: 1.5px solid var(--ink); border-top: 0; background: color-mix(in srgb, var(--surface) 80%, transparent); color: var(--ink); font-size: 11px; line-height: 14px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.you-here { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #287bb5; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3); }
+#message { position: fixed; top: 16px; left: 50%; width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 8px 16px; border-radius: 8px; background: var(--ink); color: var(--on-ink); transform: translateX(-50%); }
+#message button { min-height: 28px; margin-left: 8px; padding: 2px 8px; color: var(--ink); }
+#panel { position: fixed; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; width: 340px; max-width: 100%; padding: 16px; background: var(--surface); border-left: 1px solid var(--line); overflow-y: auto; }
+#panel[hidden], #panel-detail[hidden], #hike-detail[hidden], #message[hidden], #detail-photo[hidden], #route [hidden], #route[hidden], #trail-tip[hidden], #parcel-tip[hidden] { display: none; }
+#panel header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+h1 { margin: 0; font-size: 20px; line-height: 24px; font-weight: 600; }
+#panel-list { flex: 1; }
+#panel-list button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: inherit; font-weight: 400; text-align: left; }
+#panel-list img { width: 44px; height: 44px; border-radius: 4px; object-fit: cover; }
+#panel-list p { margin: 16px 0; color: var(--gray); }
+/* Centered by its own width, not squeezed into the half of the page right of the middle. */
+#edit-status, #label-bar { position: fixed; top: max(16px, env(safe-area-inset-top)); left: 50%; width: max-content; min-height: 44px; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 240px); margin: 0; padding: 4px 8px 4px 16px; border-radius: 8px; background: var(--ink); color: var(--on-ink); transform: translateX(-50%); z-index: 2; }
+#edit-status[hidden], #label-bar[hidden] { display: none; }
+#edit-status button, #label-bar button { min-height: 32px; padding: 4px 12px; color: var(--ink); }
+#label-save:not(:disabled) { background: var(--surface); border-color: var(--surface); color: var(--ink); }
+#slope-locate { width: 100%; min-height: 36px; margin: 4px 0 8px; padding: 4px 12px; }
+#slope { position: fixed; left: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 56px); z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: start; column-gap: 12px; width: 340px; max-width: calc(100% - 32px); padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+#slope[hidden], #slope [hidden], #slope-locate[hidden] { display: none; }
+#slope p { grid-column: 1; margin: 0; }
+#slope-here, #slope-nearby { color: var(--gray); font-variant-numeric: tabular-nums; }
+#slope-close { grid-column: 2; grid-row: 1 / span 3; min-height: 36px; padding: 4px 12px; }
+/* Treetops' card: the slope card's place and shape (canopy.ts). */
+#canopy { position: fixed; left: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 56px); z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: start; column-gap: 12px; width: 340px; max-width: calc(100% - 32px); padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+#canopy[hidden], #canopy [hidden] { display: none; }
+#canopy p { grid-column: 1; margin: 0; }
+#canopy-stand, #canopy-source { color: var(--gray); }
+#canopy-close { grid-column: 2; grid-row: 1 / span 3; min-height: 36px; padding: 4px 12px; }
+.slope-swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 2px; vertical-align: -1px; }
+.slope-you { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #287bb5; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3); }
+#tractor-trails-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 8px; color: var(--gray); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+#tractor-trails-key[hidden], #crossing[hidden], #stand[hidden], #stand [hidden] { display: none; }
+.tractor-swatch { display: inline-block; width: 16px; height: 4px; margin-right: 6px; border-radius: 2px; vertical-align: 3px; }
+.crossing-marker { display: flex; align-items: center; gap: 2px; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 2px var(--surface); }
+.crossing-marker svg { flex: none; overflow: visible; }
+.crossing-marker path { fill: var(--surface); stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 2.5; }
+.crossing-marker:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+#crossing { position: fixed; left: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 56px); z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: start; column-gap: 12px; row-gap: 4px; width: 360px; max-width: calc(100% - 32px); padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+#crossing h2 { grid-column: 1; margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; }
+#crossing p, #crossing a { grid-column: 1; margin: 0; }
+#crossing-ground, #crossing-note { color: var(--gray); }
+#crossing-coordinates { font-variant-numeric: tabular-nums; user-select: all; }
+#crossing a { justify-self: start; margin-top: 4px; color: inherit; font-weight: 500; }
+#crossing-close { grid-column: 2; grid-row: 1 / span 6; min-height: 36px; padding: 4px 12px; }
+/* The forest plan's stands: a letter in the stand's color with its cover and size, and a card like the crossing's. */
+.stand-marker { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink); font-size: 11px; line-height: 14px; font-weight: 600; white-space: nowrap; text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface), 0 0 2px var(--surface); cursor: pointer; }
+.stand-letter { display: grid; place-items: center; width: 24px; height: 24px; border: 2.5px solid; border-radius: 50%; background: var(--surface); font-size: 14px; line-height: 1; text-shadow: none; }
+.stand-marker:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+#stand { position: fixed; left: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 56px); z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: start; column-gap: 12px; row-gap: 6px; width: 380px; max-width: calc(100% - 32px); max-height: calc(100% - 140px); overflow-y: auto; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+#stand h2 { grid-column: 1; margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; }
+#stand p, #stand ul { grid-column: 1; margin: 0; }
+#stand ul { padding-left: 18px; }
+#stand li + li { margin-top: 4px; }
+#stand-size, #stand-note { color: var(--gray); }
+#stand-close { grid-column: 2; grid-row: 1 / span 8; min-height: 36px; padding: 4px 12px; }
+#route-remove, #route-combine, #route-break, #route-break-all, #route-split { min-height: 36px; padding: 4px 12px; }
+/* Splitting a trail: a bar from one end to the other, cut like a clip on a timeline. */
+#split { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+#split-hint { color: var(--gray); font-size: 13px; line-height: 18px; }
+#split-track { position: relative; height: 32px; margin: 18px 8px 0; border-radius: 6px; background: var(--line); cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+.split-piece { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--on-ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.split-piece:first-child { border-radius: 6px 0 0 6px; }
+.split-piece:nth-last-child(1 of .split-piece) { border-radius: 0 6px 6px 0; }
+.split-piece:first-child:nth-last-child(1 of .split-piece) { border-radius: 6px; }
+.split-junction { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1.5px dotted var(--ink); opacity: 0.55; pointer-events: none; }
+.split-ghost { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--ink); opacity: 0.7; pointer-events: none; }
+#split .split-cut { position: absolute; top: -8px; bottom: -8px; width: 20px; min-height: 0; margin-left: -10px; padding: 0; border: 0; border-radius: 0; background: none; cursor: ew-resize; touch-action: none; }
+.split-cut::before { content: ""; position: absolute; top: 4px; bottom: 0; left: 8.5px; width: 3px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--surface); }
+.split-cut::after { content: ""; position: absolute; top: -2px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2.5px var(--ink); }
+.split-cut.chosen::after { background: var(--ink); box-shadow: inset 0 0 0 2.5px var(--ink), 0 0 0 1.5px var(--surface); }
+.split-cut:focus-visible { outline: none; }
+.split-cut:focus-visible::after { box-shadow: inset 0 0 0 2.5px var(--ink), 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.split-readout { position: absolute; bottom: calc(100% + 6px); left: 50%; padding: 1px 6px; border-radius: 4px; background: var(--ink); color: var(--on-ink); font-size: 12px; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+.split-cut .split-readout { bottom: calc(100% + 2px); }
+#split-ends { display: flex; justify-content: space-between; gap: 12px; margin: 0 8px; color: var(--gray); font-size: 12px; line-height: 16px; }
+#split-ends span:last-child { text-align: right; }
+#split-pieces { display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line); }
+#split-pieces[hidden] { display: none; }
+#split-pieces legend { float: left; width: 100%; padding: 8px 0 2px; color: var(--gray); font-size: 13px; line-height: 18px; font-weight: 400; }
+#split-pieces label { display: flex; align-items: center; gap: 8px; min-height: 36px; border-bottom: 1px solid var(--line); font-weight: 400; cursor: pointer; }
+#split-pieces input { flex: none; width: 16px; height: 16px; margin: 0; padding: 0; accent-color: var(--ink); }
+.split-swatch { flex: none; width: 14px; height: 4px; border-radius: 2px; }
+.split-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#split-pieces .miles { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#split-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#split-actions button { min-height: 36px; padding: 4px 12px; }
+#split-save { margin-left: auto; background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.edit-label { padding: 1px 6px; border-radius: 4px; background: var(--surface); color: var(--ink); font-size: 11px; line-height: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 0 0 1px var(--line); cursor: grab; }
+.edit-label.moved { box-shadow: 0 0 0 2px var(--ink); }
+.note-field { display: flex; flex-direction: column; gap: 4px; }
+.note-field label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 18px; }
+.note-field p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; min-height: 18px; color: var(--gray); font-size: 13px; line-height: 18px; }
+.note-field p button { min-height: 28px; padding: 2px 8px; }
+#route .note-field p:empty { display: block; }
+.find-open { display: flex; flex-direction: column; gap: 8px; }
+#panel-list .find-open > .meta { margin: -12px 0 4px; }
+#panel-list .find-open button { justify-content: center; width: auto; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; font-weight: 500; }
+#panel-list .find-open .note-field p button { min-height: 28px; padding: 2px 8px; }
+/* A neighbor's parcel: the town's details, then Dan's name for them. */
+.parcel-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; font-size: 13px; line-height: 18px; }
+.parcel-facts dt { color: var(--gray); }
+.parcel-facts dd { margin: 0; overflow-wrap: anywhere; }
+.parcel-name { display: flex; align-items: flex-end; gap: 8px; }
+.parcel-name label { display: flex; flex: 1; flex-direction: column; gap: 4px; font-size: 13px; line-height: 18px; }
+.parcel-name input { min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; }
+#panel-list .find-open .parcel-name button { min-height: 36px; padding: 6px 12px; }
+.find-on-map { display: none !important; }
+.note-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#panel-list h2 { margin: 16px 0 4px; color: var(--gray); font-size: 13px; line-height: 18px; font-weight: 600; }
+#panel-list button > span { display: flex; flex-direction: column; }
+#panel-list .meta, #route-status, #route-note, #route-segments label { color: var(--gray); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+#panel-detail, #hike-detail { display: flex; flex: 1; flex-direction: column; gap: 8px; }
+#detail-photo { width: 100%; border-radius: 8px; }
+label { font-weight: 500; }
+textarea, input, select { width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; resize: vertical; }
+#detail-meta, #hike-meta { margin: 0; color: var(--gray); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+dialog { width: 340px; max-width: calc(100% - 32px); padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; }
+dialog::backdrop { background: rgb(0 0 0 / 0.3); }
+dialog form { display: flex; flex-direction: column; gap: 8px; }
+dialog menu { display: flex; justify-content: flex-end; gap: 8px; margin: 8px 0 0; padding: 0; }
+/* A zero-size marker at the feature. The name and its leader fade in and out, and the name slides when it moves. */
+.label { width: 0; height: 0; pointer-events: none; }
+.label > * { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 200ms ease-out, transform 200ms ease-in-out; }
+.label.shown > * { opacity: 1; }
+.label.still > * { transition: none; }
+.label svg { width: 1px; height: 1px; overflow: visible; stroke-width: 0.6; stroke-opacity: 0.65; }
+.place-label { padding: 1px 4px; font-weight: 500; white-space: nowrap; }
+.label.shown .pick { pointer-events: auto; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .label > * { transition: none; } }
+/* Colored and haloed by fall-line.ts, to match the line and the map's paper in either theme. */
+.fall-label { padding: 1px 4px; font-size: 11px; line-height: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+/* Floats over the map, above the controls, so more trails can still be clicked. */
+#route { position: fixed; left: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 56px); display: flex; flex-direction: column; gap: 4px; width: 360px; max-height: calc(100% - 140px); padding: 12px 16px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow-y: auto; box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
+#route header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#route header button, #route-form button, #route-actions button, #route-rebase { min-height: 36px; padding: 4px 12px; }
+#route p { margin: 0; }
+#route p:empty { display: none; }
+#route-total { font-variant-numeric: tabular-nums; }
+#route-segments { margin: 8px 0 4px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+#route-segments li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+#route-segments li > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#route-segments .miles { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#route-segments label { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+#route-segments input { width: auto; margin: 0; }
+#route-segments button { min-height: 32px; padding: 4px 8px; border: 0; color: var(--gray); font-size: 13px; font-weight: 400; }
+#route-rebase { align-self: flex-start; margin-top: 8px; }
+#route-actions { display: none; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#route-actions:has(> :not([hidden])) { display: flex; }
+#route-form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+#route-form > div { display: flex; flex-wrap: wrap; gap: 8px; }
+#route-delete { margin-left: auto; }
+button:disabled { opacity: 0.45; cursor: default; }
+#trail-tip, #parcel-tip { position: fixed; z-index: 1; padding: 2px 8px; border-radius: 4px; background: var(--ink); color: var(--on-ink); font-size: 13px; line-height: 18px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+/* With the side panel open, the search box stays clear of it. */
+@media (min-width: 481px) { body:has(#panel:not([hidden])) #search { max-width: calc(100% - 388px); } }
+/* Narrower than this, a message or editing bar at the top center would meet the search box, so it drops below that row. */
+@media (max-width: 1200px) { #message, #edit-status, #label-bar { top: calc(max(16px, env(safe-area-inset-top)) + 52px); } }
+@media (max-width: 480px) {
+	/* On a phone Layers moves to the top right, beside the menu, as in Google Maps there, and the row keeps the lists. */
+	#layers-button { position: fixed; top: max(16px, env(safe-area-inset-top)); right: 104px; }
+	/* One width for both, so the row's gaps are exact: 16 px in, 8 px between. */
+	#layers-button, #menu-button { width: 80px; }
+	#layers { top: calc(max(16px, env(safe-area-inset-top)) + 52px); right: 16px; bottom: auto; left: auto; max-height: calc(100dvh - 200px); }
+	/* The search box takes the rest of the top row, up to Layers. */
+	#search { right: 192px; width: auto; max-width: none; }
+	/* While it has the cursor it takes the whole row, over Layers and the menu, as Google Maps does on a phone. */
+	#search:focus-within { right: 16px; z-index: 3; }
+	/* The lists fill the bottom row, and Locate and Add Pin sit side by side on a row above it. A phone pinches to zoom,
+	   and Google Maps shows no scale there either. */
+	#controls { flex-wrap: wrap-reverse; justify-content: flex-end; gap: 8px; }
+	#controls > div:first-child { flex: 1 0 100%; justify-content: space-between; gap: 4px; }
+	#controls > div:first-child button { padding: 8px 12px; }
+	#corner { flex-direction: row; }
+	#zoom, #scale { display: none; }
+	#route { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 108px); }
+	/* The cards in the bottom left clear both rows, Locate and Add Pin above the lists, as the route does. */
+	#slope, #crossing, #stand, #canopy { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 108px); }
+	#message { top: calc(max(16px, env(safe-area-inset-top)) + 52px); }
+	#panel { width: 100%; border-left: 0; }
+	#search-query { font-size: 16px; }
+	#edit-status, #label-bar { top: calc(max(16px, env(safe-area-inset-top)) + 52px); max-width: calc(100% - 32px); }
+	.find-on-map { display: flex !important; }
+	.note-field textarea, .parcel-name input { font-size: 16px; }
+	#print[open] { flex-direction: column; overflow-y: auto; }
+	#print aside { width: 100%; overflow-y: visible; border-right: 0; }
+	#print-preview { flex: none; height: 133vw; }
+	#route { right: 16px; width: auto; max-height: 40%; }
+	#route:has(#split:not([hidden])) { max-height: 60%; }
+}
+#map .maplibregl-canvas { outline: none; }

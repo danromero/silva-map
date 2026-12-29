@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "illustrated",
+  "version": 1,
+  "layout": {
+    "width_px": 1200,
+    "header_px": 112,
+    "title": "",
+    "subtitle": "",
+    "scale_miles": 0.1
+  },
+  "font_family": "Georgia",
+  "layers": [
+    "paper",
+    "base",
+    "topo",
+    "fields",
+    "texture",
+    "property",
+    "water",
+    "structures",
+    "trails",
+    "crossings",
+    "distances",
+    "labels",
+    "page"
+  ],
+  "hidden_layers": [],
+  "palette": {
+    "ink": "#352e27",
+    "paper": "#fffef9",
+    "water": "#36b9dc",
+    "neighbor": "#f0efb8",
+    "meadow": "#fff0a0",
+    "contour": "#7e9b54",
+    "tree": "#91aa63",
+    "grass": "#91ac61",
+    "boundary": "#8f816d",
+    "structure_fill": "#aaa28e",
+    "structure_stroke": "#514d43",
+    "leader": "#62694d",
+    "neighbor_label": "#777750",
+    "distance": "#686c55",
+    "water_label": "#247fa3",
+    "secondary": "#69665d",
+    "scale": "#555d42"
+  },
+  "sizes": {
+    "trail_halo": 5.4,
+    "trail": 3.15,
+    "water": 1.7,
+    "boundary": 1.15,
+    "structure": 1.05,
+    "place_label": 21,
+    "neighbor_label": 17,
+    "distance_label": 14,
+    "water_label": 19,
+    "title": 44,
+    "subtitle": 25
+  },
+  "terrain": {
+    "base_rgb": [
+      216,
+      238,
+      170
+    ],
+    "light_rgb": [
+      6,
+      5,
+      7
+    ],
+    "variation_rgb": [
+      4,
+      3,
+      5
+    ]
+  },
+  "texture": {
+    "spacing_projected_m": 168,
+    "seed": 0,
+    "grass_area_ids": []
+  },
+  "crossing": {
+    "style": "open-diamond",
+    "long_radius_px": 9,
+    "short_radius_px": 5.8,
+    "gap_long_radius_px": 12,
+    "gap_short_radius_px": 8
+  },
+  "visibility": {
+    "hidden_labels": [],
+    "hidden_features": []
+  },
+  "label_layouts": {
+    "print": {
+      "overrides": {},
+      "line_breaks": {}
+    }
+  },
+  "water_labels": [],
+  "reference_files": {
+    "terrain": "data/terrain-1m.tif",
+    "contours": "data/contours-10ft.geojson",
+    "water": "data/hydro-reference.geojson"
+  }
+}

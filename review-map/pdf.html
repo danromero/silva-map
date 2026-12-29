@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>PDF options</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="style.css">
+<style>
+body{flex-direction:row;background:var(--surface);color:var(--ink)}
+.options{flex:none;width:216px;padding:16px;overflow:auto;border-right:1px solid var(--hairline)}
+#download{width:100%}
+#status{margin:8px 0 12px;min-height:18px;font-size:13px;line-height:18px;color:var(--secondary)}
+.options fieldset{margin:0 0 12px;padding:0;border:0}
+#preview{flex:1;min-width:0;position:relative;background:var(--map)}
+#preview iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:700px){
+  body{flex-direction:column;height:auto;min-height:100dvh;overflow:auto}
+  .options{width:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--hairline)}
+  .options fieldset{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  #preview{flex:none;height:100dvh}
+}
+</style>
+</head>
+<body>
+<aside class="options">
+<button id="download" disabled>Download PDF</button>
+<p id="status" role="status" aria-live="polite"></p>
+<fieldset>
+<label class="check"><input type="checkbox" name="distances" checked>Trail distances</label>
+<label class="check"><input type="checkbox" name="names" checked>Place names</label>
+<label class="check"><input type="checkbox" name="zones" checked>Zones</label>
+<label class="check"><input type="checkbox" name="crossings" checked>Crossings</label>
+</fieldset>
+<fieldset>
+<label class="check"><input type="checkbox" name="meadows" checked>Meadows</label>
+<label class="check"><input type="checkbox" name="fields" checked>Neighbor fields</label>
+<label class="check"><input type="checkbox" name="buildings" checked>Buildings</label>
+<label class="check"><input type="checkbox" name="water" checked>Water</label>
+<label class="check"><input type="checkbox" name="walls" checked>Stone walls</label>
+<label class="check"><input type="checkbox" name="parcels" checked>Owned parcels</label>
+<label class="check"><input type="checkbox" name="neighbors" checked>Neighbor parcels</label>
+<label class="check"><input type="checkbox" name="terrain" checked>Terrain shading</label>
+<label class="check"><input type="checkbox" name="contours" checked>Contours</label>
+</fieldset>
+<fieldset>
+<label class="check"><input type="checkbox" name="key" checked>Key</label>
+<label class="check"><input type="checkbox" name="scale" checked>Scale and north</label>
+<label class="check"><input type="checkbox" name="notes" checked>Notes</label>
+</fieldset>
+</aside>
+<main id="preview"></main>
+<script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+const preview=document.getElementById('preview'),status_=document.getElementById('status'),download=document.getElementById('download');
+let shown=null,rendering=false,again=false;
+
+function show(url){
+  const frame=document.createElement('iframe');
+  frame.title='PDF preview';
+  frame.src=url+'#toolbar=0&navpanes=0&view=Fit';
+  // The old page stays up until the new one has loaded, so a toggle doesn't flash blank.
+  frame.addEventListener('load',()=>{for(const old of [...preview.children])if(old!==frame)old.remove();},{once:true});
+  preview.append(frame);
+}
+
+async function render(){
+  // One render at a time. Toggles made during it are covered by a single follow-up.
+  if(rendering){again=true;return;}
+  rendering=true;download.disabled=true;status_.textContent='Rendering…';
+  const hide=boxes.filter(box=>!box.checked).map(box=>box.name).join(',');
+  let ready=false;
+  try{
+    const response=await fetch('/map-custom.pdf?hide='+hide);
+    // A service started before this page existed answers 404 until it restarts.
+    if(!response.ok)throw new Error(response.status===404?'Restart the map to preview.':'Could not render. Change a layer to retry.');
+    const url=URL.createObjectURL(await response.blob());
+    if(shown)URL.revokeObjectURL(shown);
+    shown=url;show(url);ready=true;status_.textContent='';
+  }catch(error){status_.textContent=error instanceof TypeError?'The map isn’t running.':error.message;}
+  rendering=false;
+  if(again){again=false;render();return;}
+  // After a failure the last preview no longer matches the boxes, so it can't be downloaded.
+  download.disabled=!ready;
+}
+
+boxes.forEach(box=>box.addEventListener('change',render));
+download.addEventListener('click',()=>{const a=document.createElement('a');a.href=shown;a.download='trail-map-custom.pdf';a.click();});
+render();
+</script>
+</body>
+</html>

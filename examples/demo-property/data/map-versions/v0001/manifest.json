@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "revision": "v0001",
+  "parent": null,
+  "created_at": "2026-12-28T00:15:22.393041+00:00",
+  "message": "The first map of Spruce Lake, from boundary.geojson",
+  "changed_ids": [],
+  "removed_ids": [],
+  "raw_feature_count": 1,
+  "core_feature_count": 1,
+  "smoothing_script_sha256": "1f473acac18b6a3d4d43ccc7def8d0915a2065be5ebaef5b7668627b1f53f2b6",
+  "source_files": {
+    "sources/boundary/boundary.geojson": "5f971a6c938a9a83c3e4f04c1c9eb4e8abc9c2263c06c2521e4f47a1cba5d9e5",
+    "sources/boundary/seed.geojson": "67154de1e9f25c02774e9e3ba4d91914d031d73b1cb6ce83f2111c3d8764e5a0"
+  },
+  "files": {
+    "raw.geojson": "67154de1e9f25c02774e9e3ba4d91914d031d73b1cb6ce83f2111c3d8764e5a0",
+    "core.geojson": "67154de1e9f25c02774e9e3ba4d91914d031d73b1cb6ce83f2111c3d8764e5a0",
+    "display.geojson": "67154de1e9f25c02774e9e3ba4d91914d031d73b1cb6ce83f2111c3d8764e5a0",
+    "smoothing.json": "8550e7c8535490128040285b929fb1f1feed96014de2ba717c2ccfa7106da320"
+  },
+  "browser_source": {
+    "sha256": "5f971a6c938a9a83c3e4f04c1c9eb4e8abc9c2263c06c2521e4f47a1cba5d9e5",
+    "file": "boundary.geojson"
+  }
+}

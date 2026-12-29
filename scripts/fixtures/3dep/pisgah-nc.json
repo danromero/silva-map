@@ -1,0 +1,280 @@
+{
+ "bbox": [
+  -82.8,
+  35.3,
+  -82.78,
+  35.32
+ ],
+ "recorded": "2026-12-20",
+ "sources": {
+  "tnm": "https://tnmaccess.nationalmap.gov/api/v1/products",
+  "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+ },
+ "Digital Elevation Model (DEM) 1 meter": [
+  {
+   "title": "USGS 1 Meter 17 x33y391 NC_Phase5_2018_A18",
+   "publicationDate": "2022-05-12",
+   "boundingBox": {
+    "minX": -82.87015122199995,
+    "maxX": -82.75824062199996,
+    "minY": 35.22865971500005,
+    "maxY": 35.32043318600006
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x33y391_NC_Phase5_2018_A18.tif"
+  },
+  {
+   "title": "USGS 1 Meter 17 x33y392 NC_Phase5_2018_A18",
+   "publicationDate": "2022-05-12",
+   "boundingBox": {
+    "minX": -82.87223148099997,
+    "maxX": -82.76019005199998,
+    "minY": 35.318781931000046,
+    "maxY": 35.410559429000045
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NC_Phase5_2018_A18/TIFF/USGS_1M_17_x33y392_NC_Phase5_2018_A18.tif"
+  }
+ ],
+ "3dep-lidar-copc": [],
+ "Lidar Point Cloud (LPC)": [
+  {
+   "title": "USGS Lidar Point Cloud NC_PHASE3_2005 001943",
+   "publicationDate": "2014-09-16",
+   "sizeInBytes": 16453771,
+   "boundingBox": {
+    "minX": -82.82226163645497,
+    "maxX": -82.78748734486776,
+    "minY": 35.283364847753774,
+    "maxY": 35.31187380903878
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE3_2005/LAZ/USGS_LPC_NC_PHASE3_2005_001943.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_PHASE3_2005 001944",
+   "publicationDate": "2014-09-16",
+   "sizeInBytes": 17116807,
+   "boundingBox": {
+    "minX": -82.82355238376714,
+    "maxX": -82.7887658836675,
+    "minY": 35.31082082113135,
+    "maxY": 35.33933002614424
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE3_2005/LAZ/USGS_LPC_NC_PHASE3_2005_001944.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_PHASE3_2005 001953",
+   "publicationDate": "2014-09-16",
+   "sizeInBytes": 17576492,
+   "boundingBox": {
+    "minX": -82.78876584889228,
+    "maxX": -82.754001957831,
+    "minY": 35.2844175261104,
+    "maxY": 35.312917616970196
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE3_2005/LAZ/USGS_LPC_NC_PHASE3_2005_001953.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_PHASE3_2005 001954",
+   "publicationDate": "2014-09-16",
+   "sizeInBytes": 16540672,
+   "boundingBox": {
+    "minX": -82.79004528702471,
+    "maxX": -82.75526923023588,
+    "minY": 35.311873866048124,
+    "maxY": 35.34037414158084
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/NC_PHASE3_2005/LAZ/USGS_LPC_NC_PHASE3_2005_001954.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00856807_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 208969330,
+   "boundingBox": {
+    "minX": -82.80551361135,
+    "maxX": -82.7968191658344,
+    "minY": 35.30448623428732,
+    "maxY": 35.31161320990164
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00856807_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00856808_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 193779894,
+   "boundingBox": {
+    "minX": -82.79713960533981,
+    "maxX": -82.78844581106753,
+    "minY": 35.304749183832115,
+    "maxY": 35.31187560226135
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00856808_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00856811_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 225922236,
+   "boundingBox": {
+    "minX": -82.80519246526372,
+    "maxX": -82.79649881259071,
+    "minY": 35.29762219320148,
+    "maxY": 35.30474915532525
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00856811_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00856812_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 225141816,
+   "boundingBox": {
+    "minX": -82.79681916198943,
+    "maxX": -82.78812615918247,
+    "minY": 35.29788503852599,
+    "maxY": 35.30501147097137
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00856812_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00856915_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 223267763,
+   "boundingBox": {
+    "minX": -82.80615606480741,
+    "maxX": -82.7974601336926,
+    "minY": 35.318214260669386,
+    "maxY": 35.325341259815325
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00856915_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00856916_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 231587377,
+   "boundingBox": {
+    "minX": -82.7977806491279,
+    "maxX": -82.7890853681843,
+    "minY": 35.318477253916804,
+    "maxY": 35.32560372323973
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00856916_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00856919_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 233762060,
+   "boundingBox": {
+    "minX": -82.8058348116217,
+    "maxX": -82.79713960662168,
+    "minY": 35.311350265961636,
+    "maxY": 35.318477253916804
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00856919_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00856920_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 216885741,
+   "boundingBox": {
+    "minX": -82.79746010019365,
+    "maxX": -82.78876554654191,
+    "minY": 35.31161323735783,
+    "maxY": 35.31873966807969
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00856920_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00857805_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 189228989,
+   "boundingBox": {
+    "minX": -82.78876554526286,
+    "maxX": -82.78007240109018,
+    "minY": 35.305011526932326,
+    "maxY": 35.31213741557918
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00857805_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00857806_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 186581094,
+   "boundingBox": {
+    "minX": -82.78039142868535,
+    "maxX": -82.77169893602944,
+    "minY": 35.30527326358218,
+    "maxY": 35.312398594936646
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00857806_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00857809_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 196869665,
+   "boundingBox": {
+    "minX": -82.7884458097887,
+    "maxX": -82.77975345824933,
+    "minY": 35.29814744219159,
+    "maxY": 35.30527331744898
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00857809_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00857810_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 190476945,
+   "boundingBox": {
+    "minX": -82.78007240109018,
+    "maxX": -82.77138070095671,
+    "minY": 35.298409211999015,
+    "maxY": 35.30553453001464
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00857810_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00857913_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 216624909,
+   "boundingBox": {
+    "minX": -82.78940517806916,
+    "maxX": -82.78071054871425,
+    "minY": 35.31873966807969,
+    "maxY": 35.325865580069866
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00857913_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00857914_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 189287209,
+   "boundingBox": {
+    "minX": -82.781029653035,
+    "maxX": -82.77233567540112,
+    "minY": 35.319001503152556,
+    "maxY": 35.32612685775636
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00857914_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00857917_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 225850640,
+   "boundingBox": {
+    "minX": -82.78908533468513,
+    "maxX": -82.78039143123779,
+    "minY": 35.31187560226135,
+    "maxY": 35.319001503152556
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00857917_.laz"
+  },
+  {
+   "title": "USGS Lidar Point Cloud NC_Phase5_2018_A18 LA_37_00857918_",
+   "publicationDate": "2021-11-29",
+   "sizeInBytes": 184455864,
+   "boundingBox": {
+    "minX": -82.78071051521488,
+    "maxX": -82.77201726338329,
+    "minY": 35.31213741557918,
+    "maxY": 35.31926275912988
+   },
+   "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NC_Phase5_2018_A18/NC_Phase5_Transylvania_2017/LAZ/USGS_LPC_NC_Phase5_2018_A18_LA_37_00857918_.laz"
+  }
+ ]
+}

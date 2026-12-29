@@ -1,0 +1,988 @@
+{
+ "about": "What the phone sends, and whether the Worker takes it. Each `wire` is one change exactly as the phone encodes it: ios/SilvaTests/SharedRulesTests.swift builds it from the phone's own types and compares, and checks the phone's own test of a task change agrees with `valid`. cloud/test/shared-rules.test.ts sends each to the Worker alone, which answers 200 when it's valid and 400 when it isn't. `phone: false` cases are ones the phone has no way to write.",
+ "tasks": [
+  {
+   "name": "a routine task on a trail, with everything",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "Buck it and stack it by the gate.",
+    "kind": "routine",
+    "every_days": 14,
+    "due_on": "2026-11-12",
+    "assignee": "worker@example.com",
+    "place_kind": "trail",
+    "place_id": "network-0123",
+    "place_name": "Armadillo Path",
+    "latitude": 36.756,
+    "longitude": -92.142,
+    "photo_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "a one-off with nothing else",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a routine every 730 days",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "routine",
+    "every_days": 730,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a routine every 0 days",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "routine",
+    "every_days": 0,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a routine every 731 days",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "routine",
+    "every_days": 731,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a routine with no interval",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "routine",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a title of 200 UTF-16 units, as JavaScript counts",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a title of 201 UTF-16 units",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲x",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "an empty title",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a detail of 2000 characters",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a detail of 2001 characters",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "due on a leap day",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": "2028-02-29",
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "due on a day that does not exist",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": "2026-02-30",
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "due on a date written short",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": "2026-1-05",
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "assigned to an address of three characters",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": "a@b",
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "assigned to an address of two characters",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": "ab",
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a latitude with no longitude",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": 36.68,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a latitude past the pole",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": 90.5,
+    "longitude": -92.13,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a place of a kind the map has no use for",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": "road",
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "an empty place name",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": "",
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a place name of 120 characters",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a place name of 121 characters",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a photo named in capitals",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  {
+   "name": "an ID in capitals",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-ABCDEF003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "once",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a delete",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "deleted": true
+   }
+  },
+  {
+   "name": "a report at a point with a photo",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "report",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Culvert blocked",
+    "detail": "",
+    "place_kind": "point",
+    "place_id": null,
+    "place_name": null,
+    "latitude": 36.756,
+    "longitude": -92.142,
+    "photo_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "a report with no title",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "report",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "",
+    "detail": "",
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a report withdrawn",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "report",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "deleted": true
+   }
+  },
+  {
+   "name": "a check-off with a note and a photo",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "complete",
+    "id": "00000000-0000-4000-8000-abcdef003311",
+    "task_id": "00000000-0000-4000-8000-abcdef003301",
+    "done_at": 1794297600000,
+    "done_on": "2026-11-10",
+    "note": "Done before lunch",
+    "photo_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "a check-off on a day that does not exist",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "complete",
+    "id": "00000000-0000-4000-8000-abcdef003311",
+    "task_id": "00000000-0000-4000-8000-abcdef003301",
+    "done_at": 1794297600000,
+    "done_on": "2026-11-31",
+    "note": "",
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a check-off with a note of 2001 characters",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "complete",
+    "id": "00000000-0000-4000-8000-abcdef003311",
+    "task_id": "00000000-0000-4000-8000-abcdef003301",
+    "done_at": 1794297600000,
+    "done_on": "2026-11-10",
+    "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "a check-off for a task named in capitals",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "op": "complete",
+    "id": "00000000-0000-4000-8000-abcdef003311",
+    "task_id": "00000000-0000-4000-8000-ABCDEF003301",
+    "done_at": 1794297600000,
+    "done_on": "2026-11-10",
+    "note": "",
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "an undo",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "undo",
+    "id": "00000000-0000-4000-8000-abcdef003311"
+   }
+  },
+  {
+   "name": "a dismiss",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "dismiss",
+    "id": "00000000-0000-4000-8000-abcdef003301"
+   }
+  },
+  {
+   "name": "a reopen",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "op": "reopen",
+    "id": "00000000-0000-4000-8000-abcdef003301"
+   }
+  },
+  {
+   "name": "a routine every 14.5 days",
+   "phone": false,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "kind": "routine",
+    "every_days": 14.5,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  },
+  {
+   "name": "an operation the service has no word for",
+   "phone": false,
+   "valid": false,
+   "wire": {
+    "op": "archive",
+    "id": "00000000-0000-4000-8000-abcdef003301"
+   }
+  },
+  {
+   "name": "a save with no kind",
+   "phone": false,
+   "valid": false,
+   "wire": {
+    "op": "save",
+    "id": "00000000-0000-4000-8000-abcdef003301",
+    "title": "Clear the downed birch",
+    "detail": "",
+    "every_days": null,
+    "due_on": null,
+    "assignee": null,
+    "place_kind": null,
+    "place_id": null,
+    "place_name": null,
+    "latitude": null,
+    "longitude": null,
+    "photo_hash": null
+   }
+  }
+ ],
+ "waypoints": [
+  {
+   "name": "a waypoint with a photo and accuracy",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003331",
+    "name": "Big hemlock",
+    "latitude": 36.756,
+    "longitude": -92.142,
+    "created_at": 1794297600000,
+    "deleted": false,
+    "base_seq": 0,
+    "accuracy": 4.5,
+    "photo_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "thumb_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   }
+  },
+  {
+   "name": "a waypoint with nothing optional, which the phone leaves out",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003331",
+    "name": "Big hemlock",
+    "latitude": 36.756,
+    "longitude": -92.142,
+    "created_at": 1794297600000,
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "a deleted waypoint",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003331",
+    "name": "Big hemlock",
+    "latitude": 36.756,
+    "longitude": -92.142,
+    "created_at": 1794297600000,
+    "deleted": true,
+    "base_seq": 7
+   }
+  },
+  {
+   "name": "a name of 280 UTF-16 units",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003331",
+    "name": "🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲",
+    "latitude": 36.756,
+    "longitude": -92.142,
+    "created_at": 1794297600000,
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "a name of 281 UTF-16 units, though only 141 characters",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003331",
+    "name": "🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲x",
+    "latitude": 36.756,
+    "longitude": -92.142,
+    "created_at": 1794297600000,
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "an empty name",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003331",
+    "name": "",
+    "latitude": 36.756,
+    "longitude": -92.142,
+    "created_at": 1794297600000,
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "a latitude past the pole",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003331",
+    "name": "Big hemlock",
+    "latitude": 91.0,
+    "longitude": -92.142,
+    "created_at": 1794297600000,
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "a negative accuracy",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003331",
+    "name": "Big hemlock",
+    "latitude": 36.756,
+    "longitude": -92.142,
+    "created_at": 1794297600000,
+    "deleted": false,
+    "base_seq": 0,
+    "accuracy": -1.0
+   }
+  },
+  {
+   "name": "a negative base",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003331",
+    "name": "Big hemlock",
+    "latitude": 36.756,
+    "longitude": -92.142,
+    "created_at": 1794297600000,
+    "deleted": false,
+    "base_seq": -1
+   }
+  }
+ ],
+ "hikes": [
+  {
+   "name": "a finished hike",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003341",
+    "name": "Morning loop",
+    "activity": "hike",
+    "map_revision": "v0052",
+    "started_at": 1794297600000,
+    "ended_at": 1794301200000,
+    "distance_m": 4200.5,
+    "active_seconds": 3400,
+    "point_count": 1800,
+    "segment_count": 1,
+    "track_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "a ski run",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003341",
+    "name": "Morning loop",
+    "activity": "ski",
+    "map_revision": "v0052",
+    "started_at": 1794297600000,
+    "ended_at": 1794301200000,
+    "distance_m": 4200.5,
+    "active_seconds": 3400,
+    "point_count": 1800,
+    "segment_count": 1,
+    "track_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "a hike deleted before its track went up",
+   "phone": true,
+   "valid": true,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003341",
+    "name": "Morning loop",
+    "activity": "hike",
+    "map_revision": "v0052",
+    "started_at": 1794297600000,
+    "ended_at": 1794301200000,
+    "distance_m": 4200.5,
+    "active_seconds": 3400,
+    "point_count": 1800,
+    "segment_count": 1,
+    "deleted": true,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "a hike with no track",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003341",
+    "name": "Morning loop",
+    "activity": "hike",
+    "map_revision": "v0052",
+    "started_at": 1794297600000,
+    "ended_at": 1794301200000,
+    "distance_m": 4200.5,
+    "active_seconds": 3400,
+    "point_count": 1800,
+    "segment_count": 1,
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "a hike that ends before it starts",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003341",
+    "name": "Morning loop",
+    "activity": "hike",
+    "map_revision": "v0052",
+    "started_at": 1794297600000,
+    "ended_at": 1794297599000,
+    "distance_m": 4200.5,
+    "active_seconds": 3400,
+    "point_count": 1800,
+    "segment_count": 1,
+    "track_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "an activity in capitals",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003341",
+    "name": "Morning loop",
+    "activity": "Ski",
+    "map_revision": "v0052",
+    "started_at": 1794297600000,
+    "ended_at": 1794301200000,
+    "distance_m": 4200.5,
+    "active_seconds": 3400,
+    "point_count": 1800,
+    "segment_count": 1,
+    "track_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "a map revision of 41 characters",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003341",
+    "name": "Morning loop",
+    "activity": "hike",
+    "map_revision": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+    "started_at": 1794297600000,
+    "ended_at": 1794301200000,
+    "distance_m": 4200.5,
+    "active_seconds": 3400,
+    "point_count": 1800,
+    "segment_count": 1,
+    "track_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "deleted": false,
+    "base_seq": 0
+   }
+  },
+  {
+   "name": "a name of 281 UTF-16 units",
+   "phone": true,
+   "valid": false,
+   "wire": {
+    "id": "00000000-0000-4000-8000-abcdef003341",
+    "name": "🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲🌲x",
+    "activity": "hike",
+    "map_revision": "v0052",
+    "started_at": 1794297600000,
+    "ended_at": 1794301200000,
+    "distance_m": 4200.5,
+    "active_seconds": 3400,
+    "point_count": 1800,
+    "segment_count": 1,
+    "track_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "deleted": false,
+    "base_seq": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "bbox": [
+  -147.7,
+  64.8,
+  -147.68,
+  64.82
+ ],
+ "recorded": "2026-12-20",
+ "sources": {
+  "tnm": "https://tnmaccess.nationalmap.gov/api/v1/products",
+  "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+ },
+ "Digital Elevation Model (DEM) 1 meter": [],
+ "National Elevation Dataset (NED) 1/3 arc-second": [
+  {
+   "title": "USGS 1/3 Arc Second n65w148 20120601",
+   "publicationDate": "2012-06-01",
+   "boundingBox": {
+    "minX": -148.00055555619343,
+    "maxX": -146.99944444400538,
+    "minY": 63.99944444370709,
+    "maxY": 65.00055555589512
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n65w148/USGS_13_n65w148_20120601.tif"
+  },
+  {
+   "title": "USGS 13 arc-second n65w148 1 x 1 degree",
+   "publicationDate": "2018-11-07",
+   "boundingBox": {
+    "minX": -148.000555555294,
+    "maxX": -146.999444444905,
+    "minY": 63.9994444446064,
+    "maxY": 65.0005555549958
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n65w148/USGS_13_n65w148_20181107.tif"
+  }
+ ],
+ "3dep-lidar-copc": [
+  {
+   "id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_FB17_3312_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_FB17_3311_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_FB17_3224_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_FB17_3223_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_FB17_3136_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_FB17_3135_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_FB17_3058_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_FB17_3057_LAS_2018",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_AK_FairbanksNSB_QL1_2017_LAS_2018",
+    "start_datetime": "2018-01-01T00:00:00.000000Z",
+    "end_datetime": "2018-01-01T00:00:00.000000Z"
+   }
+  }
+ ]
+}

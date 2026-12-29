@@ -1,0 +1,38 @@
+.venv
+__pycache__/
+.DS_Store
+node_modules/
+tmp/
+.env
+.env.*
+!.env.example
+*.gpkg-wal
+*.gpkg-shm
+*.sqlite3-wal
+*.sqlite3-shm
+.*.install
+
+# A property at the repository root (docs/engine/hosting.md): its local database, locks and rebuilt files
+/data/.application/
+/data/.*.lock
+/data/.import-recovery/
+/review-map/standalone/
+
+# Xcode
+DerivedData/
+DerivedData.noindex/
+ios/build/
+**/xcuserdata/
+*.xcuserstate
+*.ipa
+*.xcarchive/
+*.xcresult/
+
+# Signing files never belong in Git
+*.mobileprovision
+*.p12
+*.p8
+
+# Cloudflare
+.wrangler/
+.cloudflare/

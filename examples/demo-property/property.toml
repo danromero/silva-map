@@ -1,0 +1,48 @@
+# Spruce Lake, the demo property: every feature the engine has, on public land with everything on it made up (README.md).
+# Every key not here has its default: examples/property.example.toml lists them all, and docs/engine/property-config.md says
+# what each does.
+
+[property]
+name = "Spruce Lake"
+
+[area]
+bbox = [-79.602, 38.6937, -79.5765, 38.7133]   # west, south, east, north: 500 m around the boundary, less in the east, where the lidar stops
+local_crs = "EPSG:26917"   # the NAD83 UTM zone of the bbox centre
+center_lat = 38.7035   # the bbox centre's latitude
+
+[sources]
+# Made up, by make_demo.py. A real property's come from its county, its state and its forester.
+parcels = "file:sources/parcels/parcels.geojson"
+stone_walls = "file:sources/stone-walls/walls.geojson"
+
+[credits]
+lines = ["Terrain, lidar and water: USGS", "Wetlands: USFWS National Wetlands Inventory",
+         "Trails, buildings, parcels, stone walls and forest stands: made up for this demo"]
+pdf_footer = "Made-up parcels"
+
+[features]
+rock_markers = ["Table Rock"]
+cascade = "Stepping Stones"
+
+[features.eaves]   # how high each building's walls stand in 3D, in metres
+Cabin = 4.2
+Barn = 5.0
+Woodshed = 2.4
+Boathouse = 3.0
+
+[modules]
+# Everything but `illustrated`, the painted print, which only builds for the repository's own property so far, and `hosted`,
+# which needs a Cloudflare account: scripts/run_local_map.cjs runs the hosted map without one.
+enabled = ["boundary", "trails", "terrain", "water", "wetlands", "roads_names", "buildings", "parcels", "stone_walls",
+           "equipment_slope", "fall_line", "canopy", "trees_3d", "stands", "pdf", "gpkg", "standalone", "package"]
+
+[modules.equipment_slope]
+label = "Tractor slopes"
+
+[modules.stands]
+plan = "sources/forest-plan/stands.geojson"
+source = "Made up for this demo, on real ground."
+evergreen_stand = "B"
+hardwood_stand = "C"
+bucket_stand = "C"
+owl_stand = "A"

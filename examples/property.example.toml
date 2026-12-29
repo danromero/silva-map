@@ -1,0 +1,144 @@
+# A property pack's settings: copy this to <your pack>/property.toml. Every key is shown with its default, commented out.
+# Uncomment a key only to change it. Paths are relative to the pack folder. The reference is docs/engine/property-config.md.
+#
+# Identifiers in [deploy] and [ios] are not secrets. Tokens and passwords never go in this file: they stay in your
+# Keychain, environment or Worker secrets.
+
+[property]
+# name = "My Property"            # titles on the PDF, GPX and print
+# slug = ""                       # file names, such as <slug>-trail-map.pdf; empty means made from the name
+# units = "imperial"              # or "metric"
+
+[area]
+bbox = [-82.8, 35.3, -82.7, 35.4]   # required: west, south, east, north in degrees, around the property; `build_property.py init` writes it
+# local_crs = "auto"              # "auto" is the NAD83 UTM zone of the bbox centre (EPSG:269NN), else any "EPSG:<code>"
+# center_lat = 35.35              # default: the bbox centre's latitude
+# survey_crs = ""                 # the CRS of a survey's own files, for a module that reads them; empty means none
+
+[paths]
+# package = "build/package"       # the map package the hosted map and the phone read
+# pdf_dir = "build/pdf"
+# gpkg = "build/property.gpkg"
+# seed = "sources/boundary/seed.geojson"   # the first revision's geometry
+# hosted = "build/hosted"         # the hosted map's copies of the 3D trees and canopy: trees3d/ and terrain/
+# database = "data/.application/silva.sqlite3"   # the desktop map's own database: never change it once it holds data
+
+[terrain]
+# dem_file = "data/terrain-1m.tif"
+# slope_file = "data/slope-percent.tif"
+# dem_project = "auto"            # a USGS 1 m DEM project name; "auto" picks the newest covering the bbox
+# dem_tiles = []                  # tile names within the project; empty means every tile covering the bbox
+# lidar_collection = "auto"       # a USGS lidar project id for the point cloud; "auto" picks one
+# lidar_label = "USGS lidar"      # how the credits and the tree height card name the lidar
+# lidar_flown = []                # the first and last day flown, ["YYYY-MM-DD", "YYYY-MM-DD"]; empty if unknown
+# canopy_file = "data/canopy-height-1m.tif"
+# canopy_cap_m = 100              # canopy heights above this are treated as birds or stray returns
+
+[sources]                         # each is "file:<path>", a national fetcher, or "none"
+# water = "nhd"                   # USGS National Hydrography Dataset
+# wetlands = "nwi"                # USFWS National Wetlands Inventory
+# stone_walls = "none"            # file only
+# roads = "tiger"                 # Census TIGER roads
+# names = "gnis"                  # USGS place names
+# buildings = "microsoft"         # Microsoft building footprints (ODbL; the credit is added for you)
+# parcels = "none"                # file only: your county's parcel export
+# main_stream = ""                # the stream whose name the map labels first; empty means none
+# folders = []                    # more folders in sources/ to list in a new revision's manifest
+
+[credits]
+# lines = ["USGS 3DEP"]           # data credits shown in the apps
+# pdf_footer = "Tax parcels"      # names the parcel source in the PDF's footnote
+
+[features]
+# eaves = {}                      # buildings drawn in 3D with walls, name to eave height in metres: { Cabin = 3.0 }
+# rock_markers = []               # place names drawn with the boulder mark
+# reference_trails = []           # reference layers the PDF draws as dashed lines
+# cascade = ""                    # the crossing with a cascade below it, drawn on the painted base map
+# label_directions = {}           # where the PDF tries a label first, by name: { Cabin = "left" }; right, left, top, bottom or center
+# notes = "data/feature-notes.json"   # notes shown on map features, keyed by feature id
+
+[modules]
+# enabled = ["boundary", "trails", "terrain", "water", "wetlands", "roads_names", "buildings", "equipment_slope", "fall_line", "canopy", "trees_3d", "pdf", "gpkg", "standalone", "package", "hosted"]
+# Also available: "parcels", "stone_walls", "stands", "illustrated". A module whose inputs are missing is skipped, with
+# its reason, by `build_property.py doctor`. Your own modules go in the pack's modules/ folder (docs/engine/modules.md).
+#
+# A module's own settings go in a [modules.<name>] table, which that module checks. For example:
+#
+#   [modules.equipment_slope]
+#   label = "Equipment slopes"    # the switch's name in Layers
+#   machine = ""                  # the machine named in its notes; empty means none
+#   # The tiers: from (degrees), text, and an overlay color with its opacity out of 255. These are the defaults.
+#   [[modules.equipment_slope.tiers]]
+#   from = 0
+#   text = "Gentle ground"
+#   [[modules.equipment_slope.tiers]]
+#   from = 10
+#   text = "Drive straight up or down"
+#   color = "#f0cd46"
+#   opacity = 120
+#   [[modules.equipment_slope.tiers]]
+#   from = 15
+#   text = "Steep: don't cross or turn"
+#   color = "#eb8228"
+#   opacity = 175
+#   [[modules.equipment_slope.tiers]]
+#   from = 20
+#   text = "Too steep: stay off"
+#   color = "#c81e1e"
+#   opacity = 215
+#
+#   [modules.trees_3d]
+#   measured = ""                 # a file of measured treetops; empty means lidar crowns only
+#   grids = ""                    # a drone survey only: the folder of its cloud's grids (sample.laz, highest.tif, clips/), usually outside Git
+#   canopy = ""                   # the survey's measured canopy height grid
+#   source = ""                   # the credit index.json names; empty means a generic one
+#
+#   [modules.stands]
+#   plan = ""                     # the forest plan's stands file (GeoJSON); the stands module is off until it's set
+#   source = ""                   # the plan's credit, under each stand's card; empty means none
+#   evergreen_stand = ""          # the stand_id canopy_trees.py learns evergreens from
+#   hardwood_stand = ""           # and hardwoods
+#   bucket_stand = ""             # the stand_id whose sugar maple carries a sap bucket; empty means none
+#   owl_stand = ""                # the stand_id with an owl, deer prints and a blazed hemlock; empty means none
+#   meters_per_pixel = [1.0, 1.0] # the map's scale at zoom 15 and 20; leave it out to work it out from center_lat
+
+[illustrated]
+# profile_id = "illustrated"
+
+[brand]
+# app_name = "Silva"
+# color = "#004225"
+# icon = ""                       # an SVG in the pack; empty means the engine's own mark
+
+[basemaps]
+# imagery = "usgs"                # USGS Imagery Only (public domain), or "esri" if its terms suit you
+
+[deploy]                          # Cloudflare; the hosted map is on only when map_host is set
+# worker = "silva"
+# d1_name = "silva"
+# d1_id = ""
+# r2_bucket = "silva-files"
+# account_id = ""
+# home_host = ""                  # e.g. "example.com"
+# map_host = ""                   # e.g. "map.example.com"
+# check_host = ""                 # e.g. "check.example.com"
+# access_team = ""                # your Cloudflare Zero Trust team name
+# access_aud = ""                 # the Access application's audience tag
+# access_retired_issuer = ""      # a former team name still accepted, if you renamed it
+# access_retired_until = ""       # the day it stops, such as "2030-06-01"; needed for it to be accepted
+# editors = []                    # the addresses that may edit the map on the hosted map
+# github_repo = ""                # "owner/repo", for map edits from the hosted map; empty turns them off
+# user_agent = "silva-map"
+# keychain_deploy = "silva-cloudflare-deploy"
+# keychain_desktop = "silva-cloud-desktop"
+# backup_dir = "~/Silva Backups"
+# launchd_prefix = ""             # reverse DNS for the Mac's scheduled jobs, e.g. "com.example.silva"
+
+[ios]                             # your own Apple Developer account
+# team_id = ""
+# bundle_id = ""                  # e.g. "com.example.silva"; the development build adds ".dev"
+# app_name = "Silva"
+# dev_name = ""                   # empty means app_name plus " Dev"
+# url_scheme = "silva"
+# data_folder = "Silva"           # where the app keeps hikes on the phone: never change it once a phone has data
+# private_name = ""               # a name found only on your own map; testflight.sh stops an upload that contains it

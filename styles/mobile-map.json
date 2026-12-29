@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "inherits": "styles/illustrated.json",
+  "label_font": "-apple-system, system-ui, sans-serif",
+  "light": {
+    "map": "#dfe6cc",
+    "meadow": "#f0efb8"
+  },
+  "dark": {
+    "map": "#30372b",
+    "ink": "#e8e9d9",
+    "paper": "#30372b",
+    "meadow": "#414b32",
+    "neighbor": "#414b32",
+    "water": "#71bdd1",
+    "contour": "#9daa7b",
+    "boundary": "#b4a58a",
+    "structure_fill": "#8c8776",
+    "structure_stroke": "#d1cfb8",
+    "leader": "#bec6a4",
+    "neighbor_label": "#c0c7a8",
+    "distance": "#d0d5bb"
+  },
+  "sizes": {
+    "trail": 2.6,
+    "trail_halo": 4.8,
+    "water": 1.4,
+    "contour": 0.65,
+    "boundary": 1,
+    "structure": 1,
+    "crossing_scale": 0.8
+  },
+  "zoom": {
+    "detail_contours": 17,
+    "distances": 18,
+    "neighbor_labels": 17,
+    "compact_labels": 16,
+    "place_labels": 15,
+    "exact_owner_labels": 17
+  },
+  "compact_label_ids": [],
+  "terrain": {
+    "width_px": 1888,
+    "variation_center_m": null,
+    "variation_range_m": null,
+    "dark_tint_strength": 0.55,
+    "edge_blend_px": 48
+  },
+  "labels": {
+    "size": 11,
+    "overview_margin": 0.35,
+    "fade_duration_ms": 200,
+    "max_gap": 26,
+    "leader_gap": 12
+  }
+}

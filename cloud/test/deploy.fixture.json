@@ -1,0 +1,19 @@
+{
+	"format": 1,
+	"worker": "example-map",
+	"d1_name": "example-map",
+	"r2_bucket": "example-map-files",
+	"home_host": "example.com",
+	"map_host": "map.example.com",
+	"check_host": "check.example.com",
+	"access_team_domain": "https://example-team.cloudflareaccess.com",
+	"access_aud": "example-audience",
+	"access_retired_issuers": ["https://old-example-team.cloudflareaccess.com"],
+	"access_retired_until": "2030-06-01",
+	"editors": ["owner@example.com"],
+	"github_repo": "example/property-map",
+	"user_agent": "example-map",
+	"connect_scheme": "examplemap",
+	"center_lat": 35.35,
+	"brand": {"app_name": "Silva", "color": "#004225", "dark": "#1f6b47", "shade": "#00301B", "icon_svg": null}
+}

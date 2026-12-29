@@ -1,0 +1,150 @@
+{
+  "about": "The task rules, as scenarios each starting from nothing, run by the Worker (cloud/src/tasks.ts) in cloud/test/shared-rules.test.ts, the hosted map checks' stand-in (scripts/hosted-map/stand-in.cjs) in scripts/test_shared_rules.py, and on the phone (ios/SilvaTests/SharedRulesTests.swift) by its test service and by TaskBoard, which applies what a change will do before the service answers. Each step is one POST /api/tasks from one person: `http` when the whole request is refused, otherwise each change's status. `tasks` and `completions` after a step are what an assigner then reads; `views` at the end are what each person reads: the tasks they see, the ones gone from their list, and the check-offs they see.",
+  "people": {"owner@example.com": "assigner", "worker@example.com": "worker", "helper@example.com": "worker", "guest@example.com": "guest"},
+  "scenarios": [
+    {
+      "name": "a routine's next due date follows the day it was done, and undoing restores it",
+      "steps": [
+        {"as": "owner@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "title": "Mow the meadow", "detail": "", "kind": "routine", "every_days": 14, "due_on": "2026-11-10", "assignee": "worker@example.com"}], "statuses": ["applied"]},
+        {"as": "worker@example.com", "changes": [{"op": "complete", "id": "00000000-0000-4000-8000-abcdef003311", "task_id": "00000000-0000-4000-8000-abcdef003301", "done_at": 1794470400000, "done_on": "2026-11-12", "note": ""}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003301": {"status": "open", "due_on": "2026-11-26"}}},
+        {"as": "worker@example.com", "changes": [{"op": "undo", "id": "00000000-0000-4000-8000-abcdef003311"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003301": {"status": "open", "due_on": "2026-11-10"}}, "completions": {"00000000-0000-4000-8000-abcdef003311": {"undone": true}}}
+      ]
+    },
+    {
+      "name": "a one-off stays done until every check-off is taken back",
+      "steps": [
+        {"as": "owner@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "title": "Clear the downed birch", "detail": "", "kind": "once", "due_on": "2026-11-10", "assignee": "worker@example.com"}], "statuses": ["applied"]},
+        {"as": "worker@example.com", "changes": [{"op": "complete", "id": "00000000-0000-4000-8000-abcdef003311", "task_id": "00000000-0000-4000-8000-abcdef003301", "done_at": 1794297600000, "done_on": "2026-11-10", "note": "Half of it"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003301": {"status": "done", "due_on": "2026-11-10"}}},
+        {"as": "owner@example.com", "changes": [{"op": "complete", "id": "00000000-0000-4000-8000-abcdef003312", "task_id": "00000000-0000-4000-8000-abcdef003301", "done_at": 1794384000000, "done_on": "2026-11-11", "note": "The rest"}], "statuses": ["applied"]},
+        {"as": "worker@example.com", "changes": [{"op": "undo", "id": "00000000-0000-4000-8000-abcdef003311"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003301": {"status": "done"}}, "completions": {"00000000-0000-4000-8000-abcdef003311": {"undone": true}, "00000000-0000-4000-8000-abcdef003312": {"undone": false}}},
+        {"as": "owner@example.com", "changes": [{"op": "undo", "id": "00000000-0000-4000-8000-abcdef003312"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003301": {"status": "open"}}}
+      ]
+    },
+    {
+      "name": "sending a change again changes nothing, and nobody can use another person's check-off",
+      "steps": [
+        {"as": "owner@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "title": "Clear the downed birch", "detail": "", "kind": "once", "assignee": "worker@example.com"}], "statuses": ["applied"]},
+        {"as": "worker@example.com", "changes": [
+          {"op": "complete", "id": "00000000-0000-4000-8000-abcdef003311", "task_id": "00000000-0000-4000-8000-abcdef003301", "done_at": 1794297600000, "done_on": "2026-11-10", "note": ""},
+          {"op": "complete", "id": "00000000-0000-4000-8000-abcdef003311", "task_id": "00000000-0000-4000-8000-abcdef003301", "done_at": 1794297600000, "done_on": "2026-11-10", "note": ""}], "statuses": ["applied", "unchanged"]},
+        {"as": "owner@example.com", "changes": [{"op": "complete", "id": "00000000-0000-4000-8000-abcdef003311", "task_id": "00000000-0000-4000-8000-abcdef003301", "done_at": 1794297600000, "done_on": "2026-11-10", "note": ""}], "statuses": ["forbidden"]},
+        {"as": "worker@example.com", "changes": [{"op": "undo", "id": "00000000-0000-4000-8000-abcdef003311"}, {"op": "undo", "id": "00000000-0000-4000-8000-abcdef003311"}], "statuses": ["applied", "unchanged"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003301": {"status": "open"}}},
+        {"as": "worker@example.com", "changes": [
+          {"op": "undo", "id": "00000000-0000-4000-8000-abcdef003312"},
+          {"op": "complete", "id": "00000000-0000-4000-8000-abcdef003313", "task_id": "00000000-0000-4000-8000-abcdef003302", "done_at": 1794297600000, "done_on": "2026-11-10", "note": ""}], "statuses": ["missing", "missing"]}
+      ]
+    },
+    {
+      "name": "a worker only checks off their own work and changes nothing else",
+      "steps": [
+        {"as": "owner@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "title": "Clear the downed birch", "detail": "", "kind": "once", "assignee": "worker@example.com"}], "statuses": ["applied"]},
+        {"as": "helper@example.com", "changes": [{"op": "complete", "id": "00000000-0000-4000-8000-abcdef003311", "task_id": "00000000-0000-4000-8000-abcdef003301", "done_at": 1794297600000, "done_on": "2026-11-10", "note": ""}], "statuses": ["forbidden"]},
+        {"as": "worker@example.com", "changes": [
+          {"op": "save", "id": "00000000-0000-4000-8000-abcdef003302", "title": "Something of my own", "detail": "", "kind": "once"},
+          {"op": "dismiss", "id": "00000000-0000-4000-8000-abcdef003301"},
+          {"op": "reopen", "id": "00000000-0000-4000-8000-abcdef003301"}], "statuses": ["forbidden", "forbidden", "forbidden"]},
+        {"as": "owner@example.com", "changes": [{"op": "complete", "id": "00000000-0000-4000-8000-abcdef003312", "task_id": "00000000-0000-4000-8000-abcdef003301", "done_at": 1794297600000, "done_on": "2026-11-10", "note": ""}], "statuses": ["applied"]},
+        {"as": "worker@example.com", "changes": [{"op": "undo", "id": "00000000-0000-4000-8000-abcdef003312"}], "statuses": ["forbidden"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003301": {"status": "done"}}}
+      ],
+      "views": {
+        "worker@example.com": {"tasks": ["00000000-0000-4000-8000-abcdef003301"], "gone": [], "completions": ["00000000-0000-4000-8000-abcdef003312"]},
+        "helper@example.com": {"tasks": [], "gone": ["00000000-0000-4000-8000-abcdef003301"], "completions": []},
+        "guest@example.com": {"tasks": [], "gone": [], "completions": []}
+      }
+    },
+    {
+      "name": "a report is its reporter's until an assigner dismisses or reopens it",
+      "steps": [
+        {"as": "worker@example.com", "changes": [{"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "title": "Culvert blocked", "detail": "", "place_kind": "point", "latitude": 36.7552, "longitude": -92.1435}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003321": {"status": "reported", "assignee": null}}},
+        {"as": "worker@example.com", "changes": [{"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "title": "Culvert blocked by leaves", "detail": ""}], "statuses": ["applied"]},
+        {"as": "helper@example.com", "changes": [{"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "title": "Not mine to change", "detail": ""}], "statuses": ["forbidden"]},
+        {"as": "owner@example.com", "changes": [{"op": "dismiss", "id": "00000000-0000-4000-8000-abcdef003321"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003321": {"status": "dismissed"}}},
+        {"as": "worker@example.com", "changes": [{"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "title": "Too late to change", "detail": ""}], "statuses": ["unchanged"]},
+        {"as": "owner@example.com", "changes": [{"op": "dismiss", "id": "00000000-0000-4000-8000-abcdef003321"}, {"op": "reopen", "id": "00000000-0000-4000-8000-abcdef003321"}, {"op": "reopen", "id": "00000000-0000-4000-8000-abcdef003321"}, {"op": "dismiss", "id": "00000000-0000-4000-8000-abcdef003321"}],
+         "statuses": ["unchanged", "applied", "unchanged", "unchanged"], "tasks": {"00000000-0000-4000-8000-abcdef003321": {"status": "open"}}},
+        {"as": "owner@example.com", "changes": [{"op": "dismiss", "id": "00000000-0000-4000-8000-abcdef003322"}], "statuses": ["missing"]}
+      ],
+      "views": {
+        "worker@example.com": {"tasks": ["00000000-0000-4000-8000-abcdef003321"], "gone": [], "completions": []},
+        "helper@example.com": {"tasks": [], "gone": ["00000000-0000-4000-8000-abcdef003321"], "completions": []}
+      }
+    },
+    {
+      "name": "saving a report makes it work, and saving finished work keeps it done",
+      "steps": [
+        {"as": "worker@example.com", "changes": [{"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "title": "Fence down by the gate", "detail": ""}], "statuses": ["applied"]},
+        {"as": "owner@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003321", "title": "Fence down by the gate", "detail": "", "kind": "once", "assignee": "worker@example.com"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003321": {"status": "open", "assignee": "worker@example.com"}}},
+        {"as": "worker@example.com", "changes": [{"op": "complete", "id": "00000000-0000-4000-8000-abcdef003311", "task_id": "00000000-0000-4000-8000-abcdef003321", "done_at": 1794297600000, "done_on": "2026-11-10", "note": ""}], "statuses": ["applied"]},
+        {"as": "owner@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003321", "title": "Fence fixed by the gate", "detail": "", "kind": "once", "assignee": "worker@example.com"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003321": {"status": "done"}}},
+        {"as": "worker@example.com", "changes": [{"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "deleted": true}], "statuses": ["unchanged"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003321": {"status": "done", "deleted": false}}}
+      ]
+    },
+    {
+      "name": "deleting, and work done on a deleted task still counts",
+      "steps": [
+        {"as": "owner@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "title": "Clear the downed birch", "detail": "", "kind": "once", "assignee": "worker@example.com"}], "statuses": ["applied"]},
+        {"as": "owner@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "deleted": true}, {"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "deleted": true}, {"op": "save", "id": "00000000-0000-4000-8000-abcdef003302", "deleted": true}],
+         "statuses": ["applied", "unchanged", "missing"], "tasks": {"00000000-0000-4000-8000-abcdef003301": {"deleted": true}}},
+        {"as": "worker@example.com", "changes": [{"op": "complete", "id": "00000000-0000-4000-8000-abcdef003311", "task_id": "00000000-0000-4000-8000-abcdef003301", "done_at": 1794297600000, "done_on": "2026-11-10", "note": "Done before I heard"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003301": {"deleted": true, "status": "done"}}, "completions": {"00000000-0000-4000-8000-abcdef003311": {"undone": false}}},
+        {"as": "worker@example.com", "changes": [{"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "title": "Wasp nest", "detail": ""}, {"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "deleted": true}, {"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "deleted": true}],
+         "statuses": ["applied", "applied", "unchanged"], "tasks": {"00000000-0000-4000-8000-abcdef003321": {"deleted": true}}}
+      ]
+    },
+    {
+      "name": "checking off a dismissed report leaves it dismissed",
+      "steps": [
+        {"as": "worker@example.com", "changes": [{"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "title": "Culvert blocked", "detail": ""}], "statuses": ["applied"]},
+        {"as": "owner@example.com", "changes": [{"op": "dismiss", "id": "00000000-0000-4000-8000-abcdef003321"}], "statuses": ["applied"]},
+        {"as": "worker@example.com", "changes": [{"op": "complete", "id": "00000000-0000-4000-8000-abcdef003311", "task_id": "00000000-0000-4000-8000-abcdef003321", "done_at": 1794297600000, "done_on": "2026-11-10", "note": "Cleared it anyway"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003321": {"status": "dismissed"}}},
+        {"as": "worker@example.com", "changes": [{"op": "undo", "id": "00000000-0000-4000-8000-abcdef003311"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003321": {"status": "dismissed"}}}
+      ]
+    },
+    {
+      "name": "work goes only to people who may do it, by their address in lowercase",
+      "steps": [
+        {"as": "owner@example.com", "changes": [
+          {"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "title": "Split the wood", "detail": "", "kind": "once", "assignee": "guest@example.com"},
+          {"op": "save", "id": "00000000-0000-4000-8000-abcdef003302", "title": "Split the wood", "detail": "", "kind": "once", "assignee": "nobody@example.com"},
+          {"op": "save", "id": "00000000-0000-4000-8000-abcdef003303", "title": "Split the wood", "detail": "", "kind": "once", "assignee": "Worker@Example.com"}],
+         "statuses": ["forbidden", "forbidden", "applied"], "tasks": {"00000000-0000-4000-8000-abcdef003303": {"assignee": "worker@example.com", "status": "open"}}}
+      ],
+      "views": {"worker@example.com": {"tasks": ["00000000-0000-4000-8000-abcdef003303"], "gone": [], "completions": []}}
+    },
+    {
+      "name": "work handed to someone else leaves the first worker's list, but their check-off stays theirs",
+      "steps": [
+        {"as": "owner@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "title": "Clear the downed birch", "detail": "", "kind": "once", "assignee": "worker@example.com"}], "statuses": ["applied"]},
+        {"as": "worker@example.com", "changes": [{"op": "complete", "id": "00000000-0000-4000-8000-abcdef003311", "task_id": "00000000-0000-4000-8000-abcdef003301", "done_at": 1794297600000, "done_on": "2026-11-10", "note": ""}], "statuses": ["applied"]},
+        {"as": "owner@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "title": "Clear the downed birch", "detail": "", "kind": "once", "assignee": "helper@example.com"}], "statuses": ["applied"],
+         "tasks": {"00000000-0000-4000-8000-abcdef003301": {"status": "done", "assignee": "helper@example.com"}}}
+      ],
+      "views": {
+        "worker@example.com": {"tasks": [], "gone": ["00000000-0000-4000-8000-abcdef003301"], "completions": ["00000000-0000-4000-8000-abcdef003311"]},
+        "helper@example.com": {"tasks": ["00000000-0000-4000-8000-abcdef003301"], "gone": [], "completions": ["00000000-0000-4000-8000-abcdef003311"]}
+      }
+    },
+    {
+      "name": "a guest can send nothing",
+      "steps": [
+        {"as": "guest@example.com", "changes": [{"op": "save", "id": "00000000-0000-4000-8000-abcdef003301", "title": "Mine", "detail": "", "kind": "once"}], "http": 403},
+        {"as": "guest@example.com", "changes": [{"op": "report", "id": "00000000-0000-4000-8000-abcdef003321", "title": "Mine", "detail": ""}], "http": 403}
+      ],
+      "views": {"owner@example.com": {"tasks": [], "gone": [], "completions": []}}
+    }
+  ]
+}

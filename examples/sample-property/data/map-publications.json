@@ -1,0 +1,26 @@
+[
+  {
+    "schema_version": 1,
+    "revision": "v0001",
+    "manifest_sha256": "c3e1b6dbb475667a9f59ca639b96535d9029a88f39a9aa7d5ee4924cc499d8b7",
+    "published_at": "2026-12-20T22:05:35.256071+00:00",
+    "reason": "The first revision",
+    "previous_revision": null
+  },
+  {
+    "schema_version": 1,
+    "revision": "v0002",
+    "manifest_sha256": "3c360128c4c81130bdf1c89008a45cf82164b495d5844b921a2059b5e0b47dd6",
+    "published_at": "2026-12-20T22:05:51.686031+00:00",
+    "reason": "Add a made-up meadow and two buildings",
+    "previous_revision": "v0001"
+  },
+  {
+    "schema_version": 1,
+    "revision": "v0002",
+    "manifest_sha256": "3c360128c4c81130bdf1c89008a45cf82164b495d5844b921a2059b5e0b47dd6",
+    "published_at": "2026-12-20T22:07:34.345784+00:00",
+    "reason": "Add a made-up meadow and two buildings",
+    "previous_revision": "v0002"
+  }
+]

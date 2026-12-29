@@ -1,0 +1,7 @@
+/* The note that says it's a demo: the bottom middle, over the buttons, clear of Layers and the panel's heading. */
+#demo-note { position: fixed; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 60px); left: 50%; z-index: 1; display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(480px, calc(100% - 32px)); margin: 0; padding: 8px 8px 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); transform: translateX(-50%); } /* layout-ok: the radius of every card in style.css */
+#demo-note[hidden] { display: none; }
+#demo-note p { margin: 0; }
+#demo-note button { flex: none; min-height: 36px; padding: 4px 12px; }
+/* A phone's buttons take two rows, 44 px each and 8 px apart. */
+@media (max-width: 480px) { #demo-note { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 112px); width: calc(100% - 32px); justify-content: space-between; } }

@@ -1,0 +1,41 @@
+{
+  "purpose": "Visitor display derived from maintained core geometry; raw recordings remain unchanged.",
+  "method": "1 m simplification plus short quadratic corner rounding, reduced as necessary to keep checked deviation <=2 m.",
+  "protection": "Original endpoints and line segments near mapped line intersections, other trail endpoints, USGS water intersections and nearby retained waypoints are preserved. Acute hairpins retained.",
+  "verification": "Discrete symmetric Hausdorff distance with segment densification 0.25 in EPSG:26915; not a positional accuracy estimate.",
+  "maximum_checked_deviation_m": 0.9968960412566393,
+  "trails": [
+    {
+      "id": "trail-1",
+      "name": "North Loop",
+      "source_vertices": 181,
+      "display_vertices": 302,
+      "protected_vertices": 2,
+      "maximum_checked_deviation_m": 0.984621588035588
+    },
+    {
+      "id": "trail-2",
+      "name": "East Contour",
+      "source_vertices": 240,
+      "display_vertices": 422,
+      "protected_vertices": 2,
+      "maximum_checked_deviation_m": 0.9824097223839023
+    },
+    {
+      "id": "trail-3",
+      "name": "West Bench",
+      "source_vertices": 202,
+      "display_vertices": 372,
+      "protected_vertices": 2,
+      "maximum_checked_deviation_m": 0.9053594638245771
+    },
+    {
+      "id": "trail-4",
+      "name": "Creek Trail",
+      "source_vertices": 294,
+      "display_vertices": 517,
+      "protected_vertices": 2,
+      "maximum_checked_deviation_m": 0.9968960412566393
+    }
+  ]
+}

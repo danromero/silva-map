@@ -1,0 +1,137 @@
+{
+  "purpose": "Visitor display derived from maintained core geometry; raw recordings remain unchanged.",
+  "method": "1 m simplification plus short quadratic corner rounding, reduced as necessary to keep checked deviation <=2 m.",
+  "protection": "Original endpoints and line segments near mapped line intersections, other trail endpoints, USGS water intersections and nearby retained waypoints are preserved. Acute hairpins retained.",
+  "verification": "Discrete symmetric Hausdorff distance with segment densification 0.25 in EPSG:26917; not a positional accuracy estimate.",
+  "maximum_checked_deviation_m": 0.9823318821191739,
+  "trails": [
+    {
+      "id": "dam-walk",
+      "name": "Dam Walk",
+      "source_vertices": 4,
+      "display_vertices": 4,
+      "protected_vertices": 4,
+      "maximum_checked_deviation_m": 2.3283064365386963e-10
+    },
+    {
+      "id": "north-shore",
+      "name": "North Shore",
+      "source_vertices": 10,
+      "display_vertices": 34,
+      "protected_vertices": 4,
+      "maximum_checked_deviation_m": 0.20113907840956255
+    },
+    {
+      "id": "inlet-path",
+      "name": "Inlet Path",
+      "source_vertices": 10,
+      "display_vertices": 10,
+      "protected_vertices": 6,
+      "maximum_checked_deviation_m": 2.3283064365386963e-10
+    },
+    {
+      "id": "south-shore",
+      "name": "South Shore",
+      "source_vertices": 14,
+      "display_vertices": 50,
+      "protected_vertices": 5,
+      "maximum_checked_deviation_m": 0.20312817699076854
+    },
+    {
+      "id": "cove-trail",
+      "name": "Cove Trail",
+      "source_vertices": 9,
+      "display_vertices": 9,
+      "protected_vertices": 6,
+      "maximum_checked_deviation_m": 2.3283064365386963e-10
+    },
+    {
+      "id": "knoll-trail",
+      "name": "Knoll Trail",
+      "source_vertices": 21,
+      "display_vertices": 69,
+      "protected_vertices": 4,
+      "maximum_checked_deviation_m": 0.976916692195566
+    },
+    {
+      "id": "knoll-spur",
+      "name": "Sedge Loop",
+      "source_vertices": 16,
+      "display_vertices": 16,
+      "protected_vertices": 6,
+      "maximum_checked_deviation_m": 2.3283064365386963e-10
+    },
+    {
+      "id": "cabin-path",
+      "name": "Cabin Path",
+      "source_vertices": 14,
+      "display_vertices": 14,
+      "protected_vertices": 9,
+      "maximum_checked_deviation_m": 9.313225746154785e-10
+    },
+    {
+      "id": "ridge-trail",
+      "name": "Ridge Trail",
+      "source_vertices": 20,
+      "display_vertices": 66,
+      "protected_vertices": 6,
+      "maximum_checked_deviation_m": 0.82205262712232
+    },
+    {
+      "id": "south-ridge",
+      "name": "South Ridge",
+      "source_vertices": 27,
+      "display_vertices": 99,
+      "protected_vertices": 4,
+      "maximum_checked_deviation_m": 0.9682888600292051
+    },
+    {
+      "id": "cabin-climb",
+      "name": "Camp Road",
+      "source_vertices": 12,
+      "display_vertices": 12,
+      "protected_vertices": 9,
+      "maximum_checked_deviation_m": 2.3283064365386963e-10
+    },
+    {
+      "id": "bench-trail",
+      "name": "Hemlock Bench",
+      "source_vertices": 19,
+      "display_vertices": 74,
+      "protected_vertices": 4,
+      "maximum_checked_deviation_m": 0.8220820887824299
+    },
+    {
+      "id": "bench-ridge",
+      "name": "Long Bench",
+      "source_vertices": 28,
+      "display_vertices": 99,
+      "protected_vertices": 4,
+      "maximum_checked_deviation_m": 0.9004103287920627
+    },
+    {
+      "id": "brook-trail",
+      "name": "Brook Trail",
+      "source_vertices": 44,
+      "display_vertices": 44,
+      "protected_vertices": 10,
+      "maximum_checked_deviation_m": 9.313225746154785e-10
+    },
+    {
+      "id": "potential-cutoff",
+      "name": "Ridge Cutoff",
+      "source_vertices": 15,
+      "display_vertices": 55,
+      "protected_vertices": 5,
+      "maximum_checked_deviation_m": 0.25656618624314825
+    },
+    {
+      "id": "potential-north",
+      "name": "North Line",
+      "source_vertices": 37,
+      "display_vertices": 145,
+      "protected_vertices": 5,
+      "maximum_checked_deviation_m": 0.9823318821191739
+    }
+  ]
+}

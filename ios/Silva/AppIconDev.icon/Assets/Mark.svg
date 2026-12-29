@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Silva: three firs folded from a paper map</title>
+  <!-- Each tree is drawn whole in its darker shade, then its lit left half is laid on top, so no seam shows at the fold. -->
+  <path fill="#929292" d="M 322,397 L 402,587 L 364,587 L 455,777 L 189,777 L 280,587 L 242,587 Z"/>
+  <path fill="#B1B1B1" d="M 322,397 L 242,587 L 280,587 L 189,777 L 322,777 Z"/>
+  <path fill="#929292" d="M 702,397 L 782,587 L 744,587 L 835,777 L 569,777 L 660,587 L 622,587 Z"/>
+  <path fill="#B1B1B1" d="M 702,397 L 622,587 L 660,587 L 569,777 L 702,777 Z"/>
+  <path fill="#D4D4D4" d="M 512,207 L 619,397 L 568,397 L 674,587 L 596,587 L 707,777 L 317,777 L 428,587 L 350,587 L 456,397 L 405,397 Z"/>
+  <path fill="#FBFBFB" d="M 512,207 L 405,397 L 456,397 L 350,587 L 428,587 L 317,777 L 512,777 Z"/>
+</svg>

@@ -1,0 +1,169 @@
+{
+ "bbox": [
+  -105.3,
+  40.0,
+  -105.28,
+  40.02
+ ],
+ "recorded": "2026-12-20",
+ "sources": {
+  "tnm": "https://tnmaccess.nationalmap.gov/api/v1/products",
+  "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+ },
+ "Digital Elevation Model (DEM) 1 meter": [
+  {
+   "title": "USGS 1 Meter 13 x47y443 CO_ArapahoRooseveltPikeNF_D23",
+   "publicationDate": "2026-03-20",
+   "boundingBox": {
+    "minX": -105.35155443499997,
+    "maxX": -105.23406322399995,
+    "minY": 39.92957701500006,
+    "maxY": 40.019969985000046
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CO_ArapahoRooseveltPikeNF_D23/TIFF/USGS_1M_13_x47y443_CO_ArapahoRooseveltPikeNF_D23.tif"
+  },
+  {
+   "title": "USGS 1 Meter 13 x47y443 CO_DRCOG_2020_B20",
+   "publicationDate": "2022-02-10",
+   "boundingBox": {
+    "minX": -105.35155443499997,
+    "maxX": -105.23406322399995,
+    "minY": 39.92957701500006,
+    "maxY": 40.019969985000046
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CO_DRCOG_2020_B20/TIFF/USGS_1M_13_x47y443_CO_DRCOG_2020_B20.tif"
+  },
+  {
+   "title": "USGS 1 Meter 13 x47y444 CO_ArapahoRooseveltPikeNF_D23",
+   "publicationDate": "2026-03-20",
+   "boundingBox": {
+    "minX": -105.35201784199995,
+    "maxX": -105.23437077999995,
+    "minY": 40.019673742000066,
+    "maxY": 40.11006624400005
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CO_ArapahoRooseveltPikeNF_D23/TIFF/USGS_1M_13_x47y444_CO_ArapahoRooseveltPikeNF_D23.tif"
+  },
+  {
+   "title": "USGS 1 Meter 13 x47y444 CO_DRCOG_2020_B20",
+   "publicationDate": "2022-02-10",
+   "boundingBox": {
+    "minX": -105.35201784199995,
+    "maxX": -105.23437077999995,
+    "minY": 40.019673742000066,
+    "maxY": 40.11006624400005
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CO_DRCOG_2020_B20/TIFF/USGS_1M_13_x47y444_CO_DRCOG_2020_B20.tif"
+  },
+  {
+   "title": "USGS one meter x47y443 CO SoPlatteRiver-Lot5 2013",
+   "publicationDate": "2020-03-30",
+   "boundingBox": {
+    "minX": -105.351625021905,
+    "maxX": -105.233992821708,
+    "minY": 39.9295227439002,
+    "maxY": 40.0200241857665
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CO_SoPlatteRiver_Lot5_2013/TIFF/USGS_one_meter_x47y443_CO_SoPlatteRiver_Lot5_2013.tif"
+  },
+  {
+   "title": "USGS one meter x47y444 CO SoPlatteRiver-Lot2a 2013",
+   "publicationDate": "2020-03-30",
+   "boundingBox": {
+    "minX": -105.352088522809,
+    "maxX": -105.234300284356,
+    "minY": 40.0196194714728,
+    "maxY": 40.1101204442494
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CO_SoPlatteRiver_Lot2a_2013/TIFF/USGS_one_meter_x47y444_CO_SoPlatteRiver_Lot2a_2013.tif"
+  },
+  {
+   "title": "USGS one meter x47y444 CO SoPlatteRiver-Lot2b 2013",
+   "publicationDate": "2020-03-30",
+   "boundingBox": {
+    "minX": -105.352088522809,
+    "maxX": -105.234300284356,
+    "minY": 40.0196194714728,
+    "maxY": 40.1101204442494
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CO_SoPlatteRiver_Lot2b_2013/TIFF/USGS_one_meter_x47y444_CO_SoPlatteRiver_Lot2b_2013.tif"
+  },
+  {
+   "title": "USGS one meter x47y444 CO SoPlatteRiver-Lot5 2013",
+   "publicationDate": "2020-03-30",
+   "boundingBox": {
+    "minX": -105.352088522809,
+    "maxX": -105.234300284356,
+    "minY": 40.0196194714728,
+    "maxY": 40.1101204442494
+   },
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/CO_SoPlatteRiver_Lot5_2013/TIFF/USGS_one_meter_x47y444_CO_SoPlatteRiver_Lot5_2013.tif"
+  }
+ ],
+ "3dep-lidar-copc": [
+  {
+   "id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_13TDE475429_LAS_2015",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_LAS_2015",
+    "start_datetime": "2013-10-25T00:00:00.000000Z",
+    "end_datetime": "2014-05-31T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_13TDE475428_LAS_2015",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_LAS_2015",
+    "start_datetime": "2013-10-25T00:00:00.000000Z",
+    "end_datetime": "2014-05-31T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_13TDE474429_LAS_2015",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_LAS_2015",
+    "start_datetime": "2013-10-25T00:00:00.000000Z",
+    "end_datetime": "2014-05-31T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_13TDE474428_LAS_2015",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_LAS_2015",
+    "start_datetime": "2013-10-25T00:00:00.000000Z",
+    "end_datetime": "2014-05-31T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_13SDE475426_LAS_2015",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_LAS_2015",
+    "start_datetime": "2013-10-25T00:00:00.000000Z",
+    "end_datetime": "2014-05-31T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_13SDE474426_LAS_2015",
+   "properties": {
+    "3dep:usgs_id": "USGS_LPC_CO_SoPlatteRiver_Lot5_2013_LAS_2015",
+    "start_datetime": "2013-10-25T00:00:00.000000Z",
+    "end_datetime": "2014-05-31T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "CA_AlamedaCo_2006_000088",
+   "properties": {
+    "3dep:usgs_id": "CA_AlamedaCo_2006",
+    "start_datetime": "2006-06-25T00:00:00.000000Z",
+    "end_datetime": "2006-07-02T00:00:00.000000Z"
+   }
+  },
+  {
+   "id": "CA_AlamedaCo_2006_000075",
+   "properties": {
+    "3dep:usgs_id": "CA_AlamedaCo_2006",
+    "start_datetime": "2006-06-25T00:00:00.000000Z",
+    "end_datetime": "2006-07-02T00:00:00.000000Z"
+   }
+  }
+ ]
+}

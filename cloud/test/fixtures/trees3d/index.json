@@ -1,0 +1,66 @@
+{
+ "about": "A made-up index of 3D trees, shaped like scripts/trees_3d.py's, for a box in the sample property's forest.",
+ "schema": 2,
+ "crs": "EPSG:26915",
+ "origin_utm": [
+  580000.0,
+  4067600.0
+ ],
+ "origin_lnglat": [
+  -92.10380878120719,
+  36.75077514445741
+ ],
+ "corners_lnglat": {
+  "southwest": [
+   -92.10380878120719,
+   36.75077514445741
+  ],
+  "northeast": [
+   -92.08209216083337,
+   36.76827794685569
+  ]
+ },
+ "mercator": {
+  "x": [
+   0.244156083292969,
+   3.111773903301515e-08,
+   2.9483968666023605e-10
+  ],
+  "y": [
+   0.39009549778378405,
+   2.961150931131368e-10,
+   -3.125234587214194e-08
+  ],
+  "meter": 3.1146561745486234e-08,
+  "max_error_m": 0.11
+ },
+ "generic": {
+  "file": "generic.bin",
+  "record_bytes": 9,
+  "count": 0,
+  "by_species": {},
+  "span_m": [
+   1920.0,
+   1960.0
+  ],
+  "growth_m": 0
+ },
+ "roofs": {
+  "file": "roofs.bin",
+  "vertex_bytes": 20,
+  "vertices": 3,
+  "triangles": 1,
+  "buildings": [
+   {
+    "name": "Cabin",
+    "middle": [
+     900.0,
+     950.0
+    ],
+    "vertices": 3,
+    "triangles": 1,
+    "top_m": 5.5
+   }
+  ]
+ }
+}

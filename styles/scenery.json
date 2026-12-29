@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "about": "The enchanted base map's colors and seasons, read by scripts/scenery.py. Light-mode canopy colors per species and season; dark mode is derived from them.",
+  "seasons": [
+    {
+      "from": "04-01",
+      "season": "spring"
+    },
+    {
+      "from": "05-21",
+      "season": "summer"
+    },
+    {
+      "from": "09-21",
+      "season": "autumn"
+    },
+    {
+      "from": "10-26",
+      "season": "late-fall"
+    },
+    {
+      "from": "12-01",
+      "season": "winter"
+    }
+  ],
+  "default_season": "summer",
+  "species": {
+    "Hemlock": {
+      "spring": "#bdd5c2",
+      "summer": "#bcd4c1",
+      "autumn": "#b8d0be",
+      "late-fall": "#b6ccbc",
+      "winter": "#b4cabb"
+    },
+    "White pine": {
+      "spring": "#c9ddb5",
+      "summer": "#c8dcb3",
+      "autumn": "#c4d9b2",
+      "late-fall": "#c0d4b4",
+      "winter": "#c0d2bd"
+    },
+    "Red oak": {
+      "spring": "#dde6bc",
+      "summer": "#d3ddb2",
+      "autumn": "#dbc6a0",
+      "late-fall": "#d8c8ae",
+      "winter": "#e2dfe2"
+    },
+    "Red maple": {
+      "spring": "#e2d6bc",
+      "summer": "#d5dfb8",
+      "autumn": "#e9b7a0",
+      "late-fall": "#dcd6cf",
+      "winter": "#e4e1e7"
+    },
+    "Sugar maple": {
+      "spring": "#dfe9b8",
+      "summer": "#d8e2b2",
+      "autumn": "#efca8e",
+      "late-fall": "#ddd8cf",
+      "winter": "#e6e3e8"
+    },
+    "White birch": {
+      "spring": "#e3ecc0",
+      "summer": "#e0e8be",
+      "autumn": "#eedc9c",
+      "late-fall": "#e2dfd8",
+      "winter": "#eceaee"
+    },
+    "Yellow birch": {
+      "spring": "#dfe9bc",
+      "summer": "#dce5b8",
+      "autumn": "#ebd99a",
+      "late-fall": "#ddd8cf",
+      "winter": "#e8e6ea"
+    },
+    "Aspen": {
+      "spring": "#e2ecbc",
+      "summer": "#dde7ba",
+      "autumn": "#efd994",
+      "late-fall": "#e0dcd2",
+      "winter": "#e9e7eb"
+    },
+    "Black cherry": {
+      "spring": "#e4e6c6",
+      "summer": "#d2dcb4",
+      "autumn": "#e0bda2",
+      "late-fall": "#d9d3cc",
+      "winter": "#e3e0e5"
+    },
+    "White ash": {
+      "spring": "#dde4c0",
+      "summer": "#d4dfb8",
+      "autumn": "#d9c4be",
+      "late-fall": "#d9d4cf",
+      "winter": "#e3e1e6"
+    },
+    "unknown": {
+      "spring": "#dde6c8",
+      "summer": "#dbe4c6",
+      "autumn": "#e0dec0",
+      "late-fall": "#dcd9cc",
+      "winter": "#e2e4e4"
+    },
+    "open": {
+      "spring": "#e2ebc0",
+      "summer": "#e4e8c0",
+      "autumn": "#e8e0b8",
+      "late-fall": "#e0dcc4",
+      "winter": "#eff0f0"
+    }
+  },
+  "fields": {
+    "light": {
+      "spring": [
+        "#e8efb4",
+        "#e8efb4"
+      ],
+      "summer": [
+        "#f0efb8",
+        "#f0efb8"
+      ],
+      "autumn": [
+        "#efe4b0",
+        "#ece3b6"
+      ],
+      "late-fall": [
+        "#e8dfb8",
+        "#e4dcba"
+      ],
+      "winter": [
+        "#f7f8f6",
+        "#f2f4f1"
+      ]
+    },
+    "dark": {
+      "spring": [
+        "#3f4a30",
+        "#3f4a30"
+      ],
+      "summer": [
+        "#414b32",
+        "#414b32"
+      ],
+      "autumn": [
+        "#4a4630",
+        "#454430"
+      ],
+      "late-fall": [
+        "#46432f",
+        "#424130"
+      ],
+      "winter": [
+        "#5a6066",
+        "#545a5f"
+      ]
+    }
+  },
+  "mottle": {
+    "spring": 0.3,
+    "summer": 0.3,
+    "autumn": 0.6,
+    "late-fall": 0.4,
+    "winter": 0.4
+  },
+  "bare": {
+    "late-fall": [
+      "maple",
+      "birch",
+      "aspen",
+      "cherry",
+      "ash"
+    ],
+    "winter": [
+      "oak",
+      "maple",
+      "birch",
+      "aspen",
+      "cherry",
+      "ash"
+    ]
+  },
+  "grass": {
+    "spring": "#6e943c",
+    "summer": "#68843a",
+    "autumn": "#967a42",
+    "late-fall": "#8c7a58",
+    "winter": "#8c7656"
+  },
+  "dark_strength": 0.62,
+  "ground_width_px": 1416
+}

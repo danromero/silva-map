@@ -1,0 +1,57 @@
+{
+  "about": "Combine, cut and chain cases on made-up trails, run by the publisher (scripts/import_publication.py) and the Worker (cloud/src/trail-edits.ts) in scripts/test_shared_rules.py, and by the page's own chain and split preview (cloud/src/client/trail-chain.ts, trail-cut.ts) in cloud/test/shared-rules.test.ts. Coordinates are around the property, in meters from Fox Path's west end: Fox Path runs 200 m east with a vertex every 50 m; Owl Path goes 120 m north from its east end, then Hare Path 80 m east; Bear Path goes 60 m south from the same junction, so three trails meet there; Mole Path starts half a billionth of a degree from Hare Path's east end, inside the 1e-9 degrees that count as one point (merge_short_segments.END_TOLERANCE), and Shrew Path two billionths away, outside it; Wren Path ends on Fox Path's 100 m vertex and Vole Path between vertices at 125 m; Maybe Path, a potential trail, ends at Fox Path's west end; and a trail far off is named Fox Path 2, so a cut's new piece takes the next free number. `chain` is the order the trails join in, or null where they don't make one line; `pieces` lists a cut's pieces along the trail, with a length in meters good to half a meter; `preview` says whether the page's split preview should draw the same pieces before it's sent.",
+  "trails": [
+    {"id": "fox", "category": "existing", "name": "Fox Path", "coordinates": [[-92.1402, 36.7531], [-92.1396399, 36.753096], [-92.1390798, 36.7530919], [-92.1385198, 36.7530879], [-92.1379597, 36.7530838]]},
+    {"id": "owl", "category": "existing", "name": "Owl Path", "coordinates": [[-92.1379597, 36.7530838], [-92.1379556, 36.7534444], [-92.1379516, 36.7538049], [-92.1379476, 36.7541654]]},
+    {"id": "hare", "category": "existing", "name": "Hare Path", "coordinates": [[-92.1379476, 36.7541654], [-92.1374995, 36.7541622], [-92.1370514, 36.7541589]]},
+    {"id": "bear", "category": "existing", "name": "Bear Path", "coordinates": [[-92.1379597, 36.7530838], [-92.1379627, 36.7528133], [-92.1379658, 36.7525429]]},
+    {"id": "wren", "category": "existing", "name": "Wren Path", "coordinates": [[-92.1390738, 36.7536328], [-92.1390768, 36.7533623], [-92.1390798, 36.7530919]]},
+    {"id": "vole", "category": "existing", "name": "Vole Path", "coordinates": [[-92.1387947, 36.7535406], [-92.1387998, 36.7530899]]},
+    {"id": "mole", "category": "existing", "name": "Mole Path", "coordinates": [[-92.1370513995, 36.7541588995], [-92.1366034, 36.7541557]]},
+    {"id": "shrew", "category": "existing", "name": "Shrew Path", "coordinates": [[-92.137051398, 36.7541589], [-92.1370474, 36.7545195]]},
+    {"id": "far", "category": "existing", "name": "Fox Path 2", "coordinates": [[-92.1401698, 36.7558041], [-92.1394977, 36.7557993], [-92.1388256, 36.7557944]]},
+    {"id": "maybe", "category": "potential", "name": "Maybe Path", "coordinates": [[-92.1408721, 36.7531048], [-92.140536, 36.7531025], [-92.1402, 36.7531]]}
+  ],
+  "combine": [
+    {"name": "two trails end to end", "ids": ["fox", "owl"], "chain": ["fox", "owl"], "names": ["Fox Path", "Owl Path"], "removed": ["owl"], "kept": "fox", "vertices": 8},
+    {"name": "the same two, chosen the other way", "ids": ["owl", "fox"], "chain": ["owl", "fox"], "names": ["Fox Path", "Owl Path"], "removed": ["owl"], "kept": "fox", "vertices": 8},
+    {"name": "three in a row, chosen out of order", "ids": ["hare", "fox", "owl"], "chain": ["hare", "owl", "fox"], "names": ["Fox Path", "Hare Path", "Owl Path"], "removed": ["hare", "owl"], "kept": "fox", "vertices": 10},
+    {"name": "renamed, with spaces around the name", "ids": ["fox", "owl"], "new_name": "  Long Way ", "chain": ["fox", "owl"], "names": ["Long Way", "Owl Path", "Fox Path"], "removed": ["owl"], "kept": "fox", "vertices": 8},
+    {"name": "ends half a billionth of a degree apart, which meet", "ids": ["mole", "hare"], "chain": ["mole", "hare"], "names": ["Hare Path", "Mole Path"], "removed": ["mole"], "kept": "hare", "vertices": 4},
+    {"name": "ends two billionths of a degree apart, which don't", "ids": ["hare", "shrew"], "chain": null, "refused": "Only trails that meet end to end can be combined."},
+    {"name": "three meeting at one point", "ids": ["fox", "owl", "bear"], "chain": null, "refused": "Only trails that meet end to end can be combined."},
+    {"name": "trails apart", "ids": ["fox", "far"], "chain": null, "refused": "Only trails that meet end to end can be combined."},
+    {"name": "a trail and a potential one", "ids": ["fox", "maybe"], "chain": ["fox", "maybe"], "refused": "Only trails of the same kind can be combined."},
+    {"name": "one trail twice", "ids": ["fox", "fox"], "refused": "Choose at least two trails to combine."},
+    {"name": "a trail not on the map", "ids": ["fox", "gone"], "refused": "Only trails on the current map can be combined."},
+    {"name": "a blank name", "ids": ["fox", "owl"], "new_name": "   ", "refused": "Give the trail a name of 1–100 characters."}
+  ],
+  "cut": [
+    {"name": "between vertices", "id": "fox", "cuts": [[-92.1393599, 36.7530939]], "preview": true,
+     "names": ["Fox Path", "Fox Path 3"], "pieces": [{"name": "Fox Path 3", "new": true, "vertices": 3, "length_m": 75}, {"name": "Fox Path", "new": false, "vertices": 4, "length_m": 125}]},
+    {"name": "half a meter from a vertex, which it snaps to", "id": "fox", "cuts": [[-92.1385141, 36.7530905]], "preview": false,
+     "names": ["Fox Path", "Fox Path 3"], "pieces": [{"name": "Fox Path", "new": false, "vertices": 4, "length_m": 150}, {"name": "Fox Path 3", "new": true, "vertices": 2, "length_m": 50}]},
+    {"name": "two meters from where another trail ends on a vertex", "id": "fox", "cuts": [[-92.1390573, 36.7531008]], "preview": false,
+     "names": ["Fox Path", "Fox Path 3"], "pieces": [{"name": "Fox Path", "new": false, "vertices": 3, "length_m": 100}, {"name": "Fox Path 3", "new": true, "vertices": 3, "length_m": 100}]},
+    {"name": "two meters from where another trail ends between vertices", "id": "fox", "cuts": [[-92.1387773, 36.7530987]], "preview": false,
+     "names": ["Fox Path", "Fox Path 3"], "pieces": [{"name": "Fox Path", "new": false, "vertices": 4, "length_m": 125}, {"name": "Fox Path 3", "new": true, "vertices": 3, "length_m": 75}]},
+    {"name": "twice, the middle piece longest", "id": "fox", "cuts": [[-92.1386318, 36.7530887], [-92.1395279, 36.7530952]], "preview": true,
+     "names": ["Fox Path", "Fox Path 3", "Fox Path 4"], "pieces": [{"name": "Fox Path 3", "new": true, "vertices": 3, "length_m": 60}, {"name": "Fox Path", "new": false, "vertices": 3, "length_m": 80}, {"name": "Fox Path 4", "new": true, "vertices": 3, "length_m": 60}]},
+    {"name": "naming the pieces and keeping the first", "id": "fox", "cuts": [[-92.1393599, 36.7530939]], "keep": 0, "piece_names": ["West Fox", " East Fox "], "preview": true,
+     "names": ["West Fox", "East Fox"], "pieces": [{"name": "West Fox", "new": false, "vertices": 3, "length_m": 75}, {"name": "East Fox", "new": true, "vertices": 4, "length_m": 125}]},
+    {"name": "too near an end", "id": "fox", "cuts": [[-92.1379932, 36.753084]], "preview": true, "refused": "Each piece of Fox Path has to be at least 5 m long. Nothing was saved."},
+    {"name": "too far from the line", "id": "fox", "cuts": [[-92.1390778, 36.7532721]], "preview": true, "refused": "A split point is more than 15 m from Fox Path. Nothing was saved."},
+    {"name": "names that repeat", "id": "fox", "cuts": [[-92.1393599, 36.7530939]], "piece_names": ["Same", "Same"], "refused": "Give each piece its own name."},
+    {"name": "too few names", "id": "fox", "cuts": [[-92.1393599, 36.7530939]], "piece_names": ["Only"], "refused": "Give each piece a name."},
+    {"name": "keeping a piece that isn't there", "id": "fox", "cuts": [[-92.1393599, 36.7530939]], "keep": 2, "refused": "Choose which piece keeps the name."},
+    {"name": "nowhere", "id": "fox", "cuts": [], "refused": "Choose where to split the trail."},
+    {"name": "a trail not on the map", "id": "gone", "cuts": [[-92.1393599, 36.7530939]], "refused": "Only a trail on the current map can be split."}
+  ],
+  "numbered_names": [
+    {"name": "Fox Path", "count": 2, "taken": [], "names": ["Fox Path 2", "Fox Path 3"]},
+    {"name": "Fox Path 2", "count": 1, "taken": [], "names": ["Fox Path 3"]},
+    {"name": "Fox Path", "count": 2, "taken": ["Fox Path 2", "Fox Path 4"], "names": ["Fox Path 3", "Fox Path 5"]},
+    {"name": "Route 10", "count": 1, "taken": [], "names": ["Route 2"]},
+    {"name": "Path 0", "count": 1, "taken": [], "names": ["Path 0 2"]}
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "about": "Tractor slope checks on a made-up grid, run by the hosted map (cloud/src/client/tractor-slope.ts) in cloud/test/shared-rules.test.ts and the phone (ios/Silva/TractorSlope.swift) in ios/SilvaTests/SharedRulesTests.swift; scripts/test_shared_rules.py checks the tiers are the ones scripts/tractor_slope.py writes and that `encode` stores degrees as below. The grid is 21 by 21 cells of 2 m at about 36.78°, each `fill` (8°, falling east) unless listed in `cells` as [row, column, slope byte, bearing byte], rows from the north. A check's `at` is [row, column] in cells, so a cell's middle is its numbers plus a half. `distance` is good to half a meter.",
+  "grid": {
+    "west": -92.13, "south": 36.75, "east": -92.1295291249447, "north": 36.75037983612784, "rows": 21, "cols": 21, "cell_m": 2, "scale": 4, "none": 255,
+    "tiers": [
+      {"from": 0, "text": "Gentle ground", "color": null},
+      {"from": 10, "text": "Drive straight up or down", "color": "#f0cd46"},
+      {"from": 15, "text": "Steep: don't cross or turn", "color": "#eb8228"},
+      {"from": 20, "text": "Too steep: stay off", "color": "#c81e1e"}
+    ],
+    "fill": [32, 64],
+    "cells": [
+      [0, 0, 255, 0],
+      [10, 13, 88, 128],
+      [18, 2, 40, 64], [18, 8, 39, 64], [18, 14, 60, 64], [18, 19, 80, 64],
+      [2, 2, 50, 240], [2, 8, 50, 16], [2, 14, 50, 48], [2, 19, 50, 208],
+      [6, 4, 52, 64], [6, 5, 50, 64],
+      [14, 12, 72, 0], [14, 7, 72, 0]
+    ]
+  },
+  "checks": [
+    {"name": "gentle ground", "at": [12.5, 3.5], "radius": 3,
+     "check": {"slope": 8, "downhill": 90, "steepest": {"slope": 8, "distance": 0}, "tier": 0},
+     "text": {"headline": "Gentle ground", "here": "8° here, downhill east", "nearby": null, "color": null}},
+    {"name": "steep ground out of reach of a spot picked on the map", "at": [10.5, 10.5], "radius": 3,
+     "check": {"slope": 8, "downhill": 90, "steepest": {"slope": 8, "distance": 0}, "tier": 0}},
+    {"name": "steep ground in reach of a GPS fix sets the advice", "at": [10.5, 10.5], "radius": 8,
+     "check": {"slope": 8, "downhill": 90, "steepest": {"slope": 22, "distance": 6, "compass": "east"}, "tier": 3},
+     "text": {"headline": "Too steep: stay off", "here": "8° here, downhill east", "nearby": "22° 20 ft east", "color": "#c81e1e"}},
+    {"name": "on the steep cell itself", "at": [10.5, 13.5], "radius": 8,
+     "check": {"slope": 22, "downhill": 180, "steepest": {"slope": 22, "distance": 0}, "tier": 3},
+     "text": {"headline": "Too steep: stay off", "here": "22° here, downhill south", "nearby": null, "color": "#c81e1e"}},
+    {"name": "a meter from the steep cell's middle, which still says five feet", "at": [10.5, 12.99], "radius": 3,
+     "check": {"slope": 8, "downhill": 90, "steepest": {"slope": 22, "distance": 1, "compass": "east"}, "tier": 3},
+     "text": {"headline": "Too steep: stay off", "here": "8° here, downhill east", "nearby": "22° 5 ft east", "color": "#c81e1e"}},
+    {"name": "exactly 10°", "at": [18.5, 2.5], "radius": 3, "check": {"slope": 10, "tier": 1}, "text": {"headline": "Drive straight up or down", "here": "10° here, downhill east", "nearby": null, "color": "#f0cd46"}},
+    {"name": "a quarter degree under 10°", "at": [18.5, 8.5], "radius": 3, "check": {"slope": 9.75, "tier": 0}, "text": {"headline": "Gentle ground", "here": "10° here, downhill east", "nearby": null, "color": null}},
+    {"name": "exactly 15°", "at": [18.5, 14.5], "radius": 3, "check": {"slope": 15, "tier": 2}, "text": {"headline": "Steep: don't cross or turn", "here": "15° here, downhill east", "nearby": null, "color": "#eb8228"}},
+    {"name": "exactly 20°", "at": [18.5, 19.5], "radius": 3, "check": {"slope": 20, "tier": 3}},
+    {"name": "12.5° rounds up, and a bearing of 337.5° reads north", "at": [2.5, 2.5], "radius": 3, "check": {"slope": 12.5, "downhill": 337.5, "tier": 1}, "text": {"here": "13° here, downhill north"}},
+    {"name": "a bearing of 22.5° reads northeast", "at": [2.5, 8.5], "radius": 3, "check": {"downhill": 22.5}, "text": {"here": "13° here, downhill northeast"}},
+    {"name": "a bearing of 67.5° reads east", "at": [2.5, 14.5], "radius": 3, "check": {"downhill": 67.5}, "text": {"here": "13° here, downhill east"}},
+    {"name": "a bearing of 292.5° reads northwest", "at": [2.5, 19.5], "radius": 3, "check": {"downhill": 292.5}, "text": {"here": "13° here, downhill northwest"}},
+    {"name": "steeper by a quarter degree but the same once rounded, so nothing nearby is named", "at": [6.5, 5.5], "radius": 3,
+     "check": {"slope": 12.5, "steepest": {"slope": 13, "distance": 2, "compass": "west"}, "tier": 1},
+     "text": {"headline": "Drive straight up or down", "here": "13° here, downhill east", "nearby": null, "color": "#f0cd46"}},
+    {"name": "two cells equally steep: the nearer one", "at": [14.5, 10.5], "radius": 8,
+     "check": {"slope": 8, "steepest": {"slope": 18, "distance": 4, "compass": "east"}, "tier": 2},
+     "text": {"headline": "Steep: don't cross or turn", "here": "8° here, downhill east", "nearby": "18° 15 ft east", "color": "#eb8228"}},
+    {"name": "on the west edge", "at": [5.5, 0], "radius": 3, "check": {"slope": 8, "tier": 0}},
+    {"name": "where there's no reading", "at": [0.5, 0.5], "radius": 8, "check": null,
+     "text": {"headline": "No slope data here", "here": "It covers the property only.", "nearby": null, "color": null}},
+    {"name": "off the grid", "at": [5.5, 21.2], "radius": 8, "check": null},
+    {"name": "off the grid to the north", "at": [-0.3, 5.5], "radius": 8, "check": null}
+  ],
+  "encode": [
+    {"degrees": 8, "downhill": 90, "bytes": [32, 64], "tier": 0},
+    {"degrees": 9.874, "downhill": 0, "bytes": [39, 0], "tier": 0},
+    {"degrees": 9.9, "downhill": 180, "bytes": [40, 128], "tier": 1},
+    {"degrees": 22, "downhill": 359.9, "bytes": [88, 0], "tier": 3},
+    {"degrees": 70, "downhill": 45, "bytes": [254, 32], "tier": 3},
+    {"degrees": null, "downhill": 45, "bytes": [255, 0], "tier": -1}
+  ]
+}

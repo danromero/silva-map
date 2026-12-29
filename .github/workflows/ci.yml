@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    # x86: fiona has no wheel for ARM Linux, and building it needs GDAL.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: cloud/package-lock.json
+      - name: Install
+        run: |
+          python -m venv .venv && .venv/bin/pip install --quiet -r requirements.txt
+          npm ci --prefix cloud --no-audit --no-fund
+      - name: Python and shared checks
+        run: .venv/bin/python scripts/run_checks.py public
+      - name: Hosted map tests
+        run: npm test --prefix cloud

@@ -1,0 +1,8 @@
+{
+  "purpose": "Visitor display derived from maintained core geometry; raw recordings remain unchanged.",
+  "method": "1 m simplification plus short quadratic corner rounding, reduced as necessary to keep checked deviation <=2 m.",
+  "protection": "Original endpoints and line segments near mapped line intersections, other trail endpoints, USGS water intersections and nearby retained waypoints are preserved. Acute hairpins retained.",
+  "verification": "Discrete symmetric Hausdorff distance with segment densification 0.25 in EPSG:26917; not a positional accuracy estimate.",
+  "maximum_checked_deviation_m": 0,
+  "trails": []
+}

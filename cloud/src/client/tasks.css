@@ -1,0 +1,20 @@
+#task-bar { margin-bottom: 4px; }
+#task-bar button, #task-pick { min-height: 36px; padding: 4px 12px; }
+#task-pick { align-self: flex-start; }
+#task-form, #task-view { display: flex; flex: 1; flex-direction: column; gap: 8px; }
+#task-bar[hidden], #task-form[hidden], #task-view[hidden], #task-form [hidden], #task-view [hidden] { display: none; }
+#task-photo:empty { display: none; }
+#task-form img, #task-view img { display: block; width: 100%; border-radius: 8px; }
+#task-every-row { display: flex; align-items: center; gap: 8px; }
+#task-every { width: 88px; font-variant-numeric: tabular-nums; }
+#task-form .meta, #task-view .meta { margin: 0; color: var(--gray); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+#task-view p { margin: 0; overflow-wrap: anywhere; }
+.task-name { font-weight: 600; }
+.task-text { white-space: pre-wrap; }
+#task-view .primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.task-on-map { display: none; }
+@media (max-width: 480px) {
+	/* The bottom rows on a phone, Locate and Add Pin over the lists, are style.css's since November 11, for everyone. */
+	.task-on-map { display: block; }
+	#task-form input, #task-form textarea, #task-form select, #task-view textarea { font-size: 16px; }
+}

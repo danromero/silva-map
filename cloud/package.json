@@ -1,0 +1,33 @@
+{
+	"name": "cloud",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=22.12"
+	},
+	"scripts": {
+		"predev": "node ensure-deploy-config.mjs",
+		"dev": "cf dev",
+		"prebuild": "node ensure-deploy-config.mjs",
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"pretypecheck": "node ensure-deploy-config.mjs",
+		"typecheck": "cf workers types && tsc && tsc -p src/client && tsc -p demo",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "beta",
+		"@cloudflare/vitest-plugin": "^1.6.0",
+		"cf": "^1.0.0-beta.28",
+		"playwright": "1.57.0",
+		"sql.js": "^1.17.0",
+		"typescript": "^7.0.2",
+		"vite": "^8.3.0",
+		"vitest": "^4.1.12"
+	},
+	"dependencies": {
+		"maplibre-gl": "6.16.0",
+		"pdf-lib": "1.17.1",
+		"pdfjs-dist": "4.10.38"
+	}
+}

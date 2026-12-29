@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "revision": "v0002",
+  "manifest_sha256": "72407ca35ff1541acbfa53ac8adbf88f3314bde49df2f56867d10ff5e51c17e8",
+  "published_at": "2026-12-28T00:43:43.861681+00:00",
+  "reason": "Checked against the terrain and the aerial"
+}

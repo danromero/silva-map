@@ -1,0 +1,82 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "boundary-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.5975861,
+              38.7072415
+            ],
+            [
+              -79.5933514,
+              38.7061994
+            ],
+            [
+              -79.589451,
+              38.7057019
+            ],
+            [
+              -79.5873726,
+              38.7061273
+            ],
+            [
+              -79.5825348,
+              38.7065193
+            ],
+            [
+              -79.5807486,
+              38.7037943
+            ],
+            [
+              -79.5810551,
+              38.6999232
+            ],
+            [
+              -79.5827038,
+              38.6979607
+            ],
+            [
+              -79.5870812,
+              38.6975632
+            ],
+            [
+              -79.5914471,
+              38.697751
+            ],
+            [
+              -79.593719,
+              38.6991751
+            ],
+            [
+              -79.597016,
+              38.7011071
+            ],
+            [
+              -79.5975861,
+              38.7072415
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Spruce Lake",
+        "category": "boundary",
+        "parcel_role": "owner",
+        "disposition": "keep",
+        "source_id": "boundary-1",
+        "source_ids": [
+          "boundary-1"
+        ],
+        "source_file": "sources/boundary/boundary.geojson",
+        "accuracy": "as drawn in the boundary file",
+        "acquisition": "The owner's boundary file, by build_property.py init",
+        "geometry_role": "retained source line"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","id":102237,"geometry":{"type":"Point","coordinates":[-92.136091,36.747327]},"properties":{"OBJECTID":102237,"gaz_id":750994,"gaz_name":"McGarr Hollow","gaz_featureclass":"Valley","fcode":15050,"state_alpha":"MO","county_name":"Ozark","objectid_1":1870760,"isunknowncoords":2,"layer":"Landforms"}},
+{"type":"Feature","id":66292,"geometry":{"type":"Point","coordinates":[-92.14419580887808,36.744650640408636]},"properties":{"OBJECTID":66292,"gaz_id":750996,"gaz_name":"McGarr Spring","gaz_featureclass":"Spring","fcode":45800,"state_alpha":"MO","county_name":"Ozark","objectid_1":1135137,"isunknowncoords":2,"layer":"Other Hydrographic Features"}}
+]}
