@@ -1,0 +1,101 @@
+/* A phone's layout, 480 px and narrower, as the iPhone app has it (ios/Silva/Style.swift): every floating control is one size, a
+   capsule, 8 px apart and 16 px in. At rest there are two rows, search with Locate and Layers and Browse with 3D, whose edges
+   line up. The rest opens in a sheet over the bottom of the map (phone.ts). A wider page uses none of this. */
+@media (max-width: 480px) {
+	:root {
+		--control: 52px; --gap: 8px; --gutter: 16px;
+		--top: max(var(--gutter), env(safe-area-inset-top)); --bottom: max(var(--gutter), env(safe-area-inset-bottom));
+		/* Under the top row, and over the bottom one. */
+		--below: calc(var(--top) + var(--control) + var(--gap)); --above: calc(var(--bottom) + var(--control) + var(--gap));
+		/* The app icon's green, as the app's camera has it. main.ts sets a property's own. */
+		--primary: var(--brand, #004225);
+		/* Cards, the menu and the sheet's top. */
+		--card: 16px;
+		--lift: 0 1px 6px rgb(0 0 0 / 0.18);
+	}
+	@media (prefers-color-scheme: dark) { :root { --primary: color-mix(in srgb, var(--brand, #004225) 78%, #fff); --lift: 0 1px 6px rgb(0 0 0 / 0.5); } }
+	.icon { display: block; flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+	/* The top row: the menu inside the search box, and Locate. */
+	#search { top: var(--top); right: calc(var(--gutter) + var(--control) + var(--gap)); width: auto; max-width: none; max-height: calc(100dvh - var(--top) - var(--gutter)); border-radius: calc(var(--control) / 2); box-shadow: var(--lift); overflow: hidden; }
+	#search-query { min-height: calc(var(--control) - 2px); padding: 8px 16px 8px 51px; font-size: 16px; line-height: 20px; } /* layout-ok: the card's border, then the text after the menu's 52 */
+	/* While it has the cursor it takes the whole row, over Locate, and the menu's button turns into Back. */
+	#search:focus-within { right: var(--gutter); z-index: 3; border-color: var(--line); }
+	#menu-button { top: var(--top); left: var(--gutter); right: auto; z-index: 4; display: grid; place-items: center; width: var(--control); height: var(--control); padding: 0; border: 0; border-radius: calc(var(--control) / 2); background: none; box-shadow: none; }
+	#menu-button span, #locate span, .icon-back, #search:focus-within ~ #menu-button .icon-menu { display: none; }
+	#search:focus-within ~ #menu-button .icon-back { display: block; }
+	#menu { top: var(--below); left: var(--gutter); right: auto; min-width: 240px; padding: 8px 0; border-radius: var(--card); box-shadow: var(--lift); }
+
+	/* The bottom row: Layers and Browse in one bar, then 3D, the main button. */
+	#controls { right: var(--gutter); bottom: var(--bottom); left: var(--gutter); gap: var(--gap); align-items: stretch; }
+	#controls > div:first-child { flex: 1; gap: 0; height: var(--control); border: 1px solid var(--line); border-radius: calc(var(--control) / 2); background: var(--surface); box-shadow: var(--lift); overflow: hidden; pointer-events: auto; }
+	#layers-button, #browse-button { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 11px; line-height: 14px; }
+	#controls > div:first-child button { box-shadow: none; }
+	#controls #lists, #zoom, #scale { display: none; }
+	#corner { flex-direction: row; gap: var(--gap); }
+	#locate { position: fixed; top: var(--top); right: var(--gutter); display: grid; place-items: center; width: var(--control); height: var(--control); padding: 0; border-radius: 50%; }
+	#controls #locate, #controls #three-d { box-shadow: var(--lift); }
+	#controls #three-d, #three-d[aria-pressed="true"] { width: var(--control); height: var(--control); border: 0; border-radius: 50%; background: var(--primary); color: #fff; font-size: 17px; font-weight: 600; }
+	/* In 3D the button is the way back. */
+	#three-d[aria-pressed="true"] span { display: none; }
+	#three-d[aria-pressed="true"]::after { content: "2D"; }
+	/* Add Pin is on the Pins list. Here it's only the way out while the map waits for a tap. */
+	#add-button { order: -1; height: var(--control); padding: 0 20px; border-radius: calc(var(--control) / 2); }
+	#add-button:not(.placing) { display: none; }
+
+	/* Messages and bars under the top row, over the demo's note. */
+	#message, #edit-status, #label-bar { top: var(--below); z-index: 2; max-width: calc(100% - 2 * var(--gutter)); }
+	#map .maplibregl-ctrl-top-left { top: calc(var(--below) - 10px); } /* layout-ok: less MapLibre's own 10 px margin */
+
+	/* Cards for what's tapped on the map, over the bottom row, on its edges. */
+	#route, #slope, #canopy, #crossing, #stand { right: var(--gutter); bottom: var(--above); left: var(--gutter); width: auto; max-width: none; max-height: 40%; overflow-y: auto; border-radius: var(--card); box-shadow: var(--lift); }
+	#route:has(#split:not([hidden])) { max-height: 60%; }
+
+	/* The sheet: a handle and a row over whichever of the panel, Zones and Layers is open, which fills the rest. */
+	body { --sheet: max(52dvh, 300px); --head: 72px; }
+	body[data-sheet-full] { --sheet: calc(100dvh - var(--below)); }
+	body[data-sheet="detail"] { --head: 20px; }
+	#sheet-head { position: fixed; right: 0; bottom: calc(var(--sheet) - var(--head)); left: 0; z-index: 5; flex-direction: column; height: var(--head); border: 1px solid var(--line); border-width: 1px 0 0; border-radius: var(--card) var(--card) 0 0; background: var(--surface); box-shadow: 0 -2px 8px rgb(0 0 0 / 0.12); touch-action: none; user-select: none; -webkit-user-select: none; }
+	body[data-sheet] #sheet-head { display: flex; }
+	#sheet-handle { flex: none; display: grid; place-items: center; width: 100%; height: 19px; min-height: 0; padding: 0; border: 0; border-radius: var(--card) var(--card) 0 0; background: none; } /* layout-ok: 20 with the border */
+	#sheet-handle::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--line); } /* layout-ok: half its height */
+	#sheet-row { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 4px 0 16px; border-bottom: 1px solid var(--line); }
+	body[data-sheet="detail"] #sheet-row, body:not([data-sheet="layers"]) #sheet-row h1, body:not([data-sheet="list"]) #sheet-row #lists { display: none; }
+	#sheet-row #lists { display: flex; flex: 1; align-self: stretch; justify-content: space-between; max-width: 320px; }
+	#sheet-row #lists button { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--gray); }
+	#sheet-row #lists button[aria-expanded="true"] { color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
+	#sheet-close { display: grid; place-items: center; width: 44px; margin-left: 8px; padding: 0; border: 0; background: none; color: var(--gray); }
+	/* The 1 px corners are for Chromium, which otherwise takes a square, full-width, opaque scroller as hiding the map above it too,
+	   and leaves that part blank. */ /* layout-ok: too small to see, off the bottom of the screen */
+	body #panel, body #zones, body #layers { top: auto; right: 0; bottom: 0; left: 0; z-index: 5; width: 100%; max-width: none; height: calc(var(--sheet) - var(--head)); max-height: none; padding: 0 16px max(16px, env(safe-area-inset-bottom)); border: 0; border-radius: 0 0 1px 1px; box-shadow: none; overflow-y: auto; overscroll-behavior: contain; }
+	/* A list's name is its tab, so its own heading goes. One thing opened from it keeps its name and Done, which goes back. */
+	body[data-sheet="list"] #panel > header, body #zones-close, #zones header:has(+ #zones-summary:empty) { display: none; }
+	#panel > header { position: sticky; top: 0; z-index: 1; margin: 0 0 8px; padding: 4px 0; background: var(--surface); }
+	body #zones-body { flex: none; overflow: visible; }
+	body #zones-body button.row { align-items: center; min-height: 48px; }
+	#zones header { padding-top: 12px; }
+	#panel-list h2:first-child { margin-top: 12px; }
+	body[data-sheet="list"]:has(#list-button[aria-expanded="true"]) #panel-add { display: block; flex: none; margin: 12px 0 4px; }
+	#task-bar { margin-top: 12px; }
+	body[data-sheet] #sheet-head, body #panel, body #zones, body #layers { animation: sheet-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1); transition: bottom 200ms ease-out, height 200ms ease-out; }
+	.sheet-dragging :is(#sheet-head, #panel, #zones, #layers) { transition: none !important; }
+
+	/* Layers in the sheet: the background as one row to pick from, and switches with room for a thumb. */
+	#layers label { min-height: 44px; }
+	#layer-background { display: grid; grid-template-columns: auto auto auto auto; gap: 8px; margin-top: 12px; }
+	#layer-background > legend { position: absolute; float: none; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+	#layer-background label { justify-content: center; min-height: 40px; padding: 0 4px; border: 1px solid var(--line); border-radius: var(--gap); font-size: 13px; }
+	#layer-background label:has(:checked) { border-color: var(--ink); background: var(--ink); color: var(--on-ink); font-weight: 500; }
+	#layer-background label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+	#layers #layer-background input { position: absolute; opacity: 0; pointer-events: none; }
+	#layer-background #paint-open { grid-column: 1 / -1; }
+	#layer-groups > .layer-group:first-child, .layer-group + .layer-group { margin-top: 8px; padding-top: 8px; }
+
+	.find-on-map { display: flex !important; }
+	.note-field textarea, .parcel-name input, #panel :is(input, textarea, select), dialog input { font-size: 16px; }
+	#print[open] { flex-direction: column; overflow-y: auto; }
+	#print aside { width: 100%; overflow-y: visible; border-right: 0; }
+	#print-preview { flex: none; height: 133vw; }
+}
+@keyframes sheet-in { from { transform: translateY(var(--sheet)); } }
+@media (prefers-reduced-motion: reduce) { body #sheet-head, body #panel, body #zones, body #layers { animation: none !important; transition: none !important; } }

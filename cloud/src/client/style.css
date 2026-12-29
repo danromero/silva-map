@@ -237,36 +237,7 @@ button:disabled { opacity: 0.45; cursor: default; }
 @media (min-width: 481px) { body:has(#panel:not([hidden])) #search { max-width: calc(100% - 388px); } }
 /* Narrower than this, a message or editing bar at the top center would meet the search box, so it drops below that row. */
 @media (max-width: 1200px) { #message, #edit-status, #label-bar { top: calc(max(16px, env(safe-area-inset-top)) + 52px); } }
-@media (max-width: 480px) {
-	/* On a phone Layers moves to the top right, beside the menu, as in Google Maps there, and the row keeps the lists. */
-	#layers-button { position: fixed; top: max(16px, env(safe-area-inset-top)); right: 104px; }
-	/* One width for both, so the row's gaps are exact: 16 px in, 8 px between. */
-	#layers-button, #menu-button { width: 80px; }
-	#layers { top: calc(max(16px, env(safe-area-inset-top)) + 52px); right: 16px; bottom: auto; left: auto; max-height: calc(100dvh - 200px); }
-	/* The search box takes the rest of the top row, up to Layers. */
-	#search { right: 192px; width: auto; max-width: none; }
-	/* While it has the cursor it takes the whole row, over Layers and the menu, as Google Maps does on a phone. */
-	#search:focus-within { right: 16px; z-index: 3; }
-	/* The lists fill the bottom row, and Locate and Add Pin sit side by side on a row above it. A phone pinches to zoom,
-	   and Google Maps shows no scale there either. */
-	#controls { flex-wrap: wrap-reverse; justify-content: flex-end; gap: 8px; }
-	#controls > div:first-child { flex: 1 0 100%; justify-content: space-between; gap: 4px; }
-	#controls > div:first-child button { padding: 8px 12px; }
-	#corner { flex-direction: row; }
-	#zoom, #scale { display: none; }
-	#route { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 108px); }
-	/* The cards in the bottom left clear both rows, Locate and Add Pin above the lists, as the route does. */
-	#slope, #crossing, #stand, #canopy { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 108px); }
-	#message { top: calc(max(16px, env(safe-area-inset-top)) + 52px); }
-	#panel { width: 100%; border-left: 0; }
-	#search-query { font-size: 16px; }
-	#edit-status, #label-bar { top: calc(max(16px, env(safe-area-inset-top)) + 52px); max-width: calc(100% - 32px); }
-	.find-on-map { display: flex !important; }
-	.note-field textarea, .parcel-name input { font-size: 16px; }
-	#print[open] { flex-direction: column; overflow-y: auto; }
-	#print aside { width: 100%; overflow-y: visible; border-right: 0; }
-	#print-preview { flex: none; height: 133vw; }
-	#route { right: 16px; width: auto; max-height: 40%; }
-	#route:has(#split:not([hidden])) { max-height: 60%; }
-}
+/* A phone's layout is phone.css. These are its own parts, which a wider page doesn't have. */
+#lists { display: contents; }
+#browse-button, #sheet-head, #panel-add, .icon { display: none; }
 #map .maplibregl-canvas { outline: none; }

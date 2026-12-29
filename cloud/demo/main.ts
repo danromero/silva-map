@@ -1,14 +1,13 @@
 /**
- * The public demo's page: the hosted map as it is (src/client/main.ts), with its server in the tab (server.ts), a note that says
- * it's a demo, and a menu to look as someone else or start again. Built by scripts/build_demo_site.cjs.
+ * The public demo's page: the hosted map as it is (src/client/main.ts), with its server in the tab (server.ts) and
+ * a menu to look as someone else or start again. Built by scripts/build_demo_site.cjs.
  */
 
 import wasm from "sql.js/dist/sql-wasm-browser.wasm?url";
 import data from "virtual:demo-data";
-import "./demo.css";
 
 /** The tab's own copy: gone when the tab closes, and never sent. */
-const COPY = "silva-demo", WHO = "silva-demo-person", NOTED = "silva-demo-noted";
+const COPY = "silva-demo", WHO = "silva-demo-person";
 const store = {
 	get(key: string): string | null { try { return sessionStorage.getItem(key); } catch { return null; } },
 	/** Storage can be off or full. The demo then works until the page is reloaded. */
@@ -58,7 +57,7 @@ async function start(): Promise<void> {
 		store.set(WHO, person.email);
 		location.reload();
 	})), menuItem("Start Over", () => {
-		if (!confirm("Undo everything you changed in this demo?")) return;
+		if (!confirm("Undo everything you changed?")) return;
 		store.drop(COPY);
 		location.reload();
 	}));
@@ -67,16 +66,12 @@ async function start(): Promise<void> {
 	signOut.target = "_blank";
 	signOut.rel = "noopener";
 
-	const note = document.getElementById("demo-note")!;
-	note.hidden = store.get(NOTED) !== null;
-	note.querySelector("button")!.onclick = () => { note.hidden = true; store.set(NOTED, "1"); };
-
 	await import("../src/client/main.ts");
 }
 
 start().catch((error) => {
 	console.error(error);
 	const message = document.getElementById("message")!;
-	message.textContent = "The demo couldn't start. It needs a current browser.";
+	message.textContent = "The map couldn't start. It needs a current browser.";
 	message.hidden = false;
 });

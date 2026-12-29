@@ -60,7 +60,7 @@ function options(argv) {
 
 const escape = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** The hosted page, with the demo's script in place of its own, its note, and a name search engines may list. */
+/** The hosted page, with the demo's script in place of its own, and a name search engines may list. Nothing on it says it's a demo, by Dan's choice. */
 function demoPage(name) {
   const swap = (html, from, to) => {
     if (html.split(from).length !== 2) throw new Error(`cloud/index.html no longer has one ${from}, which the demo replaces.`);
@@ -71,8 +71,7 @@ function demoPage(name) {
     transformIndexHtml: { order: 'pre', handler(html) {
       let page = swap(html, '<script type="module" src="/src/client/main.ts"></script>', '<script type="module" src="/demo/main.ts"></script>');
       page = swap(page, '<meta name="robots" content="noindex">\n', `<meta name="description" content="Try Silva, an open source map of your own land, on ${escape(name)}, a made-up property.">\n`);
-      page = swap(page, '<title>Map</title>', `<title>${escape(name)}: Silva Demo</title>`);
-      return swap(page, '<div id="controls">', `<aside id="demo-note" aria-label="About this demo" hidden><p>${escape(name)} is a made-up property. Change anything: only you see it, until you close this tab.</p><button type="button">OK</button></aside>\n<div id="controls">`);
+      return swap(page, '<title>Map</title>', `<title>${escape(name)}: Silva</title>`);
     } },
   };
 }

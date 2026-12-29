@@ -12,6 +12,7 @@ import { createRelief, type Relief } from "./relief.ts";
 import { createTrees3d, type Trees3d } from "./trees3d.ts";
 import { createLook3d, type Look3d } from "./look3d.ts";
 import { createLayers, savedState, showsScenery, switchTable, trimStyle, type Layers, type Overlay, type Switch } from "./layers.ts";
+import { createPhone, phoneCovers } from "./phone.ts";
 import { mapJson, mapUrl, servedRevision, useRevision } from "./map-files.ts";
 import { createNotes, noteElements } from "./notes.ts";
 import { createParcels, NO_PARCELS, type ParcelCollection, type Parcels } from "./parcels.ts";
@@ -360,7 +361,7 @@ function placeLabels(animate: boolean): void {
 	const visible = { x0: left + 4, y0: top + 4, x1: left + width - 4, y1: top + height - 4 };
 	// Layers sits at the top right on a phone, out of the row, so it and the menu are named here.
 	const covers = [...element("controls").children, element("layers-button"), element("layers"), element("menu-button"), element("menu"),
-		element("route"), element("panel"), element("message")]
+		element("route"), element("panel"), element("message"), ...phoneCovers()]
 		.filter((node) => !(node as HTMLElement).hidden)
 		.map((node) => node.getBoundingClientRect())
 		.filter((box) => box.width > 0)
@@ -457,7 +458,8 @@ function setPlacing(on: boolean): void {
 	mode.sync();
 	const button = element<HTMLButtonElement>("add-button");
 	button.textContent = on ? "Cancel" : "Add Pin";
-	if (on) say("Click the map where the pin goes.");
+	button.classList.toggle("placing", on);
+	if (on) say(`${innerWidth <= 480 ? "Tap" : "Click"} the map where the pin goes.`);
 	else quiet();
 }
 
@@ -638,6 +640,7 @@ async function loadServedMap(): Promise<string> {
 	pageRevision = served;
 	layout = nextLayout;
 	useSite(layout.site, layout.fit);
+	document.documentElement.style.setProperty("--brand", site().brand.color); // A phone's main button (phone.css).
 	baseTrails = trails;
 	basePotential = potential;
 	roadNames = nextRoadNames;
@@ -716,6 +719,7 @@ async function start(): Promise<void> {
 	// Shows only while a background that needs crediting is on.
 	map.addControl(new AttributionControl({ compact: true }), "top-left");
 	corners = createCorners({ map, say, terrain: layout.terrain });
+	createPhone({ closePanel: () => showPanel(null), closeLayers: corners.closeLayers, addPin: () => setPlacing(true), moved: () => placeLabels(true) });
 	parcels = createParcels({
 		map, color: () => COLORS[theme()],
 		canHover: () => mode.owner() === "browse",

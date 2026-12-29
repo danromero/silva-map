@@ -8,6 +8,7 @@ import {
 	TITLE_LIMIT, whereOf, type DoneRow, type Viewer, type Where,
 } from "./task-list.ts";
 import "./tasks.css";
+import { phonePadding } from "./phone.ts";
 
 /**
  * Work on the property, in the side panel. Someone who assigns work sees all of it, adds and edits tasks, and turns reports into
@@ -131,7 +132,7 @@ export function createTasks(host: TaskHost) {
 
 	const button = make("button", "tasks-button", "Tasks");
 	button.setAttribute("aria-expanded", "false");
-	element("controls").firstElementChild!.append(button);
+	element("lists").append(button);
 	// The row of buttons makes room for this one on a narrow screen.
 	document.body.classList.add("has-tasks");
 
@@ -222,7 +223,7 @@ export function createTasks(host: TaskHost) {
 			return;
 		}
 		const [west, south, east, north] = boundsOf(feature.geometry.type === "Polygon" ? feature.geometry.coordinates[0] : feature.geometry.coordinates);
-		map.fitBounds([[west, south], [east, north]], { padding: { top: 56, bottom: 96, left: 56, right: 56 + host.panelWidth() }, maxZoom: 18, duration });
+		map.fitBounds([[west, south], [east, north]], { padding: phonePadding() ?? { top: 56, bottom: 96, left: 56, right: 56 + host.panelWidth() }, maxZoom: 18, duration });
 	}
 
 	function addLayers(): void {
@@ -242,8 +243,8 @@ export function createTasks(host: TaskHost) {
 	const onMap = (target: Where) => shape(target) !== null;
 
 	function showOnMap(): void {
-		fit();
 		host.hidePanelOnNarrow();
+		fit();
 	}
 
 	// --- Messages. ---

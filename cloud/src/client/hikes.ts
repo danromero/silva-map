@@ -1,6 +1,7 @@
 import { LngLatBounds, type GeoJSONSource, type Map as MapView } from "maplibre-gl";
 import { fetchTrack, pullHikes, pushHike, type Hike, type Track } from "./api.ts";
 import { milesText } from "./routes.ts";
+import { phonePadding } from "./phone.ts";
 
 /** The Hikes list in the side panel. Opening a hike draws its track, in the phone's line style, and pieces stay apart as recorded. */
 
@@ -70,7 +71,7 @@ export function createHikes(host: HikeHost) {
 		const bounds = points.reduce((box, point) => box.extend(point), new LngLatBounds(points[0], points[0]));
 		host.setLimited(points.every(([longitude, latitude]) => host.inTerrain(longitude, latitude)));
 		map.fitBounds(bounds, {
-			padding: { top: 60, left: 40, right: 40 + host.panelWidth(), bottom: 90 }, maxZoom: 18,
+			padding: phonePadding() ?? { top: 60, left: 40, right: 40 + host.panelWidth(), bottom: 90 }, maxZoom: 18,
 			duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600,
 		});
 	}

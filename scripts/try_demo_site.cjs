@@ -40,7 +40,7 @@ async function main() {
     }, [kind, payload]);
 
     const page = await visit({ viewport: { width: 1280, height: 800 } });
-    assert(await page.isVisible('#demo-note'), 'the note says it is a demo');
+    assert.doesNotMatch(await page.evaluate(() => document.title + document.body.innerText), /demo|made-up/i, 'nothing on the page calls it a demo');
     assert.equal(await page.getAttribute('#menu a', 'href'), 'https://github.com/danromero/silva-map');
     const before = await trails(page);
     assert(before.includes('north-shore'));

@@ -376,7 +376,7 @@ export async function createRoutes(host: RouteHost, collection: TrailCollection,
 		const narrow = innerWidth <= 480;
 		const box = card.getBoundingClientRect();
 		map.fitBounds(bounds, {
-			padding: { top: 60, left: narrow ? 30 : box.right + 24, right: 30 + host.panelWidth(), bottom: narrow ? innerHeight - box.top + 24 : 90 },
+			padding: { top: narrow ? 88 : 60, left: narrow ? 30 : box.right + 24, right: 30 + host.panelWidth(), bottom: narrow ? innerHeight - box.top + 24 : 90 },
 			maxZoom: 18, duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600,
 		});
 	}

@@ -114,6 +114,7 @@ export function createCorners({ map, say, terrain }: CornersHost) {
 	map.once("load", update);
 
 	return {
+		closeLayers: () => layers.set(false),
 		/** Who's signed in, at the top of the menu. */
 		account(email: string): void {
 			const line = element("menu-account");
