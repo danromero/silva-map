@@ -8,7 +8,7 @@ import {
 	TITLE_LIMIT, whereOf, type DoneRow, type Viewer, type Where,
 } from "./task-list.ts";
 import "./tasks.css";
-import { phonePadding } from "./phone.ts";
+import { mapPadding } from "./browse.ts";
 
 /**
  * Work on the property, in the side panel. Someone who assigns work sees all of it, adds and edits tasks, and turns reports into
@@ -32,7 +32,6 @@ export interface TaskHost {
 	/** Hides the panel where it covers the map, leaving the task that's open as it is. */
 	hidePanelOnNarrow: () => void;
 	/** Width the side panel covers, so a place isn't shown under it. */
-	panelWidth: () => number;
 	/** Runs as a click on the map is asked for, to end anything else waiting on one. */
 	pickStarting: () => void;
 	/** Runs once a click is asked for or no longer is, so the page's one owner of the map (map-mode.ts) sets the cursor. */
@@ -223,7 +222,7 @@ export function createTasks(host: TaskHost) {
 			return;
 		}
 		const [west, south, east, north] = boundsOf(feature.geometry.type === "Polygon" ? feature.geometry.coordinates[0] : feature.geometry.coordinates);
-		map.fitBounds([[west, south], [east, north]], { padding: phonePadding() ?? { top: 56, bottom: 96, left: 56, right: 56 + host.panelWidth() }, maxZoom: 18, duration });
+		map.fitBounds([[west, south], [east, north]], { padding: mapPadding(), maxZoom: 18, duration });
 	}
 
 	function addLayers(): void {

@@ -10,7 +10,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/src/client/style.css">
-<!-- A phone's layout, 480 px and narrower. Nothing in it reaches a wider page. -->
+<!-- The two layouts: wide.css over 480 px, phone.css at 480 and narrower. Neither reaches the other. -->
+<link rel="stylesheet" href="/src/client/wide.css">
 <link rel="stylesheet" href="/src/client/phone.css">
 </head>
 <body>
@@ -21,8 +22,8 @@
 	<input id="search-query" type="search" placeholder="Search" aria-label="Search the map" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-list" aria-autocomplete="list">
 	<div id="search-list" role="listbox" aria-label="Search results" hidden></div>
 </div>
-<!-- The top right: the menu, for what isn't the map itself. On a phone it's inside the search box, and turns into Back while searching. -->
-<button id="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="true"><svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg><span>Menu</span></button>
+<!-- The menu, for what isn't the map itself, inside the search box. On a phone it turns into Back while searching. -->
+<button id="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" aria-haspopup="true"><svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg><span>Menu</span></button>
 <nav id="menu" aria-label="Menu" hidden>
 	<p id="menu-account" hidden></p>
 	<button id="pdf-button" type="button">PDF</button>
@@ -79,24 +80,18 @@
 </section>
 <div id="label-bar" hidden><span>Drag names to move them.</span><button id="label-cancel" type="button">Cancel</button><button id="label-save" type="button" disabled>Save Labels</button></div>
 <div id="controls">
-	<!-- The bottom left: Layers first, which moves to the top right on a phone, then the lists. -->
+	<!-- Layers and Browse in one bar: beside the search box, or along the bottom on a phone. -->
 	<div>
 		<button id="layers-button" type="button" aria-expanded="false" aria-controls="layers"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9 5-9 5-9-5zM3.5 12.3l8.5 4.7 8.5-4.7M3.5 16l8.5 4.7 8.5-4.7"/></svg><span>Layers</span></button>
-		<!-- A phone's one button for the lists, which are the tabs of the sheet it opens (phone.ts). -->
+		<!-- One button for the lists, which are the tabs of the card or sheet it opens (browse.ts). -->
 		<button id="browse-button" type="button" aria-expanded="false" aria-controls="sheet-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>Browse</span></button>
-		<div id="lists">
-		<button id="list-button" type="button" aria-expanded="false">Pins</button>
-		<button id="routes-button" type="button" aria-expanded="false">Routes</button>
-		<button id="hikes-button" type="button" aria-expanded="false">Hikes</button>
-		<button id="zones-button" type="button" aria-expanded="false">Zones</button>
-		</div>
 	</div>
-	<!-- The bottom right: where you are, zoom and the scale, over Add Pin. -->
+	<!-- The bottom right: where you are, zoom, 3D and the scale. Add Pin shows only as Cancel, while the map waits for a spot. -->
 	<div id="corner">
-		<button id="locate" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5L3.5 10.6l7.4 2.5 2.5 7.4z"/></svg><span>Locate</span></button>
-		<button id="three-d" type="button" aria-pressed="false" title="Tilt the map onto the land"><span>3D</span></button>
+		<button id="locate" type="button" title="Locate" aria-label="Locate"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5L3.5 10.6l7.4 2.5 2.5 7.4z"/></svg><span>Locate</span></button>
 		<div id="zoom" role="group" aria-label="Zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button></div>
 		<div id="scale" aria-label="Scale"><span></span></div>
+		<button id="three-d" type="button" aria-pressed="false" title="Tilt the map onto the land"><span>3D</span></button>
 		<button id="add-button" type="button">Add Pin</button>
 	</div>
 </div>
@@ -146,10 +141,17 @@
 		</div>
 	</form>
 </section>
-<!-- A phone's sheet at the bottom: its handle and tabs, over the panel, Zones or Layers. -->
+<!-- The lists' tabs, over the panel or Zones. On a phone they top the sheet, with its handle, and Layers opens in it too. -->
 <div id="sheet-head">
 	<button id="sheet-handle" type="button" aria-label="Expand"></button>
-	<div id="sheet-row"><h1>Layers</h1><button id="sheet-close" type="button" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+	<div id="sheet-row">
+		<div id="lists">
+			<button id="list-button" type="button" aria-expanded="false">Pins</button>
+			<button id="routes-button" type="button" aria-expanded="false">Routes</button>
+			<button id="hikes-button" type="button" aria-expanded="false">Hikes</button>
+			<button id="zones-button" type="button" aria-expanded="false">Zones</button>
+		</div>
+		<h1>Layers</h1><button id="sheet-close" type="button" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </div>
 <aside id="panel" hidden>
 	<header>

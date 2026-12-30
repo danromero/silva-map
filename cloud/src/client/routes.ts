@@ -1,3 +1,4 @@
+import { mapPadding } from "./browse.ts";
 import { LngLatBounds, type GeoJSONSource, type Map as MapView, type PointLike } from "maplibre-gl";
 import { listRoutes, saveRoute, type Route, type Segment } from "./api.ts";
 import { boundsOf, type FindEntry } from "./find.ts";
@@ -25,7 +26,6 @@ export interface RouteHost {
 	/** False while something else owns map clicks, such as placing a pin. */
 	canSelect: () => boolean;
 	/** Width the side panel covers, so a route isn't fitted under it. */
-	panelWidth: () => number;
 	closePanelOnNarrow: () => void;
 	/** Shows the note box for the one trail on the card, or hides it. */
 	showNote: (trailId: string | null) => void;
@@ -376,9 +376,8 @@ export async function createRoutes(host: RouteHost, collection: TrailCollection,
 		for (const s of segments) for (const c of s.geometry.coordinates) bounds.extend(c);
 		if (bounds.isEmpty()) return;
 		const narrow = innerWidth <= 480;
-		const box = card.getBoundingClientRect();
 		map.fitBounds(bounds, {
-			padding: { top: narrow ? 88 : 60, left: narrow ? 30 : box.right + 24, right: 30 + host.panelWidth(), bottom: narrow ? innerHeight - box.top + 24 : 90 },
+			padding: narrow ? { top: 88, left: 30, right: 30, bottom: innerHeight - card.getBoundingClientRect().top + 24 } : mapPadding(),
 			maxZoom: 18, duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600,
 		});
 	}

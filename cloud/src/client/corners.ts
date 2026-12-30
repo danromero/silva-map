@@ -1,9 +1,9 @@
 import { Marker, type Map as MapView } from "maplibre-gl";
 
 /**
- * The map's corners, as Google Maps has them (plans/web-ui-plan.md, step 1): Layers at the bottom left, or the top right on a
- * phone; Locate, zoom and the scale at the bottom right; the menu at the top right with the account, PDF, Edit Labels and
- * Sign Out. What's inside Layers is layers.ts's.
+ * The map's own controls: Layers, beside the search box or along the bottom on a phone; Locate, zoom and the scale at the
+ * bottom right; and the menu, in the search box, with the account, PDF, Edit Labels and Sign Out. What's inside Layers is
+ * layers.ts's.
  */
 
 const FEET_PER_METER = 3.28084;
@@ -43,7 +43,7 @@ export function createCorners({ map, say, terrain }: CornersHost) {
 	const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 	const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-	/** Layers and the menu open from their buttons, one at a time, since on a phone both open at the top right. */
+	/** Layers and the menu open from their buttons, one at a time. */
 	function popover(buttonId: string, panelId: string) {
 		const button = element<HTMLButtonElement>(buttonId), panel = element(panelId);
 		const set = (open: boolean) => {
@@ -55,8 +55,6 @@ export function createCorners({ map, say, terrain }: CornersHost) {
 	const layers = popover("layers-button", "layers");
 	const menu = popover("menu-button", "menu");
 	layers.button.onclick = () => { menu.set(false); layers.set(!layers.open()); };
-	// Zones opens at the left too. Where there's no room for Layers beside it (style.css), Layers goes away.
-	element("zones-button").addEventListener("click", () => { if (innerWidth <= 680) layers.set(false); });
 	menu.button.onclick = () => { layers.set(false); menu.set(!menu.open()); };
 	// The menu's items each start something, so choosing one puts the menu away. A click anywhere else does too. Layers
 	// stays open while the map is moved or clicked, so a switch can be tried against the view.

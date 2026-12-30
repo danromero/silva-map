@@ -1,5 +1,5 @@
 import type { Map as MapView } from "maplibre-gl";
-import { phonePadding } from "./phone.ts";
+import { mapPadding } from "./browse.ts";
 
 type Bounds = [number, number, number, number];
 export const GROUPS = ["Trails", "Potential Trails", "Places", "Routes", "Pins", "Neighbors"] as const;
@@ -38,11 +38,10 @@ export function boundsOf(coordinates: number[][]): Bounds {
 	return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
 
-/** Moves the map to a feature, clear of a panel `right` pixels wide. */
-export function frame(map: MapView, [west, south, east, north]: Bounds, right = 0): void {
-	const edge = 56;
+/** Moves the map to a feature, clear of what's open over it. */
+export function frame(map: MapView, [west, south, east, north]: Bounds): void {
 	map.fitBounds([[west, south], [east, north]], {
-		padding: phonePadding() ?? { top: edge, bottom: edge + 40, left: edge, right: edge + right },
+		padding: mapPadding(),
 		maxZoom: 18,
 		duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600,
 	});

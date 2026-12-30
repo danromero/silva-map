@@ -47,8 +47,6 @@ button[type="submit"], #add-button { background: var(--ink); border-color: var(-
 /* Layers opens above its button at the bottom left, in groups: Background, then the package's table (layers.ts). */
 #layers { position: fixed; left: 16px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 52px); z-index: 2; width: 260px; max-height: calc(100dvh - 140px); overflow-y: auto; padding: 4px 12px 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.2); }
 #layers[hidden] { display: none; }
-/* Beside the zones' card, not over its list: its 16 px margin and 360 px width, then the same margin. */
-@media (min-width: 681px) { body:has(#zones:not([hidden])) #layers { left: 392px; } }
 /* The map's credits, under the search box: MapLibre's own 10 px margin puts them 8 px below it, on the gutter. */
 #map .maplibregl-ctrl-top-left { top: calc(max(16px, env(safe-area-inset-top)) + 42px); left: 6px; } /* layout-ok: plus MapLibre's 10 px margin */
 .layer-group { margin: 0; padding: 0; border: 0; }
@@ -194,7 +192,8 @@ h1 { margin: 0; font-size: 20px; line-height: 24px; font-weight: 600; }
 #panel-detail, #hike-detail { display: flex; flex: 1; flex-direction: column; gap: 8px; }
 #detail-photo { width: 100%; border-radius: 8px; }
 label { font-weight: 500; }
-textarea, input, select { width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; resize: vertical; }
+textarea, input, select { width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+textarea { resize: vertical; }
 #detail-meta, #hike-meta { margin: 0; color: var(--gray); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
 dialog { width: 340px; max-width: calc(100% - 32px); padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; }
 dialog::backdrop { background: rgb(0 0 0 / 0.3); }
@@ -233,11 +232,7 @@ dialog menu { display: flex; justify-content: flex-end; gap: 8px; margin: 8px 0 
 #route-delete { margin-left: auto; }
 button:disabled { opacity: 0.45; cursor: default; }
 #trail-tip, #parcel-tip { position: fixed; z-index: 1; padding: 2px 8px; border-radius: 4px; background: var(--ink); color: var(--on-ink); font-size: 13px; line-height: 18px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
-/* With the side panel open, the search box stays clear of it. */
-@media (min-width: 481px) { body:has(#panel:not([hidden])) #search { max-width: calc(100% - 388px); } }
-/* Narrower than this, a message or editing bar at the top center would meet the search box, so it drops below that row. */
-@media (max-width: 1200px) { #message, #edit-status, #label-bar { top: calc(max(16px, env(safe-area-inset-top)) + 52px); } }
-/* A phone's layout is phone.css. These are its own parts, which a wider page doesn't have. */
-#lists { display: contents; }
-#browse-button, #sheet-head, #panel-add, .icon { display: none; }
+/* Where all of this sits is wide.css's over 480 px and phone.css's on a phone. */
+.icon { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+#sheet-head, #panel-add { display: none; }
 #map .maplibregl-canvas { outline: none; }

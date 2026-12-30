@@ -1,0 +1,100 @@
+/* The layout over 480 px wide, for a mouse and a big window. At rest there are two groups: the search box, with the menu in it,
+   and Layers and Browse beside it along the top; Locate, zoom, 3D and the scale at the bottom right. Browse opens one card under
+   the search box, whose tabs are the lists (browse.ts), and what's picked on the map gets a card at the bottom left, beside that
+   one while it's open. Shapes, icons and the green match the phone's layout (phone.css) and the iPhone app. */
+@media (min-width: 481px) {
+	:root {
+		--control: 44px; --gap: 8px; --gutter: 16px;
+		--top: max(var(--gutter), env(safe-area-inset-top)); --bottom: max(var(--gutter), env(safe-area-inset-bottom));
+		/* Under the top row. */
+		--below: calc(var(--top) + var(--control) + var(--gap));
+		--column: 360px;
+		/* A narrow window gives up some of the search box, so the bar beside it still fits. */
+		--search: min(var(--column), calc(100vw - 264px));
+		--primary: var(--brand, #004225);
+		--card: 16px;
+		--lift: 0 1px 6px rgb(0 0 0 / 0.18);
+		--hover: color-mix(in srgb, var(--ink) 6%, var(--surface));
+	}
+	@media (prefers-color-scheme: dark) { :root { --primary: color-mix(in srgb, var(--brand, #004225) 78%, #fff); --lift: 0 1px 6px rgb(0 0 0 / 0.5); } }
+	.icon { width: 20px; height: 20px; }
+
+	/* The top row: the menu inside the search box, then Layers and Browse. */
+	#search { top: var(--top); left: var(--gutter); z-index: 4; width: var(--search); max-width: none; max-height: calc(100dvh - var(--top) - var(--gutter)); border-radius: calc(var(--control) / 2); box-shadow: var(--lift); overflow: hidden; }
+	#search:focus-within { width: var(--column); }
+	#search-query { padding: 8px 16px 8px 47px; } /* layout-ok: the card's border, then the text after the menu's 48 */
+	#menu-button { top: var(--top); left: var(--gutter); right: auto; z-index: 5; display: grid; place-items: center; width: 48px; height: var(--control); padding: 0; border: 0; border-radius: calc(var(--control) / 2); background: none; box-shadow: none; }
+	#menu-button span, .icon-back, #locate span { display: none; }
+	#menu { top: var(--below); left: var(--gutter); right: auto; z-index: 5; min-width: 240px; padding: 8px 0; border-radius: var(--card); box-shadow: var(--lift); }
+	#controls > div:first-child { position: fixed; top: var(--top); left: calc(var(--gutter) + var(--search) + var(--gap)); gap: 0; height: var(--control); border: 1px solid var(--line); border-radius: calc(var(--control) / 2); background: var(--surface); box-shadow: var(--lift); overflow: hidden; pointer-events: auto; }
+	#controls > div:first-child button { display: flex; align-items: center; gap: 8px; min-height: 0; padding: 0 16px 0 12px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+	#controls > div:first-child button:first-child { padding-left: 16px; }
+	#controls > div:first-child button:is(:hover, [aria-expanded="true"]), #controls :is(#locate, #zoom button):hover:not(:disabled) { background: var(--hover); }
+	#controls button:focus-visible, #menu-button:focus-visible, #sheet-head button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+
+	/* The bottom right, one column with the scale at its foot. */
+	#controls { justify-content: flex-end; right: var(--gutter); bottom: var(--bottom); left: auto; }
+	#corner { position: relative; gap: var(--gap); }
+	#locate { display: grid; place-items: center; width: var(--control); height: var(--control); padding: 0; border-radius: 50%; }
+	#controls :is(#locate, #zoom, #three-d) { box-shadow: var(--lift); }
+	#zoom { border-radius: calc(var(--control) / 2); }
+	#zoom-in { border-radius: calc(var(--control) / 2) calc(var(--control) / 2) 0 0; }
+	#zoom-out { border-radius: 0 0 calc(var(--control) / 2) calc(var(--control) / 2); }
+	#controls #three-d, #three-d[aria-pressed="true"] { width: var(--control); height: var(--control); border: 0; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 600; }
+	/* In 3D the button is the way back. */
+	#three-d[aria-pressed="true"] span { display: none; }
+	#three-d[aria-pressed="true"]::after { content: "2D"; }
+	#scale { position: absolute; right: calc(var(--control) + 12px); bottom: 0; }
+	/* Add Pin is on the Pins list. Here it's only the way out while the map waits for a click, and stands over the scale. */
+	#add-button { position: absolute; right: calc(var(--control) + var(--gap)); bottom: 0; height: var(--control); padding: 0 20px; border-radius: calc(var(--control) / 2); }
+	#controls #add-button { box-shadow: var(--lift); }
+	#add-button:not(.placing), #scale:has(~ .placing) { display: none; }
+
+	/* Messages and bars under the top row, over anything open there. */
+	#message, #edit-status, #label-bar { top: var(--below); z-index: 3; max-width: calc(100% - 2 * var(--gutter)); }
+	#map .maplibregl-ctrl-top-left { top: auto; bottom: calc(var(--bottom) - 10px); left: 6px; } /* layout-ok: less MapLibre's own 10 px margin */
+
+	/* The card under the search box: a row of tabs, then the panel or Zones, as tall as what's in it. One thing opened from a list
+	   has its own name and Done in place of the tabs. */
+	body { --head: 0px; }
+	body[data-sheet="list"] { --head: 48px; }
+	body[data-sheet="list"] #sheet-head { display: block; }
+	#sheet-head { position: fixed; top: var(--below); left: var(--gutter); z-index: 2; width: var(--column); height: var(--head); border: 1px solid var(--line); border-radius: var(--card) var(--card) 0 0; background: var(--surface); box-shadow: var(--lift); clip-path: inset(-8px -8px 0); }
+	#sheet-handle, #sheet-row h1 { display: none; }
+	#sheet-row { display: flex; align-items: stretch; justify-content: space-between; height: 100%; padding: 0 4px 0 16px; }
+	#lists { display: flex; flex: 1; justify-content: space-between; max-width: 288px; }
+	#lists button { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--gray); }
+	#lists button:hover { color: var(--ink); }
+	#lists button[aria-expanded="true"] { color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
+	#sheet-close { display: grid; place-items: center; width: 40px; min-height: 0; padding: 0; border: 0; background: none; color: var(--gray); }
+	#sheet-close:hover { color: var(--ink); }
+	body #panel, body #zones { top: calc(var(--below) + var(--head)); right: auto; bottom: auto; left: var(--gutter); z-index: 1; width: var(--column); max-width: none; max-height: calc(100dvh - var(--below) - var(--head) - var(--bottom)); padding: 12px 16px 16px; border: 1px solid var(--line); border-radius: var(--card); box-shadow: var(--lift); overflow-y: auto; }
+	body[data-sheet="list"] :is(#panel, #zones) { padding-top: 4px; border-top: 0; border-radius: 0 0 var(--card) var(--card); clip-path: inset(0 -8px -8px); }
+	#panel > * { flex: none; }
+	#panel header { margin-bottom: 8px; }
+	#panel header button { min-height: 36px; padding: 4px 12px; }
+	body[data-sheet="list"] #panel > header, body[data-sheet="list"] #zones-close, body[data-sheet="list"] #zones header:has(+ #zones-summary:empty) { display: none; }
+	body[data-sheet="list"] #zones header { padding-top: 8px; }
+	body #zones-body { flex: none; overflow: visible; }
+	#panel-list button:last-child, #zones-body button.row:last-child { border-bottom: 0; }
+	#panel-list > p:last-child { margin-bottom: 4px; }
+	body[data-sheet="list"]:has(#list-button[aria-expanded="true"]) #panel-add { display: block; min-height: 36px; margin: 8px 0 4px; padding: 4px 12px; }
+	#task-bar { margin-top: 8px; }
+
+	/* Layers, under its button. */
+	#layers { top: var(--below); bottom: auto; left: calc(var(--gutter) + var(--search) + var(--gap)); z-index: 3; max-height: calc(100dvh - var(--below) - var(--bottom)); padding: 4px 16px 8px; border-radius: var(--card); box-shadow: var(--lift); }
+
+	/* Cards for what's picked on the map: the bottom left, or beside the lists' card while that's open. */
+	#route, #slope, #canopy, #crossing, #stand { bottom: var(--bottom); left: var(--gutter); z-index: 2; width: var(--column); max-height: calc(100dvh - var(--below) - var(--bottom)); overflow-y: auto; border-radius: var(--card); box-shadow: var(--lift); }
+	body[data-sheet] :is(#route, #slope, #canopy, #crossing, #stand) { left: calc(var(--gutter) + var(--column) + var(--gap)); }
+}
+/* No room beside it: the two cards share the left. The picked one gets the larger part. Layers and the lists take turns under 712 (browse.ts). */
+@media (min-width: 481px) and (max-width: 819px) {
+	body[data-sheet] :is(#route, #slope, #canopy, #crossing, #stand) { left: var(--gutter); max-height: calc(55dvh - var(--bottom)); }
+	body[data-sheet]:has(:is(#route, #slope, #canopy, #crossing, #stand):not([hidden])) :is(#panel, #zones) { max-height: calc(45dvh - var(--below) - var(--head) - var(--gap)); }
+}
+@media (min-width: 481px) and (max-width: 711px) {
+	#layers { right: calc(var(--gutter) + var(--control) + var(--gap)); left: auto; }
+	/* Clear of the tabs, and over Cancel. */
+	body[data-sheet] #message { top: auto; bottom: calc(var(--bottom) + var(--control) + var(--gap)); }
+}

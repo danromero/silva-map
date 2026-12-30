@@ -1,6 +1,7 @@
 import { AttributionControl, Map as MapView, Marker, setWorkerUrl, type GeoJSONSource, type MapMouseEvent, type StyleSpecification } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { getMe, getTrails, pushChange, pullChanges, photoUrl, SignedOut, type MapEdit, type Waypoint } from "./api.ts";
+import { createBrowse } from "./browse.ts";
 import { boundsOf, createPlace, frame, type FindEntry, type Place } from "./find.ts";
 import { createEdits, type Edits } from "./edits.ts";
 import { createHikes, type Hikes } from "./hikes.ts";
@@ -12,7 +13,6 @@ import { createRelief, type Relief } from "./relief.ts";
 import { createTrees3d, type Trees3d } from "./trees3d.ts";
 import { createLook3d, type Look3d } from "./look3d.ts";
 import { createLayers, savedState, showsScenery, switchTable, trimStyle, type Layers, type Overlay, type Switch } from "./layers.ts";
-import { createPhone, phoneCovers } from "./phone.ts";
 import { mapJson, mapUrl, servedRevision, useRevision } from "./map-files.ts";
 import { createNotes, noteElements } from "./notes.ts";
 import { createParcels, NO_PARCELS, type ParcelCollection, type Parcels } from "./parcels.ts";
@@ -359,9 +359,8 @@ function placeLabels(animate: boolean): void {
 	const { clientWidth: width, clientHeight: height } = map.getContainer();
 	const left = center.x * world - width / 2, top = center.y * world - height / 2;
 	const visible = { x0: left + 4, y0: top + 4, x1: left + width - 4, y1: top + height - 4 };
-	// Layers sits at the top right on a phone, out of the row, so it and the menu are named here.
-	const covers = [...element("controls").children, element("layers-button"), element("layers"), element("menu-button"), element("menu"),
-		element("route"), element("panel"), element("message"), ...phoneCovers()]
+	const covers = [...element("controls").children, element("scale"), element("locate"), element("search"), element("layers"), element("menu"),
+		element("sheet-head"), element("panel"), element("zones"), element("route"), element("message")]
 		.filter((node) => !(node as HTMLElement).hidden)
 		.map((node) => node.getBoundingClientRect())
 		.filter((box) => box.width > 0)
@@ -640,7 +639,7 @@ async function loadServedMap(): Promise<string> {
 	pageRevision = served;
 	layout = nextLayout;
 	useSite(layout.site, layout.fit);
-	document.documentElement.style.setProperty("--brand", site().brand.color); // A phone's main button (phone.css).
+	document.documentElement.style.setProperty("--brand", site().brand.color); // The main button (phone.css, wide.css).
 	baseTrails = trails;
 	basePotential = potential;
 	roadNames = nextRoadNames;
@@ -719,7 +718,7 @@ async function start(): Promise<void> {
 	// Shows only while a background that needs crediting is on.
 	map.addControl(new AttributionControl({ compact: true }), "top-left");
 	corners = createCorners({ map, say, terrain: layout.terrain });
-	createPhone({ closePanel: () => showPanel(null), closeLayers: corners.closeLayers, addPin: () => setPlacing(true), moved: () => placeLabels(true) });
+	createBrowse({ closePanel: () => showPanel(null), closeLayers: corners.closeLayers, addPin: () => setPlacing(true), moved: () => placeLabels(true) });
 	parcels = createParcels({
 		map, color: () => COLORS[theme()],
 		canHover: () => mode.owner() === "browse",
@@ -853,7 +852,6 @@ async function start(): Promise<void> {
 		showNote: (id) => { element("trail-note-field").hidden = !id; trailNote.show(id); },
 		canEditMap: () => edits?.canEdit() === true,
 		queueEdit,
-		panelWidth: () => (element("panel").hidden || innerWidth <= 480 ? 0 : element("panel").offsetWidth),
 		closePanelOnNarrow: () => { if (innerWidth <= 480) showPanel(null); },
 	}, baseTrails, pageRevision);
 	placePanel = createPlace({
@@ -881,7 +879,6 @@ async function start(): Promise<void> {
 	hikes = createHikes({
 		map, say, quiet, quietSoon, failed,
 		showing: () => !element("panel").hidden && panelMode === "hikes",
-		panelWidth: () => (element("panel").hidden || innerWidth <= 480 ? 0 : element("panel").offsetWidth),
 		hidePanelOnNarrow: () => { if (innerWidth <= 480) showPanel(null, true); },
 		inTerrain: (longitude, latitude) => longitude >= tw && longitude <= te && latitude >= ts && latitude <= tn,
 		setLimited: (limited) => {
@@ -902,7 +899,6 @@ async function start(): Promise<void> {
 				map, viewer: me, theme, paper: () => layout.colors[theme()].paper, say, quiet, failed,
 				showing: tasksShowing, openPanel: () => showPanel("tasks"), closePanel: () => showPanel(null),
 				hidePanelOnNarrow: () => { if (innerWidth <= 480) showPanel(null, true); },
-				panelWidth: () => (element("panel").hidden || innerWidth <= 480 ? 0 : element("panel").offsetWidth),
 				pickStarting: () => { mode.enter("task-pick"); routes?.clearHover(); },
 				modeChanged: () => mode.sync(),
 				selectedTrail: () => routes?.selected() ?? null, trailAt: (point) => routes?.trailAt(point) ?? null, trail: (id) => routes?.trail(id) ?? null,
@@ -976,7 +972,6 @@ async function start(): Promise<void> {
 		else routes?.escape();
 	});
 	// The search box last, so a check can wait for its handlers to know the page is ready.
-	const panelWidth = () => (element("panel").hidden || innerWidth <= 480 ? 0 : element("panel").offsetWidth);
 	search = createSearch({
 		entries: searchEntries,
 		opening: async () => { await routes?.refresh(true); },
@@ -985,7 +980,7 @@ async function start(): Promise<void> {
 			if (entry.trail) routes?.show(entry.id);
 			else if (entry.group === "Pins") openDetail(entry.id);
 			else showPlace(entry);
-			frame(map, entry.bounds, panelWidth());
+			frame(map, entry.bounds);
 		},
 	});
 	element("list-button").onclick = () => toggle("pins");

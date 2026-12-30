@@ -2,7 +2,7 @@ import { Marker, type GeoJSONSource, type Map as MapView, type MapLayerMouseEven
 import { mapUrl } from "./map-files.ts";
 import { SignedOut } from "./api.ts";
 import "./zones.css";
-import { phonePadding } from "./phone.ts";
+import { mapPadding } from "./browse.ts";
 import {
 	acresOf, addBend, contains, copyLayout, copyLines, crosses, fromMeters, hasCrossing, layoutProblem, lengthInside, lineIndex, MAX_ZONE_NAME, mergeZones, METERS_PER_MILE,
 	moveBend, moveNode, nearestOn, nextZoneName, nodeKey, nodeKind, nodesOf, removeBend, renameZone, ringPath, same, sharedRuns, splitZone, takeTrail, toMeters, zoneColors,
@@ -395,7 +395,7 @@ export async function createZones(host: ZoneHost) {
 		const path = pathOf(index);
 		const xs = path.map((p) => p[0]), ys = path.map((p) => p[1]);
 		map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], {
-			padding: phonePadding() ?? { top: 60, bottom: 80, right: 60, left: innerWidth > 900 ? 360 : 40 }, maxZoom: 18,
+			padding: mapPadding(), maxZoom: 18,
 			duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500,
 		});
 	}

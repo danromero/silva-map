@@ -14,9 +14,9 @@ const ringOf = (zone) => zone.ring.flatMap((ref, i) => {
   return i ? coords.slice(1) : coords;
 });
 const mercator = ([lng, lat]) => [(180 + lng) / 360, (180 - (180 / Math.PI) * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))) / 360];
-/** Where map points land after the page fits a zone to the screen, the way fitBounds does it. */
+/** Where map points land after the page fits a zone to the screen, the way fitBounds does it: mapPadding in browse.ts, beside the zones' card. */
 function fitted(ring) {
-  const [width, height, top, bottom, left, right] = [1440, 900, 60, 80, 360, 60];
+  const [width, height, top, bottom, left, right] = [1440, 900, 92, 56, 416, 92];
   const corners = ring.map(mercator), xs = corners.map((p) => p[0]), ys = corners.map((p) => p[1]);
   const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   const scale = Math.min(512 * 2 ** 18, Math.min((width - left - right) / (maxX - minX), (height - top - bottom) / (maxY - minY)));

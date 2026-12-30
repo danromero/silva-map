@@ -1,7 +1,7 @@
 import { LngLatBounds, type GeoJSONSource, type Map as MapView } from "maplibre-gl";
 import { fetchTrack, pullHikes, pushHike, type Hike, type Track } from "./api.ts";
 import { milesText } from "./routes.ts";
-import { phonePadding } from "./phone.ts";
+import { mapPadding } from "./browse.ts";
 
 /** The Hikes list in the side panel. Opening a hike draws its track, in the phone's line style, and pieces stay apart as recorded. */
 
@@ -15,7 +15,6 @@ export interface HikeHost {
 	/** Whether the panel is open on hikes. */
 	showing: () => boolean;
 	/** Width the side panel covers, so a track isn't fitted under it. */
-	panelWidth: () => number;
 	hidePanelOnNarrow: () => void;
 	/** Lifts or restores the limits on panning and zooming out, for a track that leaves the terrain. */
 	setLimited: (limited: boolean) => void;
@@ -71,7 +70,7 @@ export function createHikes(host: HikeHost) {
 		const bounds = points.reduce((box, point) => box.extend(point), new LngLatBounds(points[0], points[0]));
 		host.setLimited(points.every(([longitude, latitude]) => host.inTerrain(longitude, latitude)));
 		map.fitBounds(bounds, {
-			padding: phonePadding() ?? { top: 60, left: 40, right: 40 + host.panelWidth(), bottom: 90 }, maxZoom: 18,
+			padding: mapPadding(), maxZoom: 18,
 			duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600,
 		});
 	}

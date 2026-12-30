@@ -93,10 +93,9 @@ module.exports = async function run({ page, open, state, screens }) {
   await page.locator('#add-button').click();
   assert(await page.locator('#add-button').isHidden());
 
-  // Wider, the lists go back to their row and nothing of the phone's is left.
+  // Wider, an open list goes under the search box and nothing of the phone's is left (wide.cjs has the rest).
   await page.locator('#browse-button').click();
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.waitForFunction(() => !document.body.dataset.sheet && document.getElementById('lists').closest('#controls'));
-  assert(!(await seen('#sheet-head')) && !(await seen('#browse-button')) && !(await seen('#panel-add')) && await seen('#add-button'));
-  assert.deepEqual(await page.locator(`${row} button:visible`).allTextContents(), ['Layers', 'Pins', 'Routes', 'Hikes', 'Zones', 'Tasks']);
+  await page.waitForFunction(() => document.body.dataset.sheet === 'list' && document.getElementById('sheet-head').offsetTop < 100);
+  assert(!(await seen('#sheet-handle')) && !(await seen('#add-button')) && await seen('#zoom') && await seen('#scale'));
 };

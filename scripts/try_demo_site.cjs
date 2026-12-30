@@ -51,7 +51,8 @@ async function main() {
     await page.keyboard.press('Enter');
     await page.click('#route-remove');
     await page.waitForFunction(() => /^Published v0003/.test(document.getElementById('edit-status').innerText));
-    await page.click('#add-button');
+    await page.click('#browse-button');
+    await page.click('#panel-add');
     await page.mouse.click(600, 420);
     await page.fill('#new-pin-name', 'Mine');
     await page.click('#new-pin-save');

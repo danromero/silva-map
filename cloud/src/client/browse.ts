@@ -1,27 +1,29 @@
 /**
- * A phone's layout, 480 px and narrower (phone.css), arranged as the iPhone app is: search and Locate along the top, Layers,
- * Browse and 3D along the bottom, and everything else in a sheet that opens over the bottom of the map. The lists that are
- * buttons on a wide page are the sheet's tabs. The sheet holds one thing at a time: the panel, Zones or Layers, each still
- * opened and filled by its own module. This watches which is showing and dresses the sheet to match, so none of them has to
- * know about it. A wider page never sees any of this.
+ * Browse: one button for the lists, which are tabs over whichever of them is open. On a wide page (wide.css) they're a card
+ * under the search box, with Layers beside it. On a phone, 480 px and narrower (phone.css), arranged as the iPhone app is,
+ * they're a sheet over the bottom of the map that Layers opens in too, with a handle to drag. The card or sheet holds one thing
+ * at a time, each still opened and filled by its own module. This watches which is showing and dresses the page to match, so
+ * none of them has to know about it.
  */
 
 /** Never matches where there is no page, as in the unit tests of modules that import this. */
 const phone = typeof matchMedia === "function" ? matchMedia("(max-width: 480px)") : ({ matches: false } as MediaQueryList);
+/** Up to this width a wide page has no room for Layers beside the lists' card (wide.css). */
+const TIGHT = 711;
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const shows = (id: string) => { const node = document.getElementById(id); return node !== null && !node.hidden; };
 
-/** What the sheet has: Layers, a list with the tabs over it, or one thing opened from a list or the map. */
+/** What the card or sheet has: a list with the tabs over it, one thing opened from a list or the map, or Layers on a phone. */
 type Holds = "layers" | "list" | "detail";
 const SHEETS = ["panel", "zones", "layers"];
-/** Cards that sit over the bottom row of buttons. One that opens puts the sheet away, which would cover it. */
+/** Cards for what's picked on the map. On a phone one that opens puts the sheet away, which would cover it. */
 const CARDS = ["route", "slope", "canopy", "crossing", "stand"];
 const DETAILS = ["panel-detail", "hike-detail", "task-form", "task-view"];
 
 function holds(): Holds | null {
-	if (!phone.matches) return null;
-	if (shows("layers")) return "layers";
-	if (shows("zones")) return "list";
+	if (phone.matches && shows("layers")) return "layers";
+	// Zones being edited are one thing, with their own Done, until that's over.
+	if (shows("zones")) return shows("zones-actions") && shows("zones-save") ? "detail" : "list";
 	if (!shows("panel")) return null;
 	return DETAILS.some(shows) || !element("lists").querySelector('[aria-expanded="true"]') ? "detail" : "list";
 }
@@ -36,9 +38,15 @@ function dress(): Holds | null {
 	return now;
 }
 
-/** Room to leave around a thing the map moves to on a phone: under the search box and over the sheet. Null on a wider page. */
-export function phonePadding(): { top: number; bottom: number; left: number; right: number } | null {
-	if (!phone.matches) return null;
+/** Room to leave around a thing the map moves to: clear of the top row, and of the card at the left or the sheet at the bottom. */
+export function mapPadding(): { top: number; bottom: number; left: number; right: number } {
+	if (!phone.matches) {
+		const right = Math.max(0, ...["panel", "zones", ...CARDS].filter(shows).map((id) => element(id).offsetLeft + element(id).offsetWidth));
+		if (right && right + 280 < innerWidth) return { top: 92, bottom: 56, left: right + 40, right: 92 };
+		// In a window too narrow to fit beside the cards, it goes over the bottom one.
+		const covered = Math.max(32, ...CARDS.filter(shows).map((id) => innerHeight - element(id).offsetTop));
+		return { top: 92, bottom: Math.max(0, Math.min(covered + 24, innerHeight - 92 - 80)), left: 56, right: 92 };
+	}
 	const height = innerHeight, top = 88;
 	// offsetTop leaves out the slide the sheet opens with.
 	const over = dress() === null ? CARDS.filter(shows).map((id) => element(id).offsetTop) : [element("sheet-head").offsetTop];
@@ -46,23 +54,18 @@ export function phonePadding(): { top: number; bottom: number; left: number; rig
 	return { top, bottom: Math.max(0, Math.min(covered + 24, height - top - 80)), left: 32, right: 32 };
 }
 
-/** What names keep clear of on a phone, besides what every page has. */
-export function phoneCovers(): HTMLElement[] {
-	return phone.matches ? ["search", "locate", "sheet-head", "zones"].filter(shows).map((id) => element(id)) : [];
-}
-
-export interface PhoneHost {
+export interface BrowseHost {
 	closePanel: () => void;
 	closeLayers: () => void;
 	/** Asks for the spot a new pin goes. */
 	addPin: () => void;
-	/** After the sheet opens, closes or changes height, so names can move out from under it. */
+	/** After the card or sheet opens, closes or changes height, so names can move out from under it. */
 	moved: () => void;
 }
 
-export function createPhone(host: PhoneHost): void {
-	const lists = element("lists"), row = element("sheet-row"), head = element("sheet-head"), handle = element("sheet-handle");
-	const browse = element("browse-button"), home = browse.parentElement!;
+export function createBrowse(host: BrowseHost): void {
+	const lists = element("lists"), head = element("sheet-head"), handle = element("sheet-handle");
+	const browse = element("browse-button");
 	const search = element<HTMLInputElement>("search-query"), menu = element("menu-button");
 	let last = "list-button", before = dress();
 	let movedTimer = 0;
@@ -80,25 +83,31 @@ export function createPhone(host: PhoneHost): void {
 	function shut(...ids: string[]): void {
 		if (ids.includes("layers") && shows("layers")) host.closeLayers();
 		if (ids.includes("panel") && shows("panel")) host.closePanel();
+		// Editing them, the first press only stops that. It asks about unsaved changes, and No leaves them where they are.
 		if (ids.includes("zones") && shows("zones")) element("zones-close").click();
+		if (ids.includes("zones") && shows("zones") && !shows("zones-save")) element("zones-close").click();
+	}
+	/** What can't stay open beside this. A wide page has room for everything but two in the card's place, or Layers over it. */
+	function rivals(id: string): string[] {
+		if (phone.matches) return SHEETS.filter((other) => other !== id);
+		if (CARDS.includes(id)) return [];
+		if (id === "layers") return innerWidth <= TIGHT ? ["panel", "zones"] : [];
+		return [id === "panel" ? "zones" : "panel", ...(innerWidth <= TIGHT ? ["layers"] : [])];
 	}
 
-	const arrange = () => {
-		if (phone.matches) row.prepend(lists);
-		else home.append(lists);
+	phone.addEventListener("change", () => {
+		if (phone.matches && (shows("panel") || shows("zones"))) shut("layers");
 		before = dress();
-	};
-	arrange();
-	phone.addEventListener("change", arrange);
+	});
 
 	const open = new Set([...SHEETS, ...CARDS].filter(shows));
 	new MutationObserver(() => {
-		if (!phone.matches) return;
 		for (const id of [...SHEETS, ...CARDS]) {
 			if (!shows(id)) open.delete(id);
 			else if (!open.has(id)) {
 				open.add(id);
-				shut(...SHEETS.filter((other) => other !== id));
+				shut(...rivals(id));
+				if (id === "panel" && shows("zones")) host.closePanel();
 			}
 		}
 		const now = dress();
@@ -109,16 +118,22 @@ export function createPhone(host: PhoneHost): void {
 		before = now;
 	}).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "aria-expanded"] });
 
-	browse.onclick = () => (document.getElementById(last) ?? element("list-button")).click();
+	browse.onclick = () => {
+		if (!phone.matches && holds() === "list") shut("panel", "zones");
+		else (document.getElementById(last) ?? element("list-button")).click();
+	};
 	lists.addEventListener("click", (event) => {
 		const tab = (event.target as Element).closest("button");
-		if (!tab || !phone.matches) return;
+		if (!tab) return;
 		last = tab.id;
-		// A wide page's button closes its own list. A tab that's already open stays.
+		// The list's own button would close it. A tab that's already open stays.
 		if (tab.getAttribute("aria-expanded") === "true" && holds() === "list") event.stopPropagation();
 	}, { capture: true });
-	element("sheet-close").onclick = () => shut(...SHEETS);
-	element("panel-add").onclick = () => { host.closePanel(); host.addPin(); };
+	element("sheet-close").onclick = () => (phone.matches ? shut(...SHEETS) : shut("panel", "zones"));
+	element("panel-add").onclick = () => {
+		if (phone.matches) host.closePanel();
+		host.addPin();
+	};
 
 	// Typing needs the room: the keyboard covers the lower half. The sheet goes up at once, without its slide: Safari scrolls the
 	// page to where the field is right now, and one still on its way up ends off the top of the screen.
@@ -142,11 +157,11 @@ export function createPhone(host: PhoneHost): void {
 		search.blur();
 	}, { capture: true });
 
-	// The handle and tabs drag the sheet: up to full, down to half, and down again to close. A tap on the handle does the first two.
+	// On a phone the handle and tabs drag the sheet: up to full, down to half, and down again to close. A tap on the handle does the first two.
 	let from: { y: number; height: number; at: number } | null = null, dragging = false;
 	handle.onclick = () => full(!document.body.hasAttribute("data-sheet-full"));
 	head.addEventListener("pointerdown", (event) => {
-		if (event.isPrimary) from = { y: event.clientY, height: innerHeight - head.offsetTop, at: performance.now() };
+		if (event.isPrimary && phone.matches) from = { y: event.clientY, height: innerHeight - head.offsetTop, at: performance.now() };
 	});
 	head.addEventListener("pointermove", (event) => {
 		if (!from || !event.isPrimary) return;
