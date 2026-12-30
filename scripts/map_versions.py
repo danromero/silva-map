@@ -26,6 +26,7 @@ from shapely.ops import transform
 from smooth_trails import build_display, to_geo, to_m
 import app_database
 from app_database import database
+import map_layers
 import property_config
 
 #: The engine's own files (this script's smoothing code, rebuild_map.py) are here; everything the map reads and writes is in
@@ -326,6 +327,10 @@ def materialize(revision=None):
     config = {'sourceSignature': source_file['sha256'], 'sourceFile': source_file['file'],
               'featureCount': len(core['features']), 'mode': 'versioned-network',
               'revision': revision, 'revisionMessage': manifest['message'], 'geometryStages': ['raw', 'cleaned', 'display']}
+    # The desktop map lists these with their own switches (review-map/app.js). A map with none is written as it always was.
+    layers = map_layers.added(core['features'])
+    if layers:
+        config['layers'] = [{'id': layer.id, 'name': layer.title, 'color': layer.color, 'visible': layer.on} for layer in layers]
     def js(value):
         return json.dumps(value, ensure_ascii=False).replace('</', '<\\/')
     browser_core = copy.deepcopy(core)

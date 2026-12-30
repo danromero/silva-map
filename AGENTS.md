@@ -6,7 +6,7 @@ An engine that builds maps of a US property from its boundary and public data. P
 
 | Path | What |
 | --- | --- |
-| `scripts/build_property.py` | The one command: `init`, `doctor`, `fetch`, `build` |
+| `scripts/build_property.py` | The one command: `init`, `doctor`, `fetch`, `build`, `add-layer`, `remove-layer` |
 | `scripts/modules/` | One file per feature ([the contract](docs/engine/modules.md#the-contract)) |
 | `scripts/property_config.py` | Reads `property.toml` ([every key](docs/engine/property-config.md)) |
 | `examples/sample-property/` | A made-up property on public land. Try changes here |

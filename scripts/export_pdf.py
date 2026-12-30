@@ -24,6 +24,7 @@ from zone_layer import SNAPSHOT as ZONES, locked_divisions, name_spot, snapshot
 from owner_outline import property_outlines
 from drawn_kinds import refuse_unhandled
 from smooth_trails import water_features
+import map_layers
 import property_config
 
 CONFIG=property_config.load()
@@ -60,6 +61,7 @@ SHEET_PARTS=[('title',[]),('terrain',['terrain']),('contours',['contours']),('me
              ('labels-meadows',['names','meadows']),('labels-fields',['names','fields']),('labels-buildings',['names','buildings']),
              ('labels-crossings',['names','crossings']),('zone-names',['zones']),*[(f'zone-names-extra-{group}',['zones']) for group in ('meadows','fields','buildings','crossings')],
              ('scale',['scale'])]
+ADDED_PART='added-layers'
 # The key and notes reword themselves, so they're drawn once per combination of the layers they mention.
 KEY_LAYERS=('meadows','water','parcels','neighbors','walls','zones')
 NOTE_LAYERS=('distances','parcels')
@@ -70,8 +72,19 @@ DRAWS=('trail','meadow','neighbor_field','structure','boundary','crossing','land
 LEAVES_OUT={
     'potential':'The print shows maintained trails. Potential trails are a switch on the hosted map and the phone.',
     'reference:forest':'Forest stands on the PDF is a lower item in the maps handoff.',
-    'reference:wetlands':'Not printed yet. The hosted map and phone get them first, a fill-in on the to-do list.',
+    'reference:wetlands':'Wetlands put in a revision by hand are not printed. build_property.py add-layer --kind wetlands adds them so they are.',
 }
+
+
+def printed_layers(features):
+    """The layers added from files (map_layers.py) that print: those whose switch starts on."""
+    return [layer for layer in map_layers.added(features) if layer.on]
+
+
+def sheet_parts(layers):
+    """SHEET_PARTS, with a page for the added layers under the trails when there are any."""
+    at=[part for part,_ in SHEET_PARTS].index('walls-lines')
+    return [*SHEET_PARTS[:at],*([(ADDED_PART,[])] if layers else []),*SHEET_PARTS[at:]]
 
 
 def rings(g):
@@ -91,14 +104,15 @@ def new_canvas(path,revision):
 
 def write_sheets(revision,path=SHEETS,index=SHEETS_INDEX):
     c=new_canvas(path,revision);pages=[]
-    for number,(part,needs) in enumerate(SHEET_PARTS):
+    parts=sheet_parts(printed_layers(read(revision_dir(revision)/'display.geojson')['features']))
+    for number,(part,needs) in enumerate(parts):
         draw(c,revision,set(),{part});c.showPage();pages.append({'part':part,'page':number,'needs':needs})
     def combinations(part,layers):
         for mask in range(2**len(layers)):
             draw(c,revision,{layer for bit,layer in enumerate(layers) if mask>>bit&1},{part});c.showPage()
     combinations('key',KEY_LAYERS);combinations('notes',NOTE_LAYERS)
     c.save()
-    first_key=len(SHEET_PARTS)
+    first_key=len(parts)
     # A zone named like a printed place only needs its own name once that place's name is gone.
     for page in pages:
         if page['part'].startswith('zone-names-extra-'):page['unless']=['names',page['part'].rsplit('-',1)[1]]
@@ -120,7 +134,8 @@ def main():
     # A partial map must never stand in for the maintained PDF that the app serves and Git tracks.
     if hide and (args.output==OUTPUT or args.report==REPORT):parser.error('--hide needs its own --output and --report')
     selected=current();revision=args.revision or selected['revision'];load_revision(revision)
-    refuse_unhandled(read(revision_dir(revision)/'display.geojson')['features'],read(ROOT/'data/map-catalog.json'),DRAWS,LEAVES_OUT,'The PDF')
+    features=read(revision_dir(revision)/'display.geojson')['features']
+    refuse_unhandled(features,read(ROOT/'data/map-catalog.json'),(*DRAWS,*(layer.reference_kind for layer in map_layers.added(features))),LEAVES_OUT,'The PDF')
     output=args.output
     c=new_canvas(output,revision)
     report=draw(c,revision,hide)
@@ -219,6 +234,14 @@ def draw(c,revision,hide,parts=None):
             c.drawPath(path_of(transform(PROJECT,shape(f['geometry']))),stroke=1,fill=0)
         c.setDash()
     c.setLineCap(1);c.setLineJoin(1)
+    # Layers added from files, under the walls and the trails: areas washed and outlined, lines, and points as dots.
+    added={layer.id:layer for layer in printed_layers(data['features'])}
+    for f,g in features:
+        layer=added.get(f['properties'].get('reference_layer')) if map_layers.is_added(f) else None
+        if not layer or not on(ADDED_PART):continue
+        c.setStrokeColor(HexColor(layer.color));c.setFillColor(HexColor(layer.color));c.setLineWidth(.6)
+        if g.geom_type=='Point':c.circle(*xy(g.coords[0]),1.8,stroke=0,fill=1);continue
+        c.setFillAlpha(.2);c.drawPath(path_of(g),stroke=1,fill=int(g.geom_type=='Polygon'));c.setFillAlpha(1)
     # Each reference layer's key text, stroke and dash. A key text of None names the line by its feature's own name.
     reference_styles={'stone-walls':('Stone wall',STONE,()),
                       **{layer:(None,REFERENCE_TRAIL,(3,2)) for layer in CONFIG.features.reference_trails}}
@@ -260,7 +283,7 @@ def draw(c,revision,hide,parts=None):
         if not neighbor:c.setDash(4,3)
         c.drawPath(path_of(g),stroke=1,fill=0);c.setDash()
     for f,g in features:
-        if g.geom_type!='Point' or not on('crossings-marks','crossings') or f['properties'].get('reference_layer')=='site':continue
+        if g.geom_type!='Point' or not on('crossings-marks','crossings') or f['properties'].get('reference_layer')=='site' or map_layers.is_added(f):continue
         color=WATER if 'crossing' in f['properties']['name'].lower() else INK
         if f['properties'].get('marker_style')=='crossing-bars' or 'crossing' in f['properties']['name'].lower():
             c.saveState();c.translate(*xy(g.coords[0]));c.rotate(f['properties'].get('marker_angle_deg',0))
@@ -390,6 +413,11 @@ def draw(c,revision,hide,parts=None):
         key.extend((drawn_references[layer],stroke,'dash' if dash else 'line')
                    for layer,(_,stroke,dash) in reference_styles.items() if layer in drawn_references)
         if zones:key.append(('Zones',ZONE_LINE,'dots'))
+        # Added layers go last, as many as fit: the rest of the key is worth more than their names.
+        width=lambda entries:sum(20+stringWidth(text,'Helvetica',8.5) for text,_,_ in entries)+6*(len(entries)-1)
+        for layer in added.values():
+            entry=(layer.title,HexColor(layer.color),'line')
+            if width([*key,entry])<=frame[2]-x:key.append(entry)
         # The longest key has to stay inside the map's width.
         gap=min(17,(frame[2]-x-sum(20+stringWidth(text,'Helvetica',8.5) for text,_,_ in key))/max(1,len(key)-1))
         for text,color,kind in key:

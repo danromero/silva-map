@@ -6,7 +6,7 @@ SUMMARY = 'Wetlands from the National Wetlands Inventory'
 REQUIRES = ()
 #: A `file:`, or the newest NWI fetch in sources/wetlands/.
 INPUTS = ('[sources] wetlands',)
-NOTE = 'imported into map revisions as a reference layer; the package leaves them out for now (build_ios_map.LEAVES_OUT)'
+NOTE = 'drawn once added to the map: build_property.py add-layer --kind wetlands'
 
 
 def fetch(ctx):

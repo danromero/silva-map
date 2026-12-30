@@ -12,6 +12,8 @@ folder.
 .venv/bin/python scripts/build_property.py doctor [--property DIR]
 .venv/bin/python scripts/build_property.py fetch  [--property DIR] [--only MODULE ...]
 .venv/bin/python scripts/build_property.py build  [--property DIR] [--only MODULE ...]
+.venv/bin/python scripts/build_property.py add-layer [FILE] --name NAME | --kind KIND [--property DIR]
+.venv/bin/python scripts/build_property.py remove-layer NAME [--property DIR]
 ```
 
 - **`init`** starts a new pack in `DIR` ([below](#starting-a-pack)).
@@ -231,9 +233,9 @@ in its module's `WRAPS`; a file that is neither a module nor listed is an error 
 | `trails` | Trails in reviewed revisions: `map_versions.py`, `smooth_trails.py`, `segment_distances.py`, `label_layout.py`, `trail_import.py`, `import_publication.py` | boundary | `data/map-current.json` | potential, distances | | the revision's files and the desktop map's style (`build_web_style.py`) | on |
 | `terrain` | The 1 m bare-earth DEM: painted ground, Hillshade, Slope, contours (`terrain.py`, `terrain_views.py`) | | `[terrain] dem_file`, `reports/terrain-inventory.json`, `review-map/hillshade.png`, `review-map/slope.png` | hillshade, slope, contours | `terrain.py` by range reads, for a pinned `dem_project` | contours (`package_gis.py --contours`) | on |
 | `water` | Streams from USGS NHD (`fetch_reference.py`) | | `data/hydro-reference.geojson`, `review-map/hydro.js`; off when `[sources] water` is `"none"` | water | `fetch_reference.py` | drawn by package, gpkg, pdf | on |
-| `wetlands` | National Wetlands Inventory | | `[sources] wetlands` | | `nwi`: NWI polygons by envelope query | in revisions; not packaged yet | on |
+| `wetlands` | National Wetlands Inventory | | `[sources] wetlands` | | `nwi`: NWI polygons by envelope query | drawn once added: `add-layer --kind wetlands` | on |
 | `roads_names` | Roads and nearby place names (`map_place_names.py`) | | `[sources] roads`, `[sources] names` | names | `tiger`: TIGERweb roads; `gnis`: GNIS names | placed by package | on |
-| `buildings` | Building footprints; adds the ODbL credit to `site.credits` when it reads Microsoft's | | `[sources] buildings` | | `microsoft`: the quadkey tiles covering the bbox | nothing reads it yet | on |
+| `buildings` | Building footprints; adds the ODbL credit to `site.credits` when it reads Microsoft's | | `[sources] buildings` | | `microsoft`: the quadkey tiles covering the bbox | drawn once added: `add-layer --kind buildings` | on |
 | `parcels` | The county's tax parcels | | `[sources] parcels` | | `file:` only | in revisions; drawn by package | off |
 | `stone_walls` | A state's stone walls | | `[sources] stone_walls` | walls | `file:` only | in revisions; drawn by package | off |
 | `equipment_slope` | Slope tiers for a machine (`tractor_slope.py`) | terrain, boundary | `[terrain] dem_file` | tractor, titled by `[modules.equipment_slope] label` | | drawn by package | on |
@@ -245,7 +247,7 @@ in its module's `WRAPS`; a file that is neither a module nor listed is an error 
 | `pdf` | The trail map PDF and zone sheets (`export_pdf.py`, `build_zone_sheets.py`) | boundary, trails, terrain | `data/map-current.json` | | | both, after package | on |
 | `gpkg` | The GeoPackage and contours (`package_gis.py`) | trails, terrain | `data/map-current.json`, `[terrain] dem_file` | | | `package_gis.py` | on |
 | `standalone` | The desktop map as one HTML file (`build_standalone.py`) | trails, terrain | `data/map-current.json` | | | `build_standalone.py` | on |
-| `package` | The map package the hosted map and the phone read (`build_ios_map.py`) | boundary, trails, terrain | `data/map-current.json` | | | `build_ios_map.py` | on |
+| `package` | The map package the hosted map and the phone read (`build_ios_map.py`) | boundary, trails, terrain | `data/map-current.json` | one for each layer added from a file (`map_layers.py`) | | `build_ios_map.py` | on |
 | `hosted` | The hosted map on Cloudflare: zones, tasks, notes, routes, hikes and pins sync, map edits (`cloud/`) | package | `[deploy] map_host` set | | | declaration only: built by `cloud_deploy.py` | on when `[deploy]` is set |
 
 ## Fetched sources

@@ -590,7 +590,13 @@ def other_buildings(ground, box, first):
     to_utm = Transformer.from_crs('EPSG:4326', CRS, always_xy=True)
     inside = shapely.box(west + 2, south + 2, west + box[2] - 2, south + box[3] - 2)
     verts, tris, roofs, footprints = [], [], [], []
-    for feature in json.loads(STRUCTURES.read_text())['features']:
+    drawn = json.loads(STRUCTURES.read_text())['features']
+    # Footprints added from a file (map_layers.py), but not one the map already draws as a named building.
+    named = [shape(f['geometry']) for f in drawn]
+    for path in sorted(STRUCTURES.parent.glob('layer_*.geojson')):
+        drawn += [f for f in json.loads(path.read_text())['features'] if f['properties']['kind'] == 'buildings'
+                  and not any(shape(f['geometry']).intersects(other) for other in named)]
+    for feature in drawn:
         name = feature['properties']['name']
         if SURVEYED and name in EAVES:
             continue

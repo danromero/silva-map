@@ -90,6 +90,8 @@ Your map is `~/maps/my-woods/build/pdf/my-woods-trail-map.pdf`, and the other fi
 
 ## Change the map later
 
+To add a whole file as a layer, such as parcels, wetlands or fences, use [`add-layer`](data-sources.md#add-your-own-layers).
+
 The map's shapes are saved in numbered revisions that never change. To add a trail, a meadow or a building, you edit a copy of
 the newest one and save it as the next:
 

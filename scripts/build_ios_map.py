@@ -23,6 +23,7 @@ from fall_line import fall_line
 import scenery
 import tractor_slope
 import canopy_package
+import map_layers
 import property_config
 import modules as pack_modules
 
@@ -78,7 +79,7 @@ DRAWS = ('trail', 'potential', 'meadow', 'neighbor_field', 'structure', 'boundar
          'reference:forest', 'reference:site', 'reference:stone-walls')
 #: Kinds the map marks to draw that the package leaves out for now, and why. Any other kind stops the build. See drawn_kinds.py.
 LEAVES_OUT = {
-    'reference:wetlands': 'There is no wetlands file in the package yet. Drawing them through OVERLAYS is a fill-in on the to-do list.',
+    'reference:wetlands': 'Wetlands put in a revision by hand have no switch. build_property.py add-layer --kind wetlands adds them with one.',
 }
 #: The fall line's own color, since in ink it would read as a trail. The hosted map's labels use the same, in fall-line.ts.
 FALL_COLORS = {'light': '#b0306a', 'dark': '#f28ab4'}
@@ -104,14 +105,15 @@ def write_overlay_images(native, gray, slope):
     Image.fromarray(slope.astype('uint8'), 'RGBA').save(native / 'slope.png', optimize=True)
 
 
-def native_style(colors, terrain_url, bounds, omit=()):
+def native_style(colors, terrain_url, bounds, omit=(), added=()):
     """A MapLibre style: the ground, then everything drawn on it, then trails. `colors['theme']` is light or dark.
     The ground is woods (the terrain image) or cleared land (the fields), one level in Dan's eyes since November 10, so
     relief, contours, parcel lines and the property line draw over a meadow just as they do over the woods.
     A trail crossing a meadow draws like any other trail, as asked for on November 10.
     `asset://Map/` stands for wherever the package is kept. The app and the hosted map each replace it.
     An overlay that starts off is hidden here, so an app without switches draws the map as it opens. `omit` names sources
-    whose files a module that is off leaves out of the package (STYLE_OMITTED): they're left out with their layers."""
+    whose files a module that is off leaves out of the package (STYLE_OMITTED): they're left out with their layers. `added` is the
+    layers added from files (map_layers.py), drawn under the forest's and the trails."""
     (south, west), (north, east) = bounds
     source = lambda name: {'type': 'geojson', 'data': f'asset://Map/native/{name}.geojson'}
     corners = [[west, north], [east, north], [east, south], [west, south]]
@@ -210,6 +212,11 @@ def native_style(colors, terrain_url, bounds, omit=()):
         {'id': 'track', 'type': 'line', 'source': 'track', 'layout': {'line-cap': 'round', 'line-join': 'round'}, 'paint': {'line-color': track, 'line-width': 4}},
         {'id': 'pins', 'type': 'circle', 'source': 'pins', 'paint': {'circle-radius': 5, 'circle-color': colors['paper'], 'circle-stroke-color': colors['ink'], 'circle-stroke-width': 2}},
       ]}
+    if added:
+        sources, drawn = map_layers.style(added, source, zoomed, colors['paper'])
+        style['sources'].update(sources)
+        at = next(i for i, layer in enumerate(style['layers']) if layer['id'] == 'forest-line')
+        style['layers'][at:at] = drawn
     if omit:
         style['sources'] = {name: source for name, source in style['sources'].items() if name not in omit}
         style['layers'] = [layer for layer in style['layers'] if layer.get('source') not in omit]
@@ -511,6 +518,11 @@ def write_native(data, style, lengths, raw_parcels, shared, previous_scenery=Non
     collection('landmarks', [{'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': f['properties']['marker_coordinates'][:2]},
                               'properties': {'id': f['id'], 'name': f['properties']['name'], 'mark': f['properties']['marker_style']}} for f in marked])
     collection('stone_walls', [feature(f) for f in features if f['properties'].get('reference_layer') == 'stone-walls' and on('stone_walls')])
+    # Layers added from files, each its own file and switch. Buildings among them also stand in 3D (trees_3d.py).
+    added = map_layers.added(features)
+    for layer in added:
+        collection(layer.source, [feature(f, id=f['id'], name=f['properties']['name'], kind=layer.kind) for f in features
+                                  if map_layers.is_added(f) and f['properties']['reference_layer'] == layer.id])
     # The survey's site features. Tree lines are kept in the data but not drawn, so render_on_map leaves them out above.
     collection('site', [feature(f, kind=f['properties']['site_kind'], id=f['id'], name=f['properties']['name'])
                         for f in features if f['properties'].get('reference_layer') == 'site'])
@@ -576,7 +588,7 @@ def write_native(data, style, lengths, raw_parcels, shared, previous_scenery=Non
         'site': site(CONFIG)}, separators=(',', ':')))
     palette = scenery.load_palette(ENGINE)
     for theme, image, track in (('light', 'woodland.png', '#d9361e'), ('dark', 'woodland-dark.png', '#ff7a59')):
-        base = native_style({**style[theme], 'track': track, 'theme': theme}, image, style['terrain']['bounds'], STYLE_OMITTED)
+        base = native_style({**style[theme], 'track': track, 'theme': theme}, image, style['terrain']['bounds'], STYLE_OMITTED, added)
         if not on('stands'):
             (native / f'style-{theme}.json').write_text(json.dumps(base, separators=(',', ':')))
             continue
@@ -639,7 +651,7 @@ def build():
     raw_parcels = {f['id']: f['geometry'] for f in json.loads(raw_source)['features'] if f['properties'].get('category') == 'boundary'}
     catalog = json.loads((ROOT / 'data/map-catalog.json').read_text())
     core, data = typed_inputs(json.loads(core_raw), json.loads(raw), catalog)
-    refuse_unhandled(data['features'], catalog, DRAWS, LEAVES_OUT, 'The phone package')
+    refuse_unhandled(data['features'], catalog, (*DRAWS, *(layer.reference_kind for layer in map_layers.added(data['features']))), LEAVES_OUT, 'The phone package')
     shared,mobile,style=load_styles(ENGINE,CONFIG)
     lengths = measured_trails(core)
     core_by_id = {feature['id']:feature for feature in core['features']}

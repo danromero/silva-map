@@ -6,6 +6,8 @@ are on and why.
     .venv/bin/python scripts/build_property.py doctor [--property DIR]
     .venv/bin/python scripts/build_property.py fetch  [--property DIR] [--only MODULE ...]
     .venv/bin/python scripts/build_property.py build  [--property DIR] [--only MODULE ...]
+    .venv/bin/python scripts/build_property.py add-layer [FILE] --name NAME | --kind KIND [--property DIR]
+    .venv/bin/python scripts/build_property.py remove-layer NAME [--property DIR]
 
 - init: a new pack in DIR from the owner's boundary (KML, GPX or GeoJSON, in longitude and latitude): property.toml with the
   name, the bbox (the boundary's bounds plus 500 m), its UTM zone and centre latitude, and the modules the place's 3DEP
@@ -20,6 +22,8 @@ are on and why.
   never reaches the network for a pack whose sources are `file:` or already fetched.
 - build: each module that is on, in build order: rebuild_map.py's chain (trails, gpkg) and the rest. Studies and slow builds
   that need files outside Git build only when --only names them.
+- add-layer: a file's shapes (GeoJSON, KML, KMZ, GPX, shapefile or GeoPackage) as a layer with its own switch, in a new map
+  revision (add_layer.py). Run it again to replace the layer. remove-layer takes one off. Both need a build after.
 
 The pack is --property, else SILVA_PROPERTY, else this repository's root. It can be anywhere: the wrapped scripts read the
 engine's files from this repository and read and write only the pack's. The modules are in scripts/modules/ and the pack's
@@ -386,6 +390,24 @@ def init(folder, name, boundary, trails=(), search=None, out=print):
     return cfg
 
 
+def change_layers(cfg, args):
+    """add-layer and remove-layer, with a plain message for a file or a name they can't use."""
+    import add_layer
+    try:
+        if args.command == 'remove-layer':
+            add_layer.remove(cfg, args.name, draft=args.draft)
+            return 0
+        fields = dict(item.partition('=')[::2] for item in args.field)
+        unknown = [what for what, column in fields.items() if what not in add_layer.COLUMNS or not column]
+        if unknown:
+            raise InitError(f'--field {unknown[0]}: write it as WHAT=COLUMN, where WHAT is one of {", ".join(add_layer.COLUMNS)}.')
+        add_layer.add(cfg, args.kind, args.file, args.name, args.color, not args.off, args.layer, args.crs, fields, args.draft, args.dry_run)
+    except ValueError as error:
+        print(f'build_property.py: {error}', file=sys.stderr)
+        return 2
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     commands = parser.add_subparsers(dest='command', required=True)
@@ -401,6 +423,25 @@ def main(argv=None):
         command = property_config.add_argument(commands.add_parser(name, help=text, description=text))
         if name != 'doctor':
             command.add_argument('--only', nargs='+', metavar='MODULE', help='Only these modules.')
+    text = 'Add a file\'s shapes to the map as a layer with its own switch, or replace the layer of that name.'
+    adding = property_config.add_argument(commands.add_parser('add-layer', help=text, description=text))
+    adding.add_argument('file', nargs='?', metavar='FILE', help='GeoJSON, KML, KMZ, GPX, a shapefile (or a zip of one) or a GeoPackage. '
+                        'Leave it out for wetlands or buildings, to add those fetch downloaded.')
+    adding.add_argument('--kind', choices=('parcels', 'stone-walls', 'wetlands', 'buildings', 'other'), default='other',
+                        help='What the shapes are. Parcels and stone walls draw as the engine\'s own. Default: other.')
+    adding.add_argument('--name', help='The layer\'s name in Layers. Needed for --kind other.')
+    adding.add_argument('--color', help='Such as "#b3541e". Default: one not used yet.')
+    adding.add_argument('--off', action='store_true', help='Start with the layer\'s switch off. The PDF then leaves it out.')
+    adding.add_argument('--layer', help='Which layer of a GeoPackage, or which file in a zip, when it holds several.')
+    adding.add_argument('--crs', help='The file\'s coordinate system, such as EPSG:26917, when it doesn\'t say.')
+    adding.add_argument('--field', action='append', default=[], metavar='WHAT=COLUMN',
+                        help='The column that gives a shape\'s name, or a parcel\'s owner, parcel, address or acres.')
+    adding.add_argument('--dry-run', action='store_true', help='Say what would be added, and change nothing.')
+    text = 'Take an added layer off the map.'
+    removing = property_config.add_argument(commands.add_parser('remove-layer', help=text, description=text))
+    removing.add_argument('name', help='The layer\'s name.')
+    for command in (adding, removing):
+        command.add_argument('--draft', action='store_true', help='Save the map revision without publishing it.')
     args = parser.parse_args(argv)
     if args.command == 'init':
         try:
@@ -421,6 +462,8 @@ def main(argv=None):
             surveyed, error = survey(cfg)
             doctor(modules.load(cfg), surveyed=surveyed, error=error)
             return 0
+        if args.command in ('add-layer', 'remove-layer'):
+            return change_layers(cfg, args)
         registry = modules.load(cfg)
         run = modules.fetch if args.command == 'fetch' else modules.build
         run(registry=registry, only=args.only)

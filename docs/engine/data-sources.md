@@ -15,7 +15,7 @@ than water keep a `README.md` beside the data, in `sources/<kind>/`, with the ex
 | Place names | USGS Geographic Names Information System | Public domain |
 | Building footprints | [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints) | [ODbL](https://opendatacommons.org/licenses/odbl/) |
 
-**Wetlands and building footprints are downloaded but not drawn yet.** To show one, add it to the map yourself
+**Wetlands and building footprints are downloaded but not drawn until you say so,** with one command each
 ([below](#add-your-own-layers)).
 
 **Building footprints need credit.** When the `buildings` module is on and has footprints, "Building footprints © Microsoft,
@@ -61,7 +61,7 @@ non-commercial use. It sends your map's middle, rounded to about a kilometer, ne
 | --- | --- |
 | Boundary | Your county's or town's parcel map, a survey, or a line you draw |
 | Trails | GPX or KML from a GPS app or watch |
-| Neighboring parcels, stone walls | Your county or state GIS office. [Add them to the map](#add-your-own-layers) |
+| Neighboring parcels, stone walls | Your county or state GIS office. [Add them with one command](#add-your-own-layers) |
 | Forest stands | A forester's plan, as GeoJSON ([stands](modules.md#the-engines-modules)) |
 
 Ask before you publish county parcel data. Some counties limit reuse, and it can name your neighbors.
@@ -74,32 +74,45 @@ Export a file from the other app, then give it to Silva. Nothing connects to ano
 | --- | --- |
 | A boundary as KML, GPX or GeoJSON | `init --boundary` |
 | Trails as GPX or KML, such as from onX, Gaia GPS or Garmin Connect | `init --trails`, or [import them later](getting-started.md#import-trails-later) |
-| KMZ | Unzip it, and use the `.kml` inside |
-| A shapefile, GeoPackage, or anything in another coordinate system | Export it from [QGIS](https://qgis.org) as GeoJSON in EPSG:4326 |
+| Anything else to draw, as GeoJSON, KML, KMZ, GPX, a shapefile or a GeoPackage | [`add-layer`](#add-your-own-layers) |
+| A boundary or trails as KMZ | Unzip it, and use the `.kml` inside |
+| A boundary as a shapefile or GeoPackage | Export it from [QGIS](https://qgis.org) as GeoJSON in EPSG:4326 |
 | FIT or TCX | Export GPX instead |
 | A scanned or paper map, or your own elevation file | Not supported |
-| Waypoints | Not imported. Add places by hand, or as pins on the hosted map |
+| Waypoints in a GPX | `add-layer` draws them as dots. For places with names on the map, add them by hand, or as pins on the hosted map |
 
 To take data out, use the GeoPackage, or export a route from the hosted map as GPX.
 
 ## Add your own layers
 
-Every shape on the map is a feature in its [numbered revisions](getting-started.md#change-the-map-later). To add a layer, copy its shapes
-into the edit file described there, with these properties as well as `id`, `name`, `disposition` and `source_ids`:
+One command puts a file on the map as a layer, with its own switch under Layers on the hosted map, the iPhone app and the single HTML
+file. It also prints on the PDF, and goes in the GeoPackage. Then build:
 
-| Layer | Shape | Properties | Where it's drawn |
-| --- | --- | --- | --- |
-| A neighbor's parcel | Polygon | `"category": "boundary"`, `"parcel_role": "neighbor"`; optionally `neighbor_name`, `owner_of_record`, `parcel_id` | Everywhere. Names and details are on the hosted map |
-| A stone wall | LineString | `"category": "reference"`, `"reference_layer": "stone-walls"` | Everywhere |
-| A wetland | Polygon | `"category": "reference"`, `"reference_layer": "wetlands"` | Only the single HTML file, under Layers |
-| A building | Polygon | `"category": "points"`, `"place_role": "structure"` | Everywhere |
+```sh
+.venv/bin/python scripts/build_property.py add-layer ~/Downloads/wells.kmz --name "Old wells" --property ~/maps/my-woods
+.venv/bin/python scripts/build_property.py build --property ~/maps/my-woods
+```
 
-Parcels and stone walls also need their modules turned on, or the hosted map and the app leave them out. In `property.toml`, name the file
-the shapes came from in `[sources]`, and add `parcels` or `stone_walls` to `[modules] enabled`. **Naming the file doesn't draw it:** only
-shapes in a revision are drawn.
+It reads GeoJSON, KML, KMZ, GPX, a shapefile (or the `.zip` it came in) and a GeoPackage, in any coordinate system. Shapes outside
+your property's area are left out, and it says how many. Add `--dry-run` first to see what it would do.
 
-There's no command yet that adds a whole file as a layer. Any other `reference_layer` stops the build, which says so. A new kind of
-layer with its own switch needs code: start from [a module of your own](modules.md#a-packs-own-modules).
+| To add | Command | How it's drawn |
+| --- | --- | --- |
+| Anything: fences, wells, soils | `add-layer FILE --name NAME` | In its own color. `--color "#b3541e"` picks one |
+| Neighbors' parcels | `add-layer FILE --kind parcels` | As thin property lines, with no switch. Names and details are on the hosted map |
+| Stone walls | `add-layer FILE --kind stone-walls` | As thin lines, with the Stone walls switch |
+| Wetlands | `add-layer --kind wetlands` | In blue. With no file, it adds the ones `fetch` downloaded |
+| Buildings | `add-layer --kind buildings` | As footprints, and in 3D. With no file, it adds the ones `fetch` downloaded |
+
+- **To replace a layer,** run the command again with the same name. **To take it off,** run `remove-layer NAME`.
+- **To start with its switch off,** add `--off`. The PDF then leaves it out.
+- **Names** come from the file. If the command picks the wrong column, add `--field name=COLUMN`. Parcels also take `owner`, `parcel`,
+  `address` and `acres`. Added shapes aren't labeled on the map, except parcels.
+- **Parcels can name your neighbors,** and everyone you let into the hosted map sees them. To leave the owners out, delete that column first.
+- **A copy of what it read,** cut down to the shapes that touch your area, stays in your property's `sources/` folder.
+
+Each change is a new [numbered revision](getting-started.md#change-the-map-later), so you can go back. To save one without publishing it, add `--draft`.
+For a layer that does more than draw shapes, write [a module of your own](modules.md#a-packs-own-modules).
 
 ## Accuracy
 

@@ -156,6 +156,8 @@ ALL_CHECKS = (
     unit('test_usgs_3dep', 'core', 'maps'),
     # build_property.py init, then fetch and build for a pack in a temporary folder, offline: about 12 s.
     unit('test_build_property', 'core', 'maps'),
+    # build_property.py add-layer on every kind of file, and a pack in a temporary folder with layers added and built: about 20 s.
+    unit('test_add_layer', 'core', 'maps'),
     # The hosted page's type check, a quarter of a second, so a typo fails here rather than at deploy.
     Check('cloud_types', 'core', ('web',), 'node', ('cloud/node_modules/typescript/bin/tsc', '-p', 'cloud/src/client')),
     Check('cloud_unit', 'core', ('web',), 'node', ('cloud/node_modules/vitest/vitest.mjs', 'run', '--root', 'cloud')),
@@ -255,7 +257,8 @@ RELATED = (
     (r'scripts/fetchers\.py|scripts/fixtures/fetchers/', ('test_fetchers',)),
     (r'scripts/modules/(wetlands|roads_names|buildings|_sources)\.py', ('test_modules', 'test_fetchers')),
     # The module registry, its engine and private modules, and the one command that runs them.
-    (r'scripts/modules/|modules/|scripts/build_property\.py', ('test_modules', 'test_usgs_3dep', 'test_build_property')),
+    (r'scripts/(add_layer|map_layers)\.py', ('test_add_layer',)),
+    (r'scripts/modules/|modules/|scripts/build_property\.py', ('test_modules', 'test_usgs_3dep', 'test_build_property', 'test_add_layer')),
     # The DEM and lidar choice for "auto", its recorded responses, and the scripts that read it.
     (r'scripts/usgs_3dep\.py|scripts/fixtures/3dep/', ('test_usgs_3dep', 'test_modules')),
     (r'scripts/(import_publication|trail_import|label_layout|map_versions|output_jobs)\.py', PUBLISHING),

@@ -6,7 +6,7 @@ SUMMARY = "Building footprints from Microsoft's national set"
 REQUIRES = ()
 #: A `file:`, or the newest Microsoft fetch in sources/buildings/.
 INPUTS = ('[sources] buildings',)
-NOTE = 'nothing reads a buildings source yet: the maps draw the buildings in the map revisions'
+NOTE = 'drawn once added to the map: build_property.py add-layer --kind buildings'
 
 
 def CREDITS(ctx):

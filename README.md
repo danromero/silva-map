@@ -49,8 +49,6 @@ trees, tasks and hikes, on a hosted map that runs on your own computer with no a
 
 - **US only.** The terrain, water, wetland and road sources cover only the United States.
 - **Some places have no 1 m lidar.** The map still builds there from coarser terrain, without tree heights and equipment slopes.
-- **Adding a layer takes hand editing.** Trails import from GPX and KML. Parcels, stone walls and other layers are copied into a GeoJSON
-  file ([how](docs/engine/data-sources.md#add-your-own-layers)).
 - **It isn't a survey.** Boundaries and trails are only as accurate as the files you supply.
 
 ## License

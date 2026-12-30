@@ -275,17 +275,20 @@
     $('contours').addEventListener('change',()=>{$('contours').checked?detailedContours.addTo(map):map.removeLayer(detailedContours);});
   } else $('contours').closest('label').hidden=true;
   setBackground();
+  const addedLayers=(window.MAP_CONFIG.layers||[]).map(layer=>({...layer,pane:'added-'+layer.id,z:332,style:()=>({color:layer.color,weight:1.2,opacity:.8,fillOpacity:.2})}));
   const referenceLayers=[
+    ...addedLayers,
     {id:'stone-walls',name:'Stone walls',visible:true,z:335,style:()=>({color:css('--secondary'),weight:.75,opacity:.28})},
-    {id:'wetlands',name:'Wetlands',visible:false,z:330,style:()=>({color:css('--water'),weight:1,opacity:.65,fillOpacity:.22})},
+    ...(addedLayers.some(layer=>layer.id==='wetlands')?[]:[{id:'wetlands',name:'Wetlands',visible:false,z:330,style:()=>({color:css('--water'),weight:1,opacity:.65,fillOpacity:.22})}]),
     ...(property.referenceTrail?[{...property.referenceTrail,visible:true,z:350,style:()=>({color:theme.matches?'#e6aa92':'#923f36',weight:2,dashArray:'5 4',opacity:.88})}]:[])
   ];
   for(const layer of referenceLayers){
     const features=referenceFeatures.filter(f=>f.properties.reference_layer===layer.id);
     if(!features.length)continue;
-    map.createPane(layer.id).style.zIndex=layer.z;
-    layer.overlay=L.geoJSON(features,{pane:layer.id,style:layer.style,
-      onEachFeature:(feature,path)=>path.bindTooltip(feature.properties.name,{sticky:true})});
+    const pane=layer.pane||layer.id;
+    map.createPane(pane).style.zIndex=layer.z;
+    layer.overlay=L.geoJSON(features,{pane,style:layer.style,pointToLayer:(feature,at)=>L.circleMarker(at,{pane,radius:4}),
+      onEachFeature:(feature,path)=>{const name=document.createElement('span');name.textContent=feature.properties.name;path.bindTooltip(name,{sticky:true});}});
     if(layer.visible)layer.overlay.addTo(map);
   }
   // Zones are read only here and load when first shown, so opening the map never waits on them. Editing is on the hosted map.

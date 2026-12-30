@@ -643,7 +643,9 @@ async function loadServedMap(): Promise<string> {
 	baseTrails = trails;
 	basePotential = potential;
 	roadNames = nextRoadNames;
-	for (const name of MAP_SOURCES) {
+	// Layers the owner added from files are in the package's style, named by scripts/map_layers.py.
+	const added = Object.keys(wholeStyle.sources).filter((name) => name.startsWith("layer_"));
+	for (const name of [...MAP_SOURCES, ...added]) {
 		const data = `${location.origin}${mapUrl(`native/${name}.geojson`)}`;
 		// A layer left out of the style until it shows, such as the scenery, draws this revision's file when it's put back.
 		const spec = wholeStyle.sources[name];
