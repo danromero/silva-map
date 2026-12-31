@@ -98,3 +98,8 @@
 	/* Clear of the tabs, and over Cancel. */
 	body[data-sheet] #message { top: auto; bottom: calc(var(--bottom) + var(--control) + var(--gap)); }
 }
+/* The cards reach the scale's place, so it stands on top of the column at the right, and Layers keeps clear of it. */
+@media (min-width: 481px) and (max-width: 560px) {
+	#scale { right: 0; bottom: calc(100% + var(--gap)); }
+	#layers { right: calc(var(--gutter) + 92px); } /* layout-ok: the scale at its widest, 84, and a gap */
+}

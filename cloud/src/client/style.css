@@ -194,6 +194,9 @@ h1 { margin: 0; font-size: 20px; line-height: 24px; font-weight: 600; }
 label { font-weight: 500; }
 textarea, input, select { width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
 textarea { resize: vertical; }
+/* Safari draws a date in its own gray, too dark to read on a dark page. */
+input[type="date"]::-webkit-datetime-edit, input[type="date"]::-webkit-datetime-edit-fields-wrapper, input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-year-field, input[type="date"]::-webkit-datetime-edit-month-field, input[type="date"]::-webkit-datetime-edit-day-field { color: inherit; }
 #detail-meta, #hike-meta { margin: 0; color: var(--gray); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
 dialog { width: 340px; max-width: calc(100% - 32px); padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; }
 dialog::backdrop { background: rgb(0 0 0 / 0.3); }

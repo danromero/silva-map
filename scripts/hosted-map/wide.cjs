@@ -78,4 +78,18 @@ module.exports = async function run({ page, open, state, screens }) {
   assert(!(await seen('#add-button')));
   await page.locator('#sheet-close').click();
   assert.equal(await sheet(), null);
+
+  // In a narrow window a list gives way to a trail's card, and neither the card nor Layers covers the scale.
+  await page.setViewportSize({ width: 481, height: 800 });
+  await page.locator('#browse-button').click();
+  await page.locator('#search-query').fill(trail ?? 'a');
+  await page.locator('#search-list [role=group]', { hasText: 'Trails' }).locator('button').first().click();
+  await page.locator('#route').waitFor();
+  await page.waitForFunction(() => !document.body.dataset.sheet);
+  const [card, scale] = [await box('#route'), await box('#scale')];
+  assert(card.x + card.width <= scale.x, `The card leaves the scale in view: ${JSON.stringify([card, scale])}`);
+  await page.locator('#route-close').click();
+  await page.locator('#layers-button').click();
+  const open481 = await box('#layers');
+  assert(open481.x + open481.width <= scale.x && open481.x >= 16, 'So does Layers');
 };

@@ -90,7 +90,8 @@ export function createBrowse(host: BrowseHost): void {
 	/** What can't stay open beside this. A wide page has room for everything but two in the card's place, or Layers over it. */
 	function rivals(id: string): string[] {
 		if (phone.matches) return SHEETS.filter((other) => other !== id);
-		if (CARDS.includes(id)) return [];
+		// Where the two share the left, a list leaves the room to what was picked. One thing open, such as a task being written, stays.
+		if (CARDS.includes(id)) return innerWidth <= TIGHT && holds() === "list" ? ["panel", "zones"] : [];
 		if (id === "layers") return innerWidth <= TIGHT ? ["panel", "zones"] : [];
 		return [id === "panel" ? "zones" : "panel", ...(innerWidth <= TIGHT ? ["layers"] : [])];
 	}
