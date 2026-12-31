@@ -13,6 +13,19 @@ build the phone app with your own Apple Developer account. There is no Silva ser
 
 You don't need your own lidar. Silva finds what USGS has published for your land and downloads it.
 
+## Set it up with an agent
+
+An agent that can run commands on your computer, such as Claude Code, can take you through it. Copy this prompt:
+
+```text
+Help me set up Silva to make a map of my land. Read this file and follow it:
+https://raw.githubusercontent.com/danromero/silva-map/main/docs/engine/agent-setup.md
+First ask me the questions it lists. Then show me a numbered plan for my setup, and wait for my OK before you run anything.
+Keep my property's location private.
+```
+
+The file it reads is [set up Silva: for agents](docs/engine/agent-setup.md). To do it yourself, start with the sample.
+
 ## Build the sample
 
 You need macOS or Linux, Git, Python 3.12 or newer (3.13 is what we test) and an internet connection.

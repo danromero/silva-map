@@ -2,6 +2,10 @@
 
 An engine that builds maps of a US property from its boundary and public data. People start at [README.md](README.md).
 
+**Setting Silva up for someone, to map their land?** Follow
+[docs/engine/agent-setup.md](docs/engine/agent-setup.md). It says what to ask, what to run and how to check each step. The rest of
+this file is for changing the engine.
+
 ## Layout
 
 | Path | What |
