@@ -61,11 +61,12 @@ def get_json(url, body=None):
         return json.load(response)
 
 
-def find_tiles_tnm(lonlat, dem_project):
-    """The LAZ tiles of The National Map's LPC project for an "auto" lidar_collection, where 3dep-lidar-copc has nothing."""
-    chosen = usgs_3dep.choose_lidar_tnm(tuple(lonlat), dem_project)
+def find_tiles_tnm(lonlat, dem_project, chosen=None):
+    """The LAZ tiles of The National Map's LPC project for an "auto" lidar_collection, where 3dep-lidar-copc has nothing, or
+    nothing from the DEM's flight."""
+    chosen = chosen or usgs_3dep.choose_lidar_tnm(tuple(lonlat), dem_project)
     assert chosen, "No lidar project in 3dep-lidar-copc or The National Map's LPC covers the DEM."
-    print(f'lidar_collection "auto": no 3dep-lidar-copc point cloud here; The National Map\'s LPC project {chosen["usgs_id"]}'
+    print(f'lidar_collection "auto": not in 3dep-lidar-copc; The National Map\'s LPC project {chosen["usgs_id"]}'
           + ('' if chosen['matches_dem'] else f' (none matches the DEM project, {dem_project})')
           + f': {len(chosen["tiles"])} LAZ tiles, {chosen["megabytes"]} MB', flush=True)
     return [{'id': Path(urllib.parse.urlparse(usgs_3dep.lpc_url(item)).path).stem, 'href': usgs_3dep.lpc_url(item),
@@ -83,9 +84,9 @@ def find_tiles():
         # The project matching the DEM's, else the most recently flown (usgs_3dep.py). An "auto" DEM's project is the one
         # terrain.py recorded.
         dem_project = CFG.terrain.dem_project if CFG.terrain.dem_project != 'auto' else (usgs_3dep.recorded(CFG) or {}).get('project')
-        chosen = usgs_3dep.choose_lidar_from(found['features'], dem_project)
-        if not chosen:
-            return find_tiles_tnm(lonlat, dem_project)
+        chosen = usgs_3dep.choose_lidar_sources(found['features'], tuple(lonlat), dem_project)
+        if not chosen or chosen['source'] == 'tnm':
+            return find_tiles_tnm(lonlat, dem_project, chosen)
         project = chosen['usgs_id']
         print(f'lidar_collection "auto": {project}' + ('' if chosen['matches_dem'] else f' (none matches the DEM project, {dem_project})'),
               flush=True)
