@@ -213,6 +213,21 @@ class NationalMapPointCloudTest(unittest.TestCase):
         self.assertEqual((chosen['source'], chosen['matches_dem']), ('planetary-computer', True))
         self.assertEqual(calls, [])
 
+    def test_the_dems_own_flight_comes_before_planetary_computers_newest(self):
+        """Planetary Computer has a point cloud here, but another flight's: The National Map's from the DEM's flight wins."""
+        other = {'features': place('boulder-co')[u.COPC]}
+        dem = 'NC_Phase5_2018_A18'
+        chosen = u.choose_lidar(self.bbox, dem, lambda url, body: other, lambda *a: self.items)
+        self.assertEqual((chosen['usgs_id'], chosen['source'], chosen['matches_dem']), (dem, 'tnm', True))
+
+        def down(*a):
+            raise OSError('no answer')
+
+        # No match in The National Map either, tiles over only part of the land, or no answer: Planetary Computer's newest.
+        for search in (lambda *a: [], lambda *a: self.items[:1], down):
+            chosen = u.choose_lidar(self.bbox, dem, lambda url, body: other, search)
+            self.assertEqual((chosen['source'], chosen['matches_dem']), ('planetary-computer', False))
+
     def test_the_search_asks_the_lpc_dataset_by_bbox(self):
         urls = []
 

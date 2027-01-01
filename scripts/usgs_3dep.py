@@ -336,11 +336,26 @@ def choose_lidar_from(features, dem_project=None):
 
 
 def choose_lidar(bbox, dem_project=None, post=None, search=None):
-    """The point cloud for "auto": Planetary Computer's, else The National Map's LAZ tiles (`source` says which). None when
-    neither covers the bbox. `post` and `search` replace the two network reads, as in stac_search and tnm_search."""
-    found = choose_lidar_from(stac_search(bbox, post), dem_project)
+    """The point cloud for "auto" (`source` says where from): Planetary Computer's when it has the DEM's own flight, else The
+    National Map's LAZ tiles when they have it, else Planetary Computer's newest, else The National Map's. None when neither
+    covers the bbox. `post` and `search` replace the two network reads, as in stac_search and tnm_search."""
+    return choose_lidar_sources(stac_search(bbox, post), bbox, dem_project, search)
+
+
+def choose_lidar_sources(features, bbox, dem_project=None, search=None):
+    """choose_lidar() for Planetary Computer features already searched. Ground and treetops from different years disagree
+    wherever land was graded or trees were cut in between, so the DEM's own flight comes first. The National Map's tiles must
+    cover as much of the bbox as a DEM has to."""
+    found = choose_lidar_from(features, dem_project)
     if found:
-        return {**found, 'source': 'planetary-computer'}
+        found = {**found, 'source': 'planetary-computer'}
+        if found['matches_dem'] or not dem_project:
+            return found
+        try:
+            usgs = choose_lidar_tnm(bbox, dem_project, search)
+        except (OSError, RuntimeError):   # The National Map is down: what was found still makes a map.
+            return found
+        return usgs if usgs and usgs['matches_dem'] and usgs['coverage'] >= MIN_COVERAGE else found
     return choose_lidar_tnm(bbox, dem_project, search)
 
 
