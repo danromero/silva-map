@@ -105,6 +105,13 @@ export function skyFor(background: Background, theme: "light" | "dark"): SkySpec
  * the property has no canopy, as where USGS has no lidar.
  */
 export const surfaceFor = (background: Background, trees = false, canopy = true): Surface => (background === "imagery" && canopy && !trees ? "canopy" : "ground");
+
+/**
+ * Whether the 3D trees stand on the tilted map: as the Scenery switch says, or always where the package has no drawn trees (its
+ * `stands` module is off) and so no such switch.
+ */
+export const treesStand = (overlays: { key: string }[], switchOn: (key: string) => boolean): boolean =>
+	!overlays.some((overlay) => overlay.key === "scenery") || switchOn("scenery");
 const sourceId = (surface: Surface) => `relief-${surface}`;
 
 async function fetchPair<T>(infoUrl: string, binUrl: string): Promise<[T, ArrayBuffer]> {

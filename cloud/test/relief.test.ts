@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import elevationInfo from "#package/elevation.json?raw";
 import canopyInfo from "#hosted/terrain/canopy.json?raw";
-import { canopyAt, demPixels, EXAGGERATION, fromTerrarium, heightAt, readCanopy, readGrid, skyFor, surfaceFor, surfaceHeight, terrarium, tilePixel, type HeightInfo } from "../src/client/relief.ts";
+import { canopyAt, demPixels, EXAGGERATION, fromTerrarium, heightAt, readCanopy, readGrid, skyFor, surfaceFor, surfaceHeight, terrarium, tilePixel, treesStand, type HeightInfo } from "../src/client/relief.ts";
 
 /** A 3 x 2 grid of cells 0.0001° (about 11 m) a side, rows from the north, in tenths of a meter; one cell has none. */
 function bytes(values: number[]): ArrayBuffer {
@@ -96,6 +96,13 @@ describe("the 3D view", () => {
 		expect(surfaceFor("terrain", true)).toBe("ground");
 		// A property without lidar has no canopy file to ask for.
 		expect(surfaceFor("imagery", false, false)).toBe("ground");
+	});
+
+	it("lays the photo on the ground under 3D trees that have no Scenery switch", () => {
+		const off = () => false, on = () => true, scenery = [{ key: "hillshade" }, { key: "scenery" }];
+		expect(surfaceFor("imagery", treesStand([{ key: "hillshade" }], off))).toBe("ground");
+		expect(surfaceFor("imagery", treesStand(scenery, on))).toBe("ground");
+		expect(surfaceFor("imagery", treesStand(scenery, off))).toBe("canopy");
 	});
 	it("puts a day sky behind the photo and the map's paper behind the map", () => {
 		expect(skyFor("imagery", "dark")["sky-color"]).toBe("#8fb6dc");
