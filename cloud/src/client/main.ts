@@ -9,7 +9,7 @@ import { createLabelEdit, featureOfLabel, type LabelEdit } from "./label-edit.ts
 import { createLabelPlanner, unit, type LabelLayout, type Placement } from "./labels.ts";
 import { createCorners } from "./corners.ts";
 import { createFrameBudget } from "./frame-budget.ts";
-import { createRelief, type Relief } from "./relief.ts";
+import { createRelief, type Relief, treesStand } from "./relief.ts";
 import { createTrees3d, type Trees3d } from "./trees3d.ts";
 import { createLook3d, type Look3d } from "./look3d.ts";
 import { createLayers, savedState, showsScenery, switchTable, trimStyle, type Layers, type Overlay, type Switch } from "./layers.ts";
@@ -103,8 +103,7 @@ let treesShown = false;
  */
 function syncTrees(): void {
 	if (!relief || !layers || !trees3d) return;
-	const drawn = (layout.overlays ?? []).some((overlay) => overlay.key === "scenery");
-	const shown = relief.on() && (!drawn || layers.switchOn("scenery"));
+	const shown = relief.on() && treesStand(layout.overlays ?? [], layers.switchOn);
 	try {
 		if (!shown && treesShown) layers.apply();
 		trees3d.apply(shown);
@@ -743,7 +742,7 @@ async function start(): Promise<void> {
 		// A new background can change what the 3D view stands on and its sky.
 		changed: () => { relief?.apply(); syncTrees(); },
 	});
-	relief = createRelief({ map, background: () => layers!.background(), theme, say, trees: () => layers!.switchOn("scenery"), canopy: () => site().modules.includes("canopy"), toggled: () => { syncTrees(); syncLook(); } });
+	relief = createRelief({ map, background: () => layers!.background(), theme, say, trees: () => site().modules.includes("trees_3d") && treesStand(layout.overlays ?? [], layers!.switchOn), canopy: () => site().modules.includes("canopy"), toggled: () => { syncTrees(); syncLook(); } });
 	trees3d = createTrees3d({ map, ground: () => relief!.ground(), say, trails: () => (shown?.trails ?? baseTrails)?.features.map((f) => f.geometry.coordinates) ?? [] });
 	look3d = createLook3d({ map, canHover: () => mode.owner() === "browse", theme, colors: () => layout.colors[theme()] as { ink: string; paper: string; neighbor_label: string }, font: () => getComputedStyle(document.body).fontFamily });
 	// Before the style.load below, so a new style's layers are taken in their own order before 3D comes back.
